@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copiloto - Terminal de Nave</title>
+    <style>
+        body { background-color: #050505; color: #00ffcc; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 20px; border: 2px solid #00ffcc; height: 100vh; box-sizing: border-box; overflow-y: auto; }
+        .header-row { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #00ffcc; padding-bottom: 10px; }
+        h1 { flex: 1; min-width: 0; text-align: center; text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+        
+        .comms-container { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 25px; padding: 10px; border-bottom: 1px dashed #333; position: relative; }
+        .ai-avatar { width: 60px; height: 60px; border: 2px solid #00ffcc; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(0, 255, 204, 0.3); }
+        .waveform { display: flex; align-items: center; gap: 3px; height: 40px; }
+        .bar { width: 4px; background-color: #ff5500; height: 5px; border-radius: 2px; transition: height 0.1s; }
+        .waveform.speaking .bar { animation: wave 0.5s infinite ease-in-out; }
+        .waveform.speaking .bar:nth-child(odd) { animation-delay: 0.1s; }
+        .waveform.speaking .bar:nth-child(3n) { animation-delay: 0.2s; }
+        @keyframes wave { 0%, 100% { height: 5px; } 50% { height: 35px; box-shadow: 0 0 10px #ff5500; } }
+        
+        .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .datos { font-size: 22px; line-height: 1.6; }
+        .resaltado { color: #ffffff; font-weight: bold; }
+        .rangos-box { border-left: 2px solid #00ffcc; padding-left: 20px; }
+        .rango-fila { margin-bottom: 15px; }
+        .barra-contenedor { background-color: #111; width: 100%; height: 12px; border: 1px solid #00ffcc; margin-top: 5px; }
+        .barra-relleno { height: 100%; background-color: #00ffcc; width: 0%; transition: width 0.5s; box-shadow: 0 0 10px #00ffcc; }
+        .objetivo-box { grid-column: 1 / -1; border: 1px solid #ffcc00; background-color: rgba(255, 204, 0, 0.1); padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .objetivo-titulo { color: #ffcc00; font-weight: bold; margin-bottom: 5px; font-size: 18px; }
+        #objetivo { color: #fff; font-size: 20px; }
+        
+        .inventario-box { grid-column: 1 / -1; border: 1px solid #00aaff; background-color: rgba(0, 170, 255, 0.05); padding: 15px; margin: 20px 0; border-radius: 5px; display: none; }
+        .inventario-titulo { color: #00aaff; font-weight: bold; margin-bottom: 10px; font-size: 18px; }
+        #inventario_texto { color: #fff; font-size: 16px; white-space: pre-wrap; }
+        
+        .estado-box { grid-column: 1 / -1; font-size: 20px; color: #ffffff; border-top: 1px dashed #555; padding-top: 15px; min-height: 100px; }
+
+        .vuelo-box-header { flex: 0 0 auto; display: flex; gap: 6px; flex-wrap: nowrap; }
+        .chip { border: 1px solid #333; color: #555; padding: 4px 9px; border-radius: 12px; font-size: 15px; transition: all 0.3s; cursor: default; }
+        .chip.on { border-color: #00ffcc; color: #00ffcc; box-shadow: 0 0 8px rgba(0,255,204,0.4); }
+        .chip.alerta.on { border-color: #ff0040; color: #ff0040; box-shadow: 0 0 8px rgba(255,0,64,0.6); animation: parpadeo 0.8s infinite; }
+        .chip-fuel { border-color: #ffcc00; color: #ffcc00; font-size: 13px; }
+        @keyframes parpadeo { 50% { opacity: 0.4; } }
+
+        .btn-grupo { position: absolute; top: 0; right: 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+        .btn { border: none; padding: 8px 15px; cursor: pointer; font-weight: bold; font-family: inherit; }
+        .config-btn { background: #00ffcc; color: #000; }
+        .ing-btn { background: #00aaff; color: #000; }
+        .nave-btn { background: #ff00ff; color: #000; }
+        .rutas-btn { background: #ff8800; color: #000; }
+        .desc-btn { background: #33cc66; color: #000; }
+        
+        .modal { display: none; position: fixed; z-index: 10; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; max-height: 80vh; overflow-y: auto; background: #111; border: 2px solid #00ffcc; padding: 20px; box-shadow: 0 0 30px rgba(0,255,204,0.5); }
+        .modal h2 { margin-top: 0; }
+        .modal-ing { border-color: #00aaff; box-shadow: 0 0 30px rgba(0,170,255,0.5); width: 800px; }
+        .modal-nave { border-color: #ff00ff; box-shadow: 0 0 30px rgba(255,0,255,0.5); width: 600px; }
+        .modal-rutas { border-color: #ff8800; box-shadow: 0 0 30px rgba(255,136,0,0.5); width: 500px; }
+        .config-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .config-item input { width: 100px; background: #000; color: #00ffcc; border: 1px solid #00ffcc; text-align: center; font-size: 16px; padding: 5px; }
+        .save-btn { background: #ffcc00; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+        
+        .ing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .ing-item { border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .ing-name { color: #00aaff; font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .ing-check { color: #00ff00; font-size: 20px; }
+        .ing-data { color: #fff; font-size: 14px; margin-top: 5px; }
+
+        .modulo-item { border-bottom: 1px solid #333; padding: 10px 0; display: flex; justify-content: space-between; }
+        .modulo-name { color: #fff; }
+        .modulo-level { color: #ff00ff; font-weight: bold; }
+        .modulo-sug { color: #ffcc00; font-size: 12px; width: 100%; margin-top: 4px; }
+
+        .close-btn { position: absolute; top: 15px; right: 15px; background: #ff0040; color: #fff; border: none; width: 30px; height: 30px; cursor: pointer; font-weight: bold; font-size: 16px; }
+        
+        .ruta-card { border: 1px solid #ff8800; padding: 20px; border-radius: 5px; margin-top: 15px; background: rgba(255,136,0,0.05); }
+        .ruta-item { font-size: 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .copy-btn { background: #00ffcc; color: #000; border: none; padding: 5px 12px; cursor: pointer; font-weight: bold; font-family: inherit; }
+
+        .ajustes-titulo { margin-top: 30px; border-top: 1px dashed #333; padding-top: 15px; }
+        .config-item select { width: 220px; background: #000; color: #00ffcc; border: 1px solid #00ffcc; font-size: 14px; padding: 5px; font-family: inherit; }
+        .config-item input.ancho { width: 220px; text-align: left; }
+
+        /* --- Móvil / pantallas estrechas --- */
+        @media (max-width: 900px) {
+            body { padding: 10px; }
+            .header-row { flex-wrap: wrap; }
+            .vuelo-box-header { flex-wrap: wrap; order: 2; width: 100%; justify-content: center; margin-top: 8px; }
+            h1 { order: 1; font-size: 22px; }
+            .grid-container { grid-template-columns: 1fr; gap: 15px; }
+            .rangos-box { border-left: none; padding-left: 0; border-top: 1px dashed #333; padding-top: 15px; }
+            .datos { font-size: 17px; }
+            .comms-container { flex-wrap: wrap; }
+            .btn-grupo { position: static; width: 100%; justify-content: center; margin-top: 10px; }
+            .modal, .modal-ing, .modal-nave, .modal-rutas { width: 92vw; max-height: 85vh; }
+            .ing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-row">
+        <div class="vuelo-box-header" id="vuelo_box">
+            <span class="chip" id="chip_tren" title="Tren de aterrizaje">⬇</span>
+            <span class="chip" id="chip_luces" title="Luces">💡</span>
+            <span class="chip" id="chip_armas" title="Armas">🎯</span>
+            <span class="chip" id="chip_bodega" title="Bodega de carga">📦</span>
+            <span class="chip" id="chip_silencio" title="Modo silencioso">🤫</span>
+            <span class="chip" id="chip_masa" title="Masa bloqueada">🧲</span>
+            <span class="chip alerta" id="chip_fuel_bajo" title="Combustible bajo">⛽</span>
+            <span class="chip alerta" id="chip_calor" title="Sobrecalentamiento">🔥</span>
+            <span class="chip alerta" id="chip_interdiccion" title="Interdicción">⚠</span>
+            <span class="chip chip-fuel" id="chip_fuel" title="Combustible principal">-- t</span>
+        </div>
+        <h1>Terminal de Nave</h1>
+    </div>
+    
+    <div class="comms-container">
+        <div class="ai-avatar">
+            <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,4 L62,14 L78,8 L82,20 L92,24 L82,34 L88,46 L76,56 L70,72 L58,92 L50,98 L42,92 L30,72 L24,56 L12,46 L18,34 L8,24 L18,20 L22,8 L38,14 Z" fill="#00ffcc" />
+                <circle cx="36" cy="46" r="8" fill="#050505" />
+                <circle cx="64" cy="46" r="8" fill="#050505" />
+                <g stroke="#00ffcc" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="36" cy="46" r="8" fill="none" />
+                    <line x1="27" y1="46" x2="45" y2="46" />
+                    <line x1="36" y1="37" x2="36" y2="55" />
+                    <circle cx="64" cy="46" r="8" fill="none" />
+                    <line x1="55" y1="46" x2="73" y2="46" />
+                    <line x1="64" y1="37" x2="64" y2="55" />
+                </g>
+            </svg>
+        </div>
+        <div class="waveform" id="waveform">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="btn-grupo">
+            <button class="btn rutas-btn" onclick="abrirModal('modalRutas', cargarRutas)">🧭 RUTAS</button>
+            <button class="btn desc-btn" onclick="abrirModal('modalDescubrimientos', cargarDescubrimientos)">🌍 HALLAZGOS</button>
+            <button class="btn nave-btn" onclick="abrirModal('modalNave', cargarNave)">🛠 NAVE</button>
+            <button class="btn ing-btn" onclick="abrirModal('modalIngenieros', cargarIngenieros)">🔧 INGENIEROS</button>
+            <button class="btn config-btn" onclick="abrirModal('modalConfig', cargarConfig)">⚙ CONFIG</button>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <div class="datos">
+            <p>Comandante: <span class="resaltado" id="cmdr">--</span></p>
+            <p>Nave: <span class="resaltado" id="nave">--</span></p>
+            <p>Créditos: <span class="resaltado" id="creditos">--</span></p>
+            <p>Sistema: <span class="resaltado" id="sistema">--</span></p>
+            <p>Estación: <span class="resaltado" id="estacion">--</span></p>
+        </div>
+        <div class="datos rangos-box">
+            <h3 style="margin:0 0 15px 0;">Rangos de Piloto</h3>
+            <div class="rango-fila"><div>Combate: <span class="resaltado" id="rango_combate_txt">--</span></div><div class="barra-contenedor"><div class="barra-relleno" id="barra_combate"></div></div></div>
+            <div class="rango-fila"><div>Comercio: <span class="resaltado" id="rango_comercio_txt">--</span></div><div class="barra-contenedor"><div class="barra-relleno" id="barra_comercio"></div></div></div>
+            <div class="rango-fila"><div>Exploración: <span class="resaltado" id="rango_exploracion_txt">--</span></div><div class="barra-contenedor"><div class="barra-relleno" id="barra_exploracion"></div></div></div>
+        </div>
+        <div class="objetivo-box"><div class="objetivo-titulo">⚠ OBJETIVO PENDIENTE</div><div id="objetivo">Ninguno</div></div>
+        
+        <div class="inventario-box" id="inventario_box">
+            <div class="inventario-titulo">📦 INVENTARIO DE INGENIERÍA</div>
+            <div id="inventario_texto">--</div>
+        </div>
+        
+        <div class="estado-box"><p><strong>ESTADO / BRIEFING:</strong></p><p id="estado">Iniciando sistemas...</p></div>
+    </div>
+
+    <div class="modal" id="modalConfig">
+        <button class="close-btn" onclick="cerrarModal('modalConfig')">X</button>
+        <h2>Configuración de Teclas</h2>
+        <p style="font-size:14px; color:#aaa;">Escribe la tecla que usas en Elite Dangerous para cada acción</p>
+        <div id="configForm"></div>
+
+        <h2 class="ajustes-titulo">Ajustes del Copiloto</h2>
+        <div class="config-item">
+            <label>Tecla para hablar (PTT):</label>
+            <input type="text" id="aj_tecla_ptt" value="f4">
+        </div>
+        <div class="config-item">
+            <label>Voz del copiloto:</label>
+            <select id="aj_voz">
+                <option value="es-ES-AlvaroNeural">Álvaro (masculina, España)</option>
+                <option value="es-ES-ElviraNeural">Elvira (femenina, España)</option>
+                <option value="es-ES-XimenaNeural">Ximena (femenina, España)</option>
+                <option value="es-MX-JorgeNeural">Jorge (masculina, México)</option>
+                <option value="es-MX-DaliaNeural">Dalia (femenina, México)</option>
+                <option value="es-AR-TomasNeural">Tomás (masculina, Argentina)</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Velocidad de voz:</label>
+            <select id="aj_velocidad_voz">
+                <option value="-10%">Lenta</option>
+                <option value="+0%">Normal</option>
+                <option value="+8%">Ligera (por defecto)</option>
+                <option value="+20%">Rápida</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Escaneo automático al llegar a un sistema:</label>
+            <select id="aj_auto_escaneo">
+                <option value="si">Sí (honk automático)</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Disparador del escáner (tecla de teclado o botón del ratón):</label>
+            <select id="aj_boton_escaneo">
+                <option value="secundario">Secundario</option>
+                <option value="primario">Primario</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Minería: pitidos en vez de voz por cada asteroide:</label>
+            <select id="aj_mineria_pitidos">
+                <option value="no">No (voz)</option>
+                <option value="si">Sí (pitidos; voz solo para núcleos)</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Palabra de activación (vacío = solo tecla; requiere modelo_vosk):</label>
+            <input type="text" class="ancho" id="aj_palabra_activacion" placeholder="p. ej. ordenador">
+        </div>
+        <div class="config-item">
+            <label>Clave API de Claude (mejor calidad):</label>
+            <input type="password" class="ancho" id="aj_api_key" placeholder="(sin cambios)">
+        </div>
+        <div class="config-item">
+            <label>Clave API de Groq (gratis, sin tarjeta):</label>
+            <input type="password" class="ancho" id="aj_api_key_groq" placeholder="(sin cambios)">
+        </div>
+        <p style="font-size:12px; color:#666;">
+            Cualquiera de las dos claves habilita el comando de voz "consulta [pregunta]". Si configuras ambas, se usa primero Claude y si falla, Groq.
+            Consigue una clave gratuita de Groq (sin tarjeta) en <b>console.groq.com/keys</b>. Se guardan solo en tu PC (ajustes.json).
+            Los cambios de tecla y voz se aplican tras la siguiente pulsación.
+        </p>
+        <button class="save-btn" onclick="guardarConfig()">GUARDAR CAMBIOS</button>
+
+        <h2 style="margin-top:30px;">Comandos de Voz</h2>
+        <ul style="font-size:14px; color:#aaa;">
+            <li>"¿Dónde estamos?" / "Información del sistema"</li>
+            <li>"¿Es peligroso el sistema?" (Muertes y tráfico reales)</li>
+            <li>"Estado de vuelo" / "Combustible"</li>
+            <li>"¿Cuántos saltos quedan?" (Ruta del mapa galáctico)</li>
+            <li>"¿Qué misiones tengo?"</li>
+            <li>"Analizar progresión"</li>
+            <li>"Anota objetivo" / "Borrar objetivo"</li>
+            <li>"Listar materiales" / "Buscar [material]"</li>
+            <li>"Ruta para [ingeniero]" / "Informe de ingenieros"</li>
+            <li>"Dónde compro [item]" / "Dónde vendo [mercancía]" / "Busca comerciante de [crudos/fabricados/codificados]"</li>
+            <li>"Cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián]" (tus rutas personales)</li>
+            <li>"Recuérdame en [N] minutos [texto]" (temporizador por voz)</li>
+            <li>"Traza ruta a [sistema]" (autopista de neutrones; te avisa en cada salto) / "Cancela ruta"</li>
+            <li>"¿A qué distancia está [sistema]?" / "Precio de [mercancía] aquí" (mercado local)</li>
+            <li>"Solicitar aterrizaje" (abre el panel de contactos cerca de una estación)</li>
+            <li>"Consulta [pregunta libre]" (IA de a bordo, recuerda la conversación)</li>
+            <li>"Estado de la nave" (Muestra ingeniería)</li>
+            <li>"Tren de aterrizaje", "Luces", "Bodega", "Armas"...</li>
+            <li>"Apagar" (incluye resumen de la sesión)</li>
+        </ul>
+        <p style="font-size:12px; color:#666;">
+            Avisos automáticos: plataforma asignada, casco/escudos, combustible, cuerpos valiosos al escanear,
+            prospección de asteroides, bodega llena, misiones a punto de caducar y honk automático al llegar a cada sistema.
+            Si el copiloto habla demasiado, pulsa la tecla de hablar para cortarle.
+        </p>
+    </div>
+
+    <div class="modal modal-ing" id="modalIngenieros">
+        <button class="close-btn" onclick="cerrarModal('modalIngenieros')">X</button>
+        <h2 style="color:#00aaff;">Informe de Ingenieros</h2>
+        <p style="font-size:14px; color:#aaa;">Lista de ingenieros. ✅ indica que ya lo has desbloqueado.</p>
+        <div style="margin-bottom:15px; display:flex; gap:10px;">
+            <button class="btn" id="tabNave" style="background:#00aaff; color:#000;" onclick="cambiarPestanaIngenieros('nave')">🚀 NAVE (25)</button>
+            <button class="btn" id="tabOdyssey" style="background:#333; color:#00aaff;" onclick="cambiarPestanaIngenieros('odyssey')">👤 ODYSSEY (13)</button>
+        </div>
+        <p id="avisoOdyssey" style="display:none; font-size:12px; color:#ffcc00; border:1px solid #ffcc00; padding:8px; border-radius:4px; margin-bottom:10px;">
+            ⚠ Requisitos de menor confianza que los de nave: Inara y la wiki estuvieron bloqueadas durante la investigación. Verifícalos en el juego antes de viajar.
+        </p>
+        <div class="ing-grid" id="ingForm"></div>
+    </div>
+
+    <div class="modal modal-nave" id="modalNave">
+        <button class="close-btn" onclick="cerrarModal('modalNave')">X</button>
+        <h2 style="color:#ff00ff;">Estado de Ingeniería de la Nave</h2>
+        <p style="font-size:14px; color:#aaa;">Módulos ingenierizados actualmente equipados y sugerencias.</p>
+        <div id="naveForm"></div>
+    </div>
+
+    <div class="modal modal-rutas" id="modalRutas">
+        <button class="close-btn" onclick="cerrarModal('modalRutas')">X</button>
+        <h2 style="color:#ff8800;">Gestor de Rutas</h2>
+        <p style="font-size:14px; color:#aaa;">Destino sugerido para materiales y mercancías.</p>
+        <div id="rutasForm"></div>
+    </div>
+
+    <div class="modal modal-rutas" id="modalDescubrimientos">
+        <button class="close-btn" onclick="cerrarModal('modalDescubrimientos')">X</button>
+        <h2 style="color:#33cc66;">Registro de Descubrimientos</h2>
+        <p style="font-size:14px; color:#aaa;">Cuerpos valiosos detectados al escanear (los 30 más recientes). ⭐ = primer descubridor.</p>
+        <div id="descForm"></div>
+    </div>
+
+    <script>
+        let estadoDatos = {};
+        let ultimaRutaTs = null; // para detectar rutas nuevas pedidas por voz
+
+        function actualizarChip(id, activo) {
+            document.getElementById(id).classList.toggle('on', !!activo);
+        }
+
+        setInterval(() => {
+            fetch('/datos')
+            .then(res => res.json())
+            .then(data => {
+                estadoDatos = data;
+                document.getElementById('cmdr').innerText = data.cmdr;
+                document.getElementById('nave').innerText = data.nave;
+                document.getElementById('creditos').innerText = data.creditos;
+                document.getElementById('sistema').innerText = data.sistema;
+                document.getElementById('estacion').innerText = data.estacion;
+                document.getElementById('rango_combate_txt').innerText = data.rango_combate;
+                document.getElementById('barra_combate').style.width = (data.rango_combate_num * 12.5) + '%';
+                document.getElementById('rango_comercio_txt').innerText = data.rango_comercio;
+                document.getElementById('barra_comercio').style.width = (data.rango_comercio_num * 12.5) + '%';
+                document.getElementById('rango_exploracion_txt').innerText = data.rango_exploracion;
+                document.getElementById('barra_exploracion').style.width = (data.rango_exploracion_num * 12.5) + '%';
+                document.getElementById('objetivo').innerText = data.objetivo || "Ninguno";
+                document.getElementById('estado').innerText = data.estado;
+                if (data.hablando) document.getElementById('waveform').classList.add('speaking');
+                else document.getElementById('waveform').classList.remove('speaking');
+                
+                if (data.inventario && data.inventario !== "") {
+                    document.getElementById('inventario_texto').innerText = data.inventario;
+                    document.getElementById('inventario_box').style.display = 'block';
+                } else { document.getElementById('inventario_box').style.display = 'none'; }
+
+                // Indicadores de vuelo en tiempo real (Status.json)
+                let v = data.vuelo || {};
+                actualizarChip('chip_tren', v.tren);
+                actualizarChip('chip_luces', v.luces);
+                actualizarChip('chip_armas', v.armas);
+                actualizarChip('chip_bodega', v.bodega);
+                actualizarChip('chip_silencio', v.silencio);
+                actualizarChip('chip_masa', v.masa_bloqueada);
+                actualizarChip('chip_fuel_bajo', v.combustible_bajo);
+                actualizarChip('chip_calor', v.sobrecalentamiento);
+                actualizarChip('chip_interdiccion', v.interdiccion);
+                document.getElementById('chip_fuel').innerText = (v.fuel_principal !== undefined ? v.fuel_principal + ' t' : '-- t');
+
+                // Auto-abrir el modal de rutas cuando se pide una ruta nueva por voz
+                if (data.ruta_timestamp) {
+                    if (ultimaRutaTs === null) {
+                        ultimaRutaTs = data.ruta_timestamp; // primera carga: no abrir rutas antiguas
+                    } else if (data.ruta_timestamp !== ultimaRutaTs) {
+                        ultimaRutaTs = data.ruta_timestamp;
+                        cerrarTodosLosModales();
+                        abrirModal('modalRutas', cargarRutas);
+                    }
+                }
+            }).catch(err => console.log("Esperando al copiloto..."));
+        }, 1000);
+
+        function abrirModal(id, funcionCargar) {
+            let modal = document.getElementById(id);
+            if (modal.style.display === 'block') { modal.style.display = 'none'; return; }
+            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos'];
+            for (let idModal of idsModales) {
+                if (idModal !== id && document.getElementById(idModal).style.display === 'block') {
+                    alert("Debe cerrar la ventana actual antes de abrir otra.");
+                    return;
+                }
+            }
+            modal.style.display = 'block';
+            if (funcionCargar) funcionCargar();
+        }
+
+        function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function cerrarTodosLosModales() {
+            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos'].forEach(cerrarModal);
+        }
+
+        function cargarDescubrimientos() {
+            let form = document.getElementById('descForm');
+            let lista = (estadoDatos.descubrimientos || []);
+            if (!lista.length) { form.innerHTML = '<p style="color:#888;">Aún no hay descubrimientos valiosos registrados. Escanea sistemas para llenarlo.</p>'; return; }
+            form.innerHTML = lista.map(d =>
+                `<div class="config-item"><label>${d.primicia ? '⭐ ' : ''}${d.cuerpo}</label><span style="color:#33cc66;">${d.tipo}</span></div>`
+            ).join('');
+        }
+
+        function cargarConfig() {
+            fetch('/config')
+            .then(res => res.json())
+            .then(data => {
+                let form = document.getElementById('configForm');
+                form.innerHTML = '';
+                for (let accion in data) { form.innerHTML += `<div class="config-item"><label>${accion}:</label><input type="text" id="cfg_${accion}" value="${data[accion]}"></div>`; }
+            });
+            fetch('/ajustes')
+            .then(res => res.json())
+            .then(aj => {
+                document.getElementById('aj_tecla_ptt').value = aj.tecla_ptt || 'f4';
+                document.getElementById('aj_voz').value = aj.voz || 'es-ES-AlvaroNeural';
+                document.getElementById('aj_velocidad_voz').value = aj.velocidad_voz || '+8%';
+                document.getElementById('aj_auto_escaneo').value = (aj.auto_escaneo === false) ? 'no' : 'si';
+                document.getElementById('aj_boton_escaneo').value = aj.boton_escaneo || 'secundario';
+                document.getElementById('aj_mineria_pitidos').value = (aj.mineria_pitidos === true) ? 'si' : 'no';
+                document.getElementById('aj_palabra_activacion').value = aj.palabra_activacion || '';
+                document.getElementById('aj_api_key').placeholder = aj.api_key_claude_configurada ? '(configurada - escribir para cambiar)' : '(no configurada)';
+                document.getElementById('aj_api_key_groq').placeholder = aj.api_key_groq_configurada ? '(configurada - escribir para cambiar)' : '(no configurada)';
+            });
+        }
+        function guardarConfig() {
+            let inputs = document.querySelectorAll('#configForm input');
+            let nuevaConfig = {};
+            inputs.forEach(input => { let accion = input.id.replace('cfg_', ''); nuevaConfig[accion] = input.value; });
+
+            let nuevosAjustes = {
+                tecla_ptt: document.getElementById('aj_tecla_ptt').value.trim().toLowerCase(),
+                voz: document.getElementById('aj_voz').value,
+                velocidad_voz: document.getElementById('aj_velocidad_voz').value,
+                auto_escaneo: document.getElementById('aj_auto_escaneo').value === 'si',
+                boton_escaneo: document.getElementById('aj_boton_escaneo').value,
+                mineria_pitidos: document.getElementById('aj_mineria_pitidos').value === 'si',
+                palabra_activacion: document.getElementById('aj_palabra_activacion').value.trim().toLowerCase()
+            };
+            let apiKey = document.getElementById('aj_api_key').value.trim();
+            if (apiKey) nuevosAjustes.api_key_claude = apiKey;
+            let apiKeyGroq = document.getElementById('aj_api_key_groq').value.trim();
+            if (apiKeyGroq) nuevosAjustes.api_key_groq = apiKeyGroq;
+
+            Promise.all([
+                fetch('/guardar_config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nuevaConfig) }),
+                fetch('/guardar_ajustes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(nuevosAjustes) })
+            ]).then(() => {
+                document.getElementById('aj_api_key').value = '';
+                document.getElementById('aj_api_key_groq').value = '';
+                alert("Configuración guardada.");
+                cerrarModal('modalConfig');
+            }).catch(() => alert("Error al guardar la configuración."));
+        }
+
+        let pestanaIngenierosActual = 'nave';
+
+        function cambiarPestanaIngenieros(pestana) {
+            pestanaIngenierosActual = pestana;
+            document.getElementById('tabNave').style.background = pestana === 'nave' ? '#00aaff' : '#333';
+            document.getElementById('tabNave').style.color = pestana === 'nave' ? '#000' : '#00aaff';
+            document.getElementById('tabOdyssey').style.background = pestana === 'odyssey' ? '#00aaff' : '#333';
+            document.getElementById('tabOdyssey').style.color = pestana === 'odyssey' ? '#000' : '#00aaff';
+            document.getElementById('avisoOdyssey').style.display = pestana === 'odyssey' ? 'block' : 'none';
+            cargarIngenieros();
+        }
+
+        function cargarIngenieros() {
+            let endpoint = pestanaIngenierosActual === 'odyssey' ? '/ingenieros_odyssey' : '/ingenieros';
+            fetch(endpoint)
+            .then(res => res.json())
+            .then(dataIng => {
+                let form = document.getElementById('ingForm');
+                form.innerHTML = '';
+                let unlocked = estadoDatos.ingenieros_desbloqueados || [];
+                for (let nombre in dataIng) {
+                    let info = dataIng[nombre];
+                    let isUnlocked = unlocked.some(u => u.toLowerCase() === nombre.toLowerCase());
+                    let checkIcon = isUnlocked ? '<span class="ing-check">✅</span>' : '';
+                    form.innerHTML += `
+                        <div class="ing-item">
+                            <div class="ing-name">${nombre} ${checkIcon}</div>
+                            <div class="ing-data">Sistema: <span style="color:#00ffcc;">${info.Sistema}</span></div>
+                            <div class="ing-data">Base: <span style="color:#fff;">${info.Base}</span></div>
+                            <div class="ing-data">Especialidad: <span style="color:#fff;">${info.Especialidad}</span></div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        function cargarNave() {
+            let form = document.getElementById('naveForm');
+            form.innerHTML = '';
+            let mods = estadoDatos.modulos_nave || [];
+            if (mods.length === 0) { form.innerHTML = '<p style="color:#fff;">No hay módulos ingenierizados equipados en este momento.</p>'; return; }
+            mods.forEach(mod => {
+                form.innerHTML += `
+                    <div class="modulo-item">
+                        <div>
+                            <div class="modulo-name">${mod.slot} - ${mod.plano}</div>
+                            <div class="modulo-sug">${mod.sugerencia}</div>
+                        </div>
+                        <div class="modulo-level">${mod.nivel}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function cargarRutas() {
+            let form = document.getElementById('rutasForm');
+            form.innerHTML = '';
+            let ruta = estadoDatos.ruta_destino;
+            if (!ruta || !ruta.sistema) {
+                form.innerHTML = '<p style="color:#fff;">No hay ruta de compra activa. Pide por voz: "Dónde compro [material]".</p>';
+                return;
+            }
+            form.innerHTML = `
+                <div class="ruta-card">
+                    <div class="ruta-item"><strong>Artículo:</strong> <span style="color:#fff;">${ruta.item}</span></div>
+                    <div class="ruta-item"><strong>Sistema:</strong> <span style="color:#00ffcc; font-weight:bold;">${ruta.sistema}</span> <button class="copy-btn" onclick="copiarSistema('${ruta.sistema}')">📋 Copiar</button></div>
+                    <div class="ruta-item"><strong>Estación:</strong> <span style="color:#fff;">${ruta.estacion}</span></div>
+                    <div class="ruta-item"><strong>Distancia:</strong> <span style="color:#ffcc00;">${ruta.saltos}</span></div>
+                </div>
+            `;
+        }
+
+        function copiarSistema(sistema) {
+            navigator.clipboard.writeText(sistema).then(() => {
+                alert("Sistema copiado al portapapeles: " + sistema);
+            }).catch(err => {
+                alert("Error al copiar. Copia manualmente: " + sistema);
+            });
+        }
+    </script>
+</body>
+</html>

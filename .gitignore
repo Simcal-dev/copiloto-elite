@@ -1,0 +1,20 @@
+# --- Datos personales y secretos (NUNCA subir) ---
+# ajustes.json contiene tus claves API de Claude/Groq
+ajustes.json
+# memoria.json es tu objetivo personal guardado
+memoria.json
+
+# --- Archivos generados por el programa ---
+# materiales_aprendidos.json se reconstruye solo desde el journal
+materiales_aprendidos.json
+# audios TTS cacheados
+cache_voz/
+__pycache__/
+*.pyc
+
+# --- Modelo de voz offline (pesado, se descarga aparte) ---
+modelo_vosk/
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini

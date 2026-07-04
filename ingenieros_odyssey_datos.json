@@ -1,0 +1,155 @@
+{
+  "jude navarro": {
+    "sistema": "Aurai",
+    "base": "Marshall's Drift",
+    "especialidad": "Force — trajes (capacidad de munición extra, resistencia al daño, daño cuerpo a cuerpo) y armas (velocidad de recarga, capacidad de cargador)",
+    "desbloqueo": {
+      "tipo": "mision",
+      "descripcion": "Completar 10 misiones de restaurar/reactivar estación de energía",
+      "confianza": "media"
+    }
+  },
+  "domino green": {
+    "sistema": "Orishis",
+    "base": "The Jackrabbit",
+    "especialidad": "Trajes y armas — menor consumo de batería de herramientas, mayor seguimiento, capacidad extra de mochila, estabilidad, mayor alcance",
+    "desbloqueo": {
+      "tipo": "viaje",
+      "descripcion": "Viajar 100 años luz en lanzadera (shuttle)",
+      "confianza": "media"
+    },
+    "referido_de": {
+      "ingeniero": "kit fowler",
+      "requisito": "5 Push",
+      "confianza": "media"
+    }
+  },
+  "hero ferrari": {
+    "sistema": "Siris",
+    "base": "Nevermore Terrace",
+    "especialidad": "Dynamic",
+    "desbloqueo": {
+      "tipo": "mision",
+      "descripcion": "Completar 10 zonas de conflicto de superficie",
+      "confianza": "media"
+    },
+    "referido_de": {
+      "ingeniero": null,
+      "requisito": "5 Settlement Defence Plans",
+      "confianza": "no_verificado"
+    }
+  },
+  "kit fowler": {
+    "sistema": "Capoya",
+    "base": "The Last Call",
+    "especialidad": "Force",
+    "desbloqueo": {
+      "tipo": "no_verificado",
+      "descripcion": "Vender Encuestas de Opinión (Opinion Polls) a un camarero. La cantidad ha cambiado varias veces entre parches (documentado: 40 → 20 → 10 → 5). No hay fuente fechada tras la actualización de Operaciones que confirme la cifra actual — verifíquelo en el juego.",
+      "confianza": "no_verificado"
+    }
+  },
+  "wellington beck": {
+    "sistema": "Jolapa",
+    "base": "Beck Facility",
+    "especialidad": "Strategic",
+    "desbloqueo": {
+      "tipo": "no_verificado",
+      "descripcion": "Vender Entretenimiento Clásico, Entretenimiento Multimedia y Cat Media a un camarero. Cantidad exacta no verificada.",
+      "confianza": "no_verificado"
+    }
+  },
+  "terra velasquez": {
+    "sistema": "Shou Xing",
+    "base": "Rascal's Choice",
+    "especialidad": "Dynamic",
+    "desbloqueo": {
+      "tipo": "mision",
+      "descripcion": "Completar 6 misiones de robo/atraco encubierto (covert theft/heist específicamente; otras misiones no cuentan según foro oficial de Frontier)",
+      "confianza": "media"
+    }
+  },
+  "uma laszlo": {
+    "sistema": "Xuane",
+    "base": "Laszlo's Resolve",
+    "especialidad": "Force",
+    "desbloqueo": {
+      "tipo": "reputacion",
+      "descripcion": "Alcanzar reputación 'Hostil' (Unfriendly) o inferior con Sirius Corporation",
+      "confianza": "alta",
+      "nota": "Confirmado por 4 fuentes independientes (Inara, EDSM, Fandom, foro oficial de Frontier)."
+    }
+  },
+  "oden geiger": {
+    "sistema": "Candiaei",
+    "base": "Ankh's Promise",
+    "especialidad": "Strategic",
+    "desbloqueo": {
+      "tipo": "venta_datos",
+      "descripcion": "Vender 20 unidades (combinadas) de Muestra Biológica, Datos Genéticos de Empleado e Investigación Genética a un camarero",
+      "confianza": "media"
+    },
+    "referido_de": {
+      "ingeniero": "terra velasquez",
+      "requisito": null,
+      "confianza": "media"
+    }
+  },
+  "yarden bond": {
+    "sistema": "Bayan",
+    "base": "Salamander Bank",
+    "especialidad": "No verificada en las fuentes disponibles",
+    "desbloqueo": {
+      "tipo": "venta_datos",
+      "descripcion": "Vender 5 Planes de Campaña de Difamación (Smear Campaign Plans) a un camarero (reducido de 8 según notas de parche)",
+      "confianza": "media"
+    }
+  },
+  "baltanos": {
+    "sistema": "Deriso",
+    "base": "The Divine Apparatus",
+    "especialidad": "Dynamic",
+    "desbloqueo": {
+      "tipo": "reputacion",
+      "descripcion": "Alcanzar reputación 'Amistosa' (Friendly) con el Consejo de Colonia",
+      "confianza": "media"
+    },
+    "referido_de": {
+      "ingeniero": null,
+      "requisito": "10 Faction Associates",
+      "confianza": "media"
+    }
+  },
+  "eleanor bresa": {
+    "sistema": "Desy",
+    "base": "Bresa Modifications",
+    "especialidad": "Force",
+    "desbloqueo": {
+      "tipo": "mision",
+      "descripcion": "Visitar 5 asentamientos en la región de Colonia",
+      "confianza": "media",
+      "nota": "Pago inicial de servicio: 10 Diseños Digitales (Digital Designs)."
+    }
+  },
+  "rosa dayette": {
+    "sistema": "Kojeara",
+    "base": "No verificada en las fuentes disponibles",
+    "especialidad": "No verificada en las fuentes disponibles",
+    "desbloqueo": {
+      "tipo": "venta_datos",
+      "descripcion": "Vender 10 unidades (combinadas) de Recetas Culinarias/Recetas de Cóctel en Colonia",
+      "confianza": "media",
+      "nota": "Para subir de rango: 10 Instrucciones de Fabricación (Manufacturing Instructions)."
+    }
+  },
+  "yi shen": {
+    "sistema": "Einheriar",
+    "base": "Eidolon Hold",
+    "especialidad": "No verificada en las fuentes disponibles (una fuente sugiere 'Híbrida', sin confirmar)",
+    "desbloqueo": {
+      "tipo": "referidos_combinados",
+      "descripcion": "Se desbloquea completando los referidos de Baltanos, Eleanor Bresa y Rosa Dayette — no tiene requisito propio adicional confirmado",
+      "confianza": "media"
+    }
+  }
+}

@@ -1,0 +1,1235 @@
+{
+  "iron": {
+    "simbolo": "Iron",
+    "nombre_en": "Iron",
+    "nombre_es": "Hierro",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "nickel": {
+    "simbolo": "Nickel",
+    "nombre_en": "Nickel",
+    "nombre_es": "Níquel",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "tin": {
+    "simbolo": "Tin",
+    "nombre_en": "Tin",
+    "nombre_es": "Estaño",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "zinc": {
+    "simbolo": "Zinc",
+    "nombre_en": "Zinc",
+    "nombre_es": "Zinc",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "carbon": {
+    "simbolo": "Carbon",
+    "nombre_en": "Carbon",
+    "nombre_es": "Carbono",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "sulphur": {
+    "simbolo": "Sulphur",
+    "nombre_en": "Sulphur",
+    "nombre_es": "Azufre",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "phosphorus": {
+    "simbolo": "Phosphorus",
+    "nombre_en": "Phosphorus",
+    "nombre_es": "Fósforo",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "manganese": {
+    "simbolo": "Manganese",
+    "nombre_en": "Manganese",
+    "nombre_es": "Manganeso",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "selenium": {
+    "simbolo": "Selenium",
+    "nombre_en": "Selenium",
+    "nombre_es": "Selenio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "chromium": {
+    "simbolo": "Chromium",
+    "nombre_en": "Chromium",
+    "nombre_es": "Cromo",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "vanadium": {
+    "simbolo": "Vanadium",
+    "nombre_en": "Vanadium",
+    "nombre_es": "Vanadio",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "germanium": {
+    "simbolo": "Germanium",
+    "nombre_en": "Germanium",
+    "nombre_es": "Germanio",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "cadmium": {
+    "simbolo": "Cadmium",
+    "nombre_en": "Cadmium",
+    "nombre_es": "Cadmio",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "tungsten": {
+    "simbolo": "Tungsten",
+    "nombre_en": "Tungsten",
+    "nombre_es": "Tungsteno",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "arsenic": {
+    "simbolo": "Arsenic",
+    "nombre_en": "Arsenic",
+    "nombre_es": "Arsénico",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "molybdenum": {
+    "simbolo": "Molybdenum",
+    "nombre_en": "Molybdenum",
+    "nombre_es": "Molibdeno",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "niobium": {
+    "simbolo": "Niobium",
+    "nombre_en": "Niobium",
+    "nombre_es": "Niobio",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "zirconium": {
+    "simbolo": "Zirconium",
+    "nombre_en": "Zirconium",
+    "nombre_es": "Zirconio",
+    "categoria": "Crudo",
+    "grado": 2,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "mercury": {
+    "simbolo": "Mercury",
+    "nombre_en": "Mercury",
+    "nombre_es": "Mercurio",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "yttrium": {
+    "simbolo": "Yttrium",
+    "nombre_en": "Yttrium",
+    "nombre_es": "Itrio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "tellurium": {
+    "simbolo": "Tellurium",
+    "nombre_en": "Tellurium",
+    "nombre_es": "Telurio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "polonium": {
+    "simbolo": "Polonium",
+    "nombre_en": "Polonium",
+    "nombre_es": "Polonio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "technetium": {
+    "simbolo": "Technetium",
+    "nombre_en": "Technetium",
+    "nombre_es": "Tecnecio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "ruthenium": {
+    "simbolo": "Ruthenium",
+    "nombre_en": "Ruthenium",
+    "nombre_es": "Rutenio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "antimony": {
+    "simbolo": "Antimony",
+    "nombre_en": "Antimony",
+    "nombre_es": "Antimonio",
+    "categoria": "Crudo",
+    "grado": 4,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "gridresistors": {
+    "simbolo": "GridResistors",
+    "nombre_en": "Grid Resistors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Capacitors",
+    "grupo_es": "Condensadores"
+  },
+  "crystalshards": {
+    "simbolo": "CrystalShards",
+    "nombre_en": "Crystal Shards",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Crystals",
+    "grupo_es": "Cristales"
+  },
+  "temperedalloys": {
+    "simbolo": "TemperedAlloys",
+    "nombre_en": "Tempered Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Thermic",
+    "grupo_es": "Térmico"
+  },
+  "basicconductors": {
+    "simbolo": "BasicConductors",
+    "nombre_en": "Basic Conductors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Conductive",
+    "grupo_es": "Conductores"
+  },
+  "mechanicalscrap": {
+    "simbolo": "MechanicalScrap",
+    "nombre_en": "Mechanical Scrap",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Mechanical Components",
+    "grupo_es": "Componentes Mecánicos"
+  },
+  "heatconductionwiring": {
+    "simbolo": "HeatConductionWiring",
+    "nombre_en": "Heat Conduction Wiring",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Heat",
+    "grupo_es": "Térmico"
+  },
+  "wornshieldemitters": {
+    "simbolo": "WornShieldEmitters",
+    "nombre_en": "Worn Shield Emitters",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Shielding",
+    "grupo_es": "Blindaje"
+  },
+  "compactcomposites": {
+    "simbolo": "CompactComposites",
+    "nombre_en": "Compact Composites",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Composite",
+    "grupo_es": "Compuestos"
+  },
+  "salvagedalloys": {
+    "simbolo": "SalvagedAlloys",
+    "nombre_en": "Salvaged Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Alloys",
+    "grupo_es": "Aleaciones"
+  },
+  "chemicalstorageunits": {
+    "simbolo": "ChemicalStorageUnits",
+    "nombre_en": "Chemical Storage Units",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "Chemical",
+    "grupo_es": "Química"
+  },
+  "hybridcapacitors": {
+    "simbolo": "HybridCapacitors",
+    "nombre_en": "Hybrid Capacitors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Capacitors",
+    "grupo_es": "Condensadores"
+  },
+  "uncutfocuscrystals": {
+    "simbolo": "UncutFocusCrystals",
+    "nombre_en": "Flawed Focus Crystals",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Crystals",
+    "grupo_es": "Cristales"
+  },
+  "heatresistantceramics": {
+    "simbolo": "HeatResistantCeramics",
+    "nombre_en": "Heat Resistant Ceramics",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Thermic",
+    "grupo_es": "Térmico"
+  },
+  "conductivecomponents": {
+    "simbolo": "ConductiveComponents",
+    "nombre_en": "Conductive Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Conductive",
+    "grupo_es": "Conductores"
+  },
+  "mechanicalequipment": {
+    "simbolo": "MechanicalEquipment",
+    "nombre_en": "Mechanical Equipment",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Mechanical Components",
+    "grupo_es": "Componentes Mecánicos"
+  },
+  "heatdispersionplate": {
+    "simbolo": "HeatDispersionPlate",
+    "nombre_en": "Heat Dispersion Plate",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Heat",
+    "grupo_es": "Térmico"
+  },
+  "shieldemitters": {
+    "simbolo": "ShieldEmitters",
+    "nombre_en": "Shield Emitters",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Shielding",
+    "grupo_es": "Blindaje"
+  },
+  "filamentcomposites": {
+    "simbolo": "FilamentComposites",
+    "nombre_en": "Filament Composites",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Composite",
+    "grupo_es": "Compuestos"
+  },
+  "galvanisingalloys": {
+    "simbolo": "GalvanisingAlloys",
+    "nombre_en": "Galvanising Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Alloys",
+    "grupo_es": "Aleaciones"
+  },
+  "chemicalprocessors": {
+    "simbolo": "ChemicalProcessors",
+    "nombre_en": "Chemical Processors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "Chemical",
+    "grupo_es": "Química"
+  },
+  "electrochemicalarrays": {
+    "simbolo": "ElectrochemicalArrays",
+    "nombre_en": "Electrochemical Arrays",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Capacitors",
+    "grupo_es": "Condensadores"
+  },
+  "focuscrystals": {
+    "simbolo": "FocusCrystals",
+    "nombre_en": "Focus Crystals",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Crystals",
+    "grupo_es": "Cristales"
+  },
+  "precipitatedalloys": {
+    "simbolo": "PrecipitatedAlloys",
+    "nombre_en": "Precipitated Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Thermic",
+    "grupo_es": "Térmico"
+  },
+  "conductiveceramics": {
+    "simbolo": "ConductiveCeramics",
+    "nombre_en": "Conductive Ceramics",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Conductive",
+    "grupo_es": "Conductores"
+  },
+  "mechanicalcomponents": {
+    "simbolo": "MechanicalComponents",
+    "nombre_en": "Mechanical Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Mechanical Components",
+    "grupo_es": "Componentes Mecánicos"
+  },
+  "heatexchangers": {
+    "simbolo": "HeatExchangers",
+    "nombre_en": "Heat Exchangers",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Heat",
+    "grupo_es": "Térmico"
+  },
+  "shieldingsensors": {
+    "simbolo": "ShieldingSensors",
+    "nombre_en": "Shielding Sensors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Shielding",
+    "grupo_es": "Blindaje"
+  },
+  "highdensitycomposites": {
+    "simbolo": "HighDensityComposites",
+    "nombre_en": "High Density Composites",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Composite",
+    "grupo_es": "Compuestos"
+  },
+  "phasealloys": {
+    "simbolo": "PhaseAlloys",
+    "nombre_en": "Phase Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Alloys",
+    "grupo_es": "Aleaciones"
+  },
+  "chemicaldistillery": {
+    "simbolo": "ChemicalDistillery",
+    "nombre_en": "Chemical Distillery",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "Chemical",
+    "grupo_es": "Química"
+  },
+  "polymercapacitors": {
+    "simbolo": "PolymerCapacitors",
+    "nombre_en": "Polymer Capacitors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Capacitors",
+    "grupo_es": "Condensadores"
+  },
+  "refinedfocuscrystals": {
+    "simbolo": "RefinedFocusCrystals",
+    "nombre_en": "Refined Focus Crystals",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Crystals",
+    "grupo_es": "Cristales"
+  },
+  "thermicalloys": {
+    "simbolo": "ThermicAlloys",
+    "nombre_en": "Thermic Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Thermic",
+    "grupo_es": "Térmico"
+  },
+  "conductivepolymers": {
+    "simbolo": "ConductivePolymers",
+    "nombre_en": "Conductive Polymers",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Conductive",
+    "grupo_es": "Conductores"
+  },
+  "configurablecomponents": {
+    "simbolo": "ConfigurableComponents",
+    "nombre_en": "Configurable Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Mechanical Components",
+    "grupo_es": "Componentes Mecánicos"
+  },
+  "heatvanes": {
+    "simbolo": "HeatVanes",
+    "nombre_en": "Heat Vanes",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Heat",
+    "grupo_es": "Térmico"
+  },
+  "compoundshielding": {
+    "simbolo": "CompoundShielding",
+    "nombre_en": "Compound Shielding",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Shielding",
+    "grupo_es": "Blindaje"
+  },
+  "fedproprietarycomposites": {
+    "simbolo": "FedProprietaryComposites",
+    "nombre_en": "Proprietary Composites",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Composite",
+    "grupo_es": "Compuestos"
+  },
+  "protolightalloys": {
+    "simbolo": "ProtoLightAlloys",
+    "nombre_en": "Proto Light Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Alloys",
+    "grupo_es": "Aleaciones"
+  },
+  "chemicalmanipulators": {
+    "simbolo": "ChemicalManipulators",
+    "nombre_en": "Chemical Manipulators",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "Chemical",
+    "grupo_es": "Química"
+  },
+  "militarysupercapacitors": {
+    "simbolo": "MilitarySupercapacitors",
+    "nombre_en": "Military Supercapacitors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Capacitors",
+    "grupo_es": "Condensadores"
+  },
+  "exquisitefocuscrystals": {
+    "simbolo": "ExquisiteFocusCrystals",
+    "nombre_en": "Exquisite Focus Crystals",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Crystals",
+    "grupo_es": "Cristales"
+  },
+  "militarygradealloys": {
+    "simbolo": "MilitaryGradeAlloys",
+    "nombre_en": "Military Grade Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Thermic",
+    "grupo_es": "Térmico"
+  },
+  "biotechconductors": {
+    "simbolo": "BiotechConductors",
+    "nombre_en": "Biotech Conductors",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Conductive",
+    "grupo_es": "Conductores"
+  },
+  "improvisedcomponents": {
+    "simbolo": "ImprovisedComponents",
+    "nombre_en": "Improvised Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Mechanical Components",
+    "grupo_es": "Componentes Mecánicos"
+  },
+  "protoheatradiators": {
+    "simbolo": "ProtoHeatRadiators",
+    "nombre_en": "Proto Heat Radiators",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Heat",
+    "grupo_es": "Térmico"
+  },
+  "imperialshielding": {
+    "simbolo": "ImperialShielding",
+    "nombre_en": "Imperial Shielding",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Shielding",
+    "grupo_es": "Blindaje"
+  },
+  "fedcorecomposites": {
+    "simbolo": "FedCoreComposites",
+    "nombre_en": "Core Dynamics Composites",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Composite",
+    "grupo_es": "Compuestos"
+  },
+  "protoradiolicalloys": {
+    "simbolo": "ProtoRadiolicAlloys",
+    "nombre_en": "Proto Radiolic Alloys",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Alloys",
+    "grupo_es": "Aleaciones"
+  },
+  "pharmaceuticalisolators": {
+    "simbolo": "PharmaceuticalIsolators",
+    "nombre_en": "Pharmaceutical Isolators",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "Chemical",
+    "grupo_es": "Química"
+  },
+  "legacyfirmware": {
+    "simbolo": "LegacyFirmware",
+    "nombre_en": "Specialised Legacy Firmware",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 1,
+    "grupo_en": "Encoded Firmware",
+    "grupo_es": "Firmware Codificado"
+  },
+  "encryptedfiles": {
+    "simbolo": "EncryptedFiles",
+    "nombre_en": "Unusual Encrypted Files",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 1,
+    "grupo_en": "Encryption Files",
+    "grupo_es": "Archivos de Encriptación"
+  },
+  "bulkscandata": {
+    "simbolo": "BulkScanData",
+    "nombre_en": "Anomalous Bulk Scan Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 1,
+    "grupo_en": "Data Archives",
+    "grupo_es": "Archivos de Datos"
+  },
+  "disruptedwakeechoes": {
+    "simbolo": "DisruptedWakeEchoes",
+    "nombre_en": "Atypical Disrupted Wake Echoes",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 1,
+    "grupo_en": "Wake Scans",
+    "grupo_es": "Escaneos de Estela"
+  },
+  "scrambledemissiondata": {
+    "simbolo": "ScrambledEmissionData",
+    "nombre_en": "Exceptional Scrambled Emission Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 1,
+    "grupo_en": "Emission Data",
+    "grupo_es": "Datos de Emisión"
+  },
+  "shieldcyclerecordings": {
+    "simbolo": "ShieldCycleRecordings",
+    "nombre_en": "Distorted Shield Cycle Recordings",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 1,
+    "grupo_en": "Shield Data",
+    "grupo_es": "Datos de Escudos"
+  },
+  "consumerfirmware": {
+    "simbolo": "ConsumerFirmware",
+    "nombre_en": "Modified Consumer Firmware",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "Encoded Firmware",
+    "grupo_es": "Firmware Codificado"
+  },
+  "encryptioncodes": {
+    "simbolo": "EncryptionCodes",
+    "nombre_en": "Tagged Encryption Codes",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "Encryption Files",
+    "grupo_es": "Archivos de Encriptación"
+  },
+  "scanarchives": {
+    "simbolo": "ScanArchives",
+    "nombre_en": "Unidentified Scan Archives",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "Data Archives",
+    "grupo_es": "Archivos de Datos"
+  },
+  "fsdtelemetry": {
+    "simbolo": "FSDTelemetry",
+    "nombre_en": "Anomalous FSD Telemetry",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "Wake Scans",
+    "grupo_es": "Escaneos de Estela"
+  },
+  "archivedemissiondata": {
+    "simbolo": "ArchivedEmissionData",
+    "nombre_en": "Irregular Emission Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "Emission Data",
+    "grupo_es": "Datos de Emisión"
+  },
+  "shieldsoakanalysis": {
+    "simbolo": "ShieldSoakAnalysis",
+    "nombre_en": "Inconsistent Shield Soak Analysis",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "Shield Data",
+    "grupo_es": "Datos de Escudos"
+  },
+  "industrialfirmware": {
+    "simbolo": "IndustrialFirmware",
+    "nombre_en": "Cracked Industrial Firmware",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "Encoded Firmware",
+    "grupo_es": "Firmware Codificado"
+  },
+  "symmetrickeys": {
+    "simbolo": "SymmetricKeys",
+    "nombre_en": "Open Symmetric Keys",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "Encryption Files",
+    "grupo_es": "Archivos de Encriptación"
+  },
+  "scandatabanks": {
+    "simbolo": "ScanDatabanks",
+    "nombre_en": "Classified Scan Databanks",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "Data Archives",
+    "grupo_es": "Archivos de Datos"
+  },
+  "wakesolutions": {
+    "simbolo": "WakeSolutions",
+    "nombre_en": "Strange Wake Solutions",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "Wake Scans",
+    "grupo_es": "Escaneos de Estela"
+  },
+  "emissiondata": {
+    "simbolo": "EmissionData",
+    "nombre_en": "Unexpected Emission Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "Emission Data",
+    "grupo_es": "Datos de Emisión"
+  },
+  "shielddensityreports": {
+    "simbolo": "ShieldDensityReports",
+    "nombre_en": "Untypical Shield Scans ",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "Shield Data",
+    "grupo_es": "Datos de Escudos"
+  },
+  "securityfirmware": {
+    "simbolo": "SecurityFirmware",
+    "nombre_en": "Security Firmware Patch",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "Encoded Firmware",
+    "grupo_es": "Firmware Codificado"
+  },
+  "encryptionarchives": {
+    "simbolo": "EncryptionArchives",
+    "nombre_en": "Atypical Encryption Archives",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "Encryption Files",
+    "grupo_es": "Archivos de Encriptación"
+  },
+  "encodedscandata": {
+    "simbolo": "EncodedScanData",
+    "nombre_en": "Divergent Scan Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "Data Archives",
+    "grupo_es": "Archivos de Datos"
+  },
+  "hyperspacetrajectories": {
+    "simbolo": "HyperspaceTrajectories",
+    "nombre_en": "Eccentric Hyperspace Trajectories",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "Wake Scans",
+    "grupo_es": "Escaneos de Estela"
+  },
+  "decodedemissiondata": {
+    "simbolo": "DecodedEmissionData",
+    "nombre_en": "Decoded Emission Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "Emission Data",
+    "grupo_es": "Datos de Emisión"
+  },
+  "shieldpatternanalysis": {
+    "simbolo": "ShieldPatternAnalysis",
+    "nombre_en": "Aberrant Shield Pattern Analysis",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "Shield Data",
+    "grupo_es": "Datos de Escudos"
+  },
+  "embeddedfirmware": {
+    "simbolo": "EmbeddedFirmware",
+    "nombre_en": "Modified Embedded Firmware",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "Encoded Firmware",
+    "grupo_es": "Firmware Codificado"
+  },
+  "adaptiveencryptors": {
+    "simbolo": "AdaptiveEncryptors",
+    "nombre_en": "Adaptive Encryptors Capture",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "Encryption Files",
+    "grupo_es": "Archivos de Encriptación"
+  },
+  "classifiedscandata": {
+    "simbolo": "ClassifiedScanData",
+    "nombre_en": "Classified Scan Fragment",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "Data Archives",
+    "grupo_es": "Archivos de Datos"
+  },
+  "dataminedwake": {
+    "simbolo": "DataminedWake",
+    "nombre_en": "Datamined Wake Exceptions",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "Wake Scans",
+    "grupo_es": "Escaneos de Estela"
+  },
+  "compactemissionsdata": {
+    "simbolo": "CompactEmissionsData",
+    "nombre_en": "Abnormal Compact Emissions Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "Emission Data",
+    "grupo_es": "Datos de Emisión"
+  },
+  "shieldfrequencydata": {
+    "simbolo": "ShieldFrequencyData",
+    "nombre_en": "Peculiar Shield Frequency Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "Shield Data",
+    "grupo_es": "Datos de Escudos"
+  },
+  "unknownenergysource": {
+    "simbolo": "UnknownEnergySource",
+    "nombre_en": "Sensor Fragment",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "unknownshipsignature": {
+    "simbolo": "UnknownShipSignature",
+    "nombre_en": "Thargoid Ship Signature",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "unknownwakedata": {
+    "simbolo": "UnknownWakeData",
+    "nombre_en": "Thargoid Wake Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "ancientlanguagedata": {
+    "simbolo": "AncientLanguageData",
+    "nombre_en": "Pattern Delta Obelisk Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "ancientbiologicaldata": {
+    "simbolo": "AncientBiologicalData",
+    "nombre_en": "Pattern Alpha Obelisk Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "ancientculturaldata": {
+    "simbolo": "AncientCulturalData",
+    "nombre_en": "Pattern Beta Obelisk Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "ancienthistoricaldata": {
+    "simbolo": "AncientHistoricalData",
+    "nombre_en": "Pattern Gamma Obelisk Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "ancienttechnologicaldata": {
+    "simbolo": "AncientTechnologicalData",
+    "nombre_en": "Pattern Epsilon Obelisk Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_compositiondata": {
+    "simbolo": "TG_CompositionData",
+    "nombre_en": "Thargoid Material Composition Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_residuedata": {
+    "simbolo": "TG_ResidueData",
+    "nombre_en": "Thargoid Residue Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_structuraldata": {
+    "simbolo": "TG_StructuralData",
+    "nombre_en": "Thargoid Structural Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 2,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "unknowncarapace": {
+    "simbolo": "UnknownCarapace",
+    "nombre_en": "Thargoid Carapace",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "unknownenergycell": {
+    "simbolo": "UnknownEnergyCell",
+    "nombre_en": "Thargoid Energy Cell",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "unknownorganiccircuitry": {
+    "simbolo": "UnknownOrganicCircuitry",
+    "nombre_en": "Thargoid Organic Circuitry",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "unknowntechnologycomponents": {
+    "simbolo": "UnknownTechnologyComponents",
+    "nombre_en": "Thargoid Technological Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_biomechanicalconduits": {
+    "simbolo": "TG_BioMechanicalConduits",
+    "nombre_en": "Bio-Mechanical Conduits",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_propulsionelement": {
+    "simbolo": "TG_PropulsionElement",
+    "nombre_en": "Propulsion Elements",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 5,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_weaponparts": {
+    "simbolo": "TG_WeaponParts",
+    "nombre_en": "Weapon Parts",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_wreckagecomponents": {
+    "simbolo": "TG_WreckageComponents",
+    "nombre_en": "Wreckage Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_shipflightdata": {
+    "simbolo": "TG_ShipFlightData",
+    "nombre_en": "Ship Flight Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "tg_shipsystemsdata": {
+    "simbolo": "TG_ShipSystemsData",
+    "nombre_en": "Ship Systems Data",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_powercell": {
+    "simbolo": "Guardian_PowerCell",
+    "nombre_en": "Guardian Power Cell",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_powerconduit": {
+    "simbolo": "Guardian_PowerConduit",
+    "nombre_en": "Guardian Power Conduit",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 2,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_techcomponent": {
+    "simbolo": "Guardian_TechComponent",
+    "nombre_en": "Guardian Technology Component",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_sentinel_weaponparts": {
+    "simbolo": "Guardian_Sentinel_WeaponParts",
+    "nombre_en": "Guardian Sentinel Weapon Parts",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 3,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_sentinel_wreckagecomponents": {
+    "simbolo": "Guardian_Sentinel_WreckageComponents",
+    "nombre_en": "Guardian Sentinel Wreckage Components",
+    "nombre_es": null,
+    "categoria": "Fabricado",
+    "grado": 1,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_weaponblueprint": {
+    "simbolo": "Guardian_WeaponBlueprint",
+    "nombre_en": "Guardian Weapon Blueprint Segment",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_moduleblueprint": {
+    "simbolo": "Guardian_ModuleBlueprint",
+    "nombre_en": "Guardian Module Blueprint Segment",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 4,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "guardian_vesselblueprint": {
+    "simbolo": "Guardian_VesselBlueprint",
+    "nombre_en": "Guardian Vessel Blueprint Segment",
+    "nombre_es": null,
+    "categoria": "Codificado",
+    "grado": 5,
+    "grupo_en": "None",
+    "grupo_es": "General"
+  },
+  "rhenium": {
+    "simbolo": "Rhenium",
+    "nombre_en": "Rhenium",
+    "nombre_es": "Renio",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "lead": {
+    "simbolo": "Lead",
+    "nombre_en": "Lead",
+    "nombre_es": "Plomo",
+    "categoria": "Crudo",
+    "grado": 1,
+    "grupo_en": null,
+    "grupo_es": null
+  },
+  "boron": {
+    "simbolo": "Boron",
+    "nombre_en": "Boron",
+    "nombre_es": "Boro",
+    "categoria": "Crudo",
+    "grado": 3,
+    "grupo_en": null,
+    "grupo_es": null
+  }
+}

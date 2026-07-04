@@ -1,0 +1,25 @@
+# Copiloto Elite - dependencias
+# Instalar con: pip install -r requirements.txt
+pyttsx3
+SpeechRecognition
+PyAudio
+keyboard
+requests
+pyperclip
+
+# IA de a bordo (comando de voz "consulta ..."). Requiere clave API de Claude
+# (configurable en el panel CONFIG o variable de entorno ANTHROPIC_API_KEY)
+anthropic
+
+# Voz neuronal online (Edge TTS) - mucho mas natural que pyttsx3.
+# Si no hay internet o fallan, el copiloto usa pyttsx3 (voz local) automaticamente.
+edge-tts
+playsound==1.2.2
+
+# --- OPCIONAL: reconocimiento de voz OFFLINE (sin Google) y PALABRA DE ACTIVACION ---
+# Sirve para dos cosas: respaldo si Google no responde, y para la palabra de
+# activacion (di "ordenador" en vez de pulsar la tecla; se configura en el panel CONFIG).
+# 1. pip install vosk
+# 2. Descarga el modelo español "vosk-model-small-es-0.42" de https://alphacephei.com/vosk/models
+# 3. Descomprímelo en una carpeta llamada "modelo_vosk" junto a leer_ubicacion.py
+# vosk

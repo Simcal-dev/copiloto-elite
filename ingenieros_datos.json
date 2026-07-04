@@ -1,0 +1,348 @@
+{
+  "felicity farseer": {
+    "sistema": "Deciat",
+    "base": "Farseer Inc",
+    "especialidad": "Propulsor de Salto, Motores, Amplificadores de Escudo, Generador de Energía, Escáneres",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Meta-Alloys",
+      "nombre_es": "Aleación Meta",
+      "cantidad": 1,
+      "confianza": "alta",
+      "commodity_simbolo": "metaalloys"
+    }
+  },
+  "elvira martuuk": {
+    "sistema": "Khun",
+    "base": "Long Sight Base",
+    "especialidad": "Propulsor de Salto, Bancos de Células de Escudo, Generador de Escudo, Motores",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Soontill Relics",
+      "nombre_es": "Reliquias de Soontill",
+      "cantidad": 3,
+      "confianza": "alta",
+      "commodity_simbolo": "soontillrelics"
+    },
+    "condicion_previa": {
+      "texto": "Viajar 300 años luz desde el sistema inicial (dato no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  },
+  "lei cheung": {
+    "sistema": "Laksak",
+    "base": "Trader's Rest",
+    "especialidad": "Escudos y Escáneres (Escáner de Superficie, Sensores, Amplificador y Generador de Escudo)",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Gold",
+      "nombre_es": "Oro",
+      "cantidad": 200,
+      "confianza": "alta",
+      "commodity_simbolo": "gold"
+    }
+  },
+  "liz ryder": {
+    "sistema": "Eurybia",
+    "base": "Demolition Unlimited",
+    "especialidad": "Blindaje, Paquetes de Refuerzo de Casco, Lanzaminas, Misiles, Torpedos",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Landmines",
+      "nombre_es": "Minas Terrestres",
+      "cantidad": 200,
+      "confianza": "alta",
+      "commodity_simbolo": "landmines"
+    }
+  },
+  "marco qwent": {
+    "sistema": "Sirius",
+    "base": "Qwent Research Base",
+    "especialidad": "Distribuidor de Energía, Planta de Energía",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Modular Terminals",
+      "nombre_es": "Terminales Modulares",
+      "cantidad": 25,
+      "confianza": "alta",
+      "commodity_simbolo": "modularterminals"
+    },
+    "condicion_previa": {
+      "texto": "Invitación de Sirius Corporation (requisito confirmado, mecanismo exacto no detallado)",
+      "confianza": "alta"
+    }
+  },
+  "professor palin": {
+    "sistema": "Arque",
+    "base": "Abel Laboratory",
+    "especialidad": "Propulsor de Salto, Motores",
+    "desbloqueo": {
+      "tipo": "material_ingenieria",
+      "commodity_en": "UnknownEnergySource",
+      "nombre_es": "Fragmento de Sensor",
+      "cantidad": 25,
+      "confianza": "alta",
+      "categoria_materia": "Fabricado"
+    }
+  },
+  "selene jean": {
+    "sistema": "Kuk",
+    "base": "Prospector's Rest",
+    "especialidad": "Blindaje, Paquete de Refuerzo de Casco",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Painite",
+      "nombre_es": "Painita (minada)",
+      "cantidad": 10,
+      "confianza": "alta",
+      "commodity_simbolo": "painite"
+    }
+  },
+  "the dweller": {
+    "sistema": "Wyrd",
+    "base": "Black Hide",
+    "especialidad": "Láseres (Pulso, Ráfaga, Haz), Distribuidor de Energía",
+    "desbloqueo": {
+      "tipo": "creditos",
+      "cantidad_creditos": 500000,
+      "confianza": "alta"
+    },
+    "condicion_previa": {
+      "texto": "Vender en 5 Mercados Negros (no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  },
+  "tod 'the blaster' mcquinn": {
+    "sistema": "Wolf 397",
+    "base": "Trophy Camp",
+    "especialidad": "Cañón, Cañón de Fragmentación, Multicañón, Cañón de Riel",
+    "desbloqueo": {
+      "tipo": "creditos_bono_recompensa",
+      "cantidad_creditos": 100000,
+      "confianza": "alta",
+      "nota": "Se canjea en el mostrador de recompensas de la estación, no se lleva como carga."
+    }
+  },
+  "zacariah nemo": {
+    "sistema": "Yoru",
+    "base": "Nemo Cyber Party Base",
+    "especialidad": "Cañón de Fragmentación, Multicañón, Acelerador de Plasma",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Xihe Biomorphic Companions",
+      "nombre_es": "Acompañantes Biomórficos Xihe",
+      "cantidad": 25,
+      "confianza": "alta",
+      "commodity_simbolo": "xihecompanions"
+    },
+    "condicion_previa": {
+      "texto": "Invitación del Partido de Yoru (no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  },
+  "didi vatermann": {
+    "sistema": "Leesti",
+    "base": "Vatermann LLC",
+    "especialidad": "Amplificadores de Escudo, Generador de Escudo",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Lavian Brandy",
+      "nombre_es": "Brandy Laviano",
+      "cantidad": 50,
+      "confianza": "alta",
+      "commodity_simbolo": "lavianbrandy"
+    },
+    "condicion_previa": {
+      "texto": "Rango de Comercio Mercader o superior (no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  },
+  "broo tarquin": {
+    "sistema": "Muang",
+    "base": "Broo's Legacy",
+    "especialidad": "Láser de Pulso, Láser de Ráfaga, Láser de Haz",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Fujin Tea",
+      "nombre_es": "Té Fujin",
+      "cantidad": 50,
+      "confianza": "media",
+      "commodity_simbolo": "fujintea"
+    }
+  },
+  "hera tani": {
+    "sistema": "Kuwemaki",
+    "base": "The Jet's Hole",
+    "especialidad": "Planta de Energía, Distribuidor de Energía",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Kamitra Cigars",
+      "nombre_es": "Puros Kamitra",
+      "cantidad": 50,
+      "confianza": "media",
+      "commodity_simbolo": "kamitracigars"
+    }
+  },
+  "marsha hicks": {
+    "sistema": "Tir",
+    "base": "The Watchtower",
+    "especialidad": "Armas Balísticas, Recolectores de Combustible",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Osmium",
+      "nombre_es": "Osmio (minado)",
+      "cantidad": 10,
+      "confianza": "media",
+      "commodity_simbolo": "osmium"
+    }
+  },
+  "mel brandon": {
+    "sistema": "Luchtaine",
+    "base": "The Brig",
+    "especialidad": "Armas Láser, Escudos, Propulsor de Salto, Motores",
+    "desbloqueo": {
+      "tipo": "creditos_bono_recompensa",
+      "cantidad_creditos": 100000,
+      "nota": "Bonos de recompensa contra la facción menor 'The Nameless'. Se canjea en la estación, no se lleva como carga.",
+      "confianza": "media"
+    }
+  },
+  "petra olmanova": {
+    "sistema": "Asura",
+    "base": "Sanctuary",
+    "especialidad": "Armas Explosivas, Blindaje, Contramedidas",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Progenitor Cells",
+      "nombre_es": "Células Progenitoras",
+      "cantidad": 200,
+      "confianza": "media",
+      "commodity_simbolo": "progenitorcells"
+    },
+    "condicion_previa": {
+      "texto": "Rango de combate: fuentes en desacuerdo entre 'Experto' y 'Élite'. Verifíquelo en el juego.",
+      "confianza": "disputado"
+    }
+  },
+  "tiana fortune": {
+    "sistema": "Achenar",
+    "base": "Fortune's Loss",
+    "especialidad": "Controladores de Lanzadera, Escáneres, Interdictores",
+    "desbloqueo": {
+      "tipo": "material_ingenieria",
+      "commodity_en": "DecodedEmissionData",
+      "nombre_es": "Datos de Emisión Decodificados",
+      "cantidad": 50,
+      "confianza": "media",
+      "categoria_materia": "Codificado"
+    }
+  },
+  "etienne dorn": {
+    "sistema": "Los",
+    "base": "Kraken's Retreat",
+    "especialidad": "Armamento, Sensores, Escáneres",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Occupied Escape Pod",
+      "nombre_es": "Cápsulas de Escape Ocupadas",
+      "cantidad": 25,
+      "confianza": "media",
+      "commodity_simbolo": "occupiedcryopod"
+    }
+  },
+  "bill turner": {
+    "sistema": "Alioth",
+    "base": "Turner Metallics Inc",
+    "especialidad": "Acelerador de Plasma, Sensores y Utilidades",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Bromellite",
+      "nombre_es": "Bromellita",
+      "cantidad": 50,
+      "confianza": "media",
+      "commodity_simbolo": "bromellite"
+    },
+    "condicion_previa": {
+      "texto": "Permiso de acceso a Alioth mediante reputación con la Alianza (no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  },
+  "chloe sedesi": {
+    "sistema": "Shenve",
+    "base": "Cinder Dock",
+    "especialidad": "Motores y Propulsor de Salto (no verificado con cita literal)",
+    "desbloqueo": {
+      "tipo": "material_ingenieria",
+      "commodity_en": "UnknownEnergySource",
+      "nombre_es": "Fragmento de Sensor",
+      "cantidad": 25,
+      "confianza": "media",
+      "nota": "Cantidad obtenida de resumen de búsqueda, no de cita literal directa.",
+      "categoria_materia": "Fabricado"
+    }
+  },
+  "ram tah": {
+    "sistema": "Meene",
+    "base": "Phoenix Base",
+    "especialidad": "Defensas y Controladores de Lanzadera (Contramedidas, Defensa Puntual, Lanzador de Chaff)",
+    "desbloqueo": {
+      "tipo": "material_ingenieria",
+      "commodity_en": "ScanDatabanks",
+      "nombre_es": "Archivos de Escaneo Clasificados",
+      "cantidad": 50,
+      "confianza": "media",
+      "categoria_materia": "Codificado"
+    },
+    "condicion_previa": {
+      "texto": "Rango de Exploración Topógrafo o superior (no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  },
+  "juri ishmaak": {
+    "sistema": "Giryak",
+    "base": "Pater's Memorial",
+    "especialidad": "Minas, Misiles, Escáneres",
+    "desbloqueo": {
+      "tipo": "disputado",
+      "nota": "Fuentes en desacuerdo: entre 100.000 y 1.000.000 de créditos en Bonos de Combate Federales. Verifíquelo en el juego.",
+      "confianza": "disputado"
+    }
+  },
+  "colonel bris dekker": {
+    "sistema": "Sol",
+    "base": "Dekker's Yard",
+    "especialidad": "Interdictor de Propulsor de Salto",
+    "desbloqueo": {
+      "tipo": "disputado",
+      "nota": "Fuentes en desacuerdo: entre 1.000.000 y 10.000.000 de créditos en Bonos de Combate Federales. Verifíquelo en el juego.",
+      "confianza": "disputado"
+    }
+  },
+  "the sarge": {
+    "sistema": "Beta-3 Tucani",
+    "base": "The Beach",
+    "especialidad": "Controladores de Lanzadera, Cañones",
+    "desbloqueo": {
+      "tipo": "disputado",
+      "nota": "Fuentes en fuerte desacuerdo: unas piden 1.000.000 Cr en Bonos de Combate, otras piden rango Federal + 50 unidades de Análisis de Patrón de Escudo Anómalo. Verifíquelo en el juego antes de viajar.",
+      "confianza": "disputado"
+    }
+  },
+  "lori jameson": {
+    "sistema": "Shinrarta Dezhra",
+    "base": "Jameson Base",
+    "especialidad": "Utilidades y Escáneres (Recolectores de Combustible, AFMU, Soporte Vital, Bancos de Células de Escudo, Refinería)",
+    "desbloqueo": {
+      "tipo": "material",
+      "commodity_en": "Kongga Ale",
+      "nombre_es": "Cerveza Kongga",
+      "cantidad": 25,
+      "confianza": "media",
+      "commodity_simbolo": "konggaale"
+    },
+    "condicion_previa": {
+      "texto": "Rango de combate Peligroso o superior (no verificado con cita literal)",
+      "confianza": "no_verificado"
+    }
+  }
+}
