@@ -315,9 +315,9 @@ DB_FARMEO = {
     },
     "Crudo": {
         "palabras": ("crudo", "materia prima", "materias primas", "tungsteno", "vanadio"),
-        "metodo": ("Su sistema HIP de materias primas, a unos 2.500 años luz: muchos planetas aterrizables donde "
-                   "recoger tungsteno, vanadio y demás con el SRV."),
-        "destino": None
+        "metodo": ("Su sistema de materias primas: HIP 36601, a unos 2.500 años luz. Muchos planetas aterrizables donde "
+                   "recoger tungsteno, vanadio y demás materias primas con el SRV."),
+        "destino": {"item": "Farmeo: materias primas", "sistema": "HIP 36601", "estacion": "Planetas aterrizables (SRV)", "saltos": "Variable"}
     },
     "Guardián armas": {
         "palabras": ("arma guardián", "arma guardian", "armas guardián", "armas guardian", "plano de arma", "planos de arma"),
@@ -2171,7 +2171,7 @@ if __name__ == "__main__":
                     else:
                         resumen_farmeo = ("Rutas de farmeo disponibles: datos codificados en el accidente de Jameson, "
                                           "compuestos fabricados en Emisiones de Alta Calidad de la Federación, "
-                                          "materias primas en su sistema HIP de planetas aterrizables, y tecnología Guardián. "
+                                          "materias primas en HIP 36601, y tecnología Guardián. "
                                           "Especifique: farmear datos, compuestos, materias primas, armas Guardián o módulos Guardián.")
                         estado_nave["estado"] = resumen_farmeo
                         hablar(resumen_farmeo)
