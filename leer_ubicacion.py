@@ -134,6 +134,13 @@ FLAGS_STATUS = {
     "interdiccion": 8388608
 }
 
+# --- FLAGS2 de Status.json: estado A PIE (Odyssey). Bits del campo "Flags2" ---
+FLAGS2_PIE = {
+    "a_pie": 1, "en_lanzadera": 2, "a_pie_en_estacion": 8, "a_pie_en_planeta": 16,
+    "oxigeno_bajo": 64, "salud_baja": 128, "frio": 256, "calor": 512,
+    "muy_frio": 1024, "muy_calor": 2048, "atmosfera_respirable": 65536
+}
+
 # --- BASE DE DATOS DE MATERIALES (137, generada desde EDCD/FDevIDs — datos oficiales del juego) ---
 # ruta: materiales_datos.json (grado y categoría reales de cada material del juego)
 # Los Crudos llevan traducción química directa (fiable). Fabricados/Codificados no
@@ -658,6 +665,8 @@ FRASES_FRECUENTES = [
     "Asteroide ya explotado. Busque otro.",
     "Bodega de carga llena, comandante.",
     "Sistema completamente cartografiado. Todos los cuerpos identificados.",
+    "¡Salud crítica! Use un botiquín o repliéguese, comandante.",
+    "Depósito lleno, comandante. Puede continuar el salto.",
 ]
 
 def _ruta_cache_voz(texto):
@@ -1455,6 +1464,13 @@ def leer_status():
         fuel = datos.get("Fuel", {})
         estado["fuel_principal"] = round(fuel.get("FuelMain", 0), 1)
         estado["fuel_reserva"] = round(fuel.get("FuelReservoir", 0), 2)
+        # Estado a pie (Odyssey): el campo Flags2 y los medidores solo aparecen fuera de la nave
+        flags2 = datos.get("Flags2", 0)
+        for nombre, bit in FLAGS2_PIE.items():
+            estado[nombre] = bool(flags2 & bit)
+        estado["oxigeno"] = datos.get("Oxygen", -1)      # 0..1, o -1 si no estás a pie
+        estado["salud"] = datos.get("Health", -1)        # 0..1
+        estado["temperatura"] = datos.get("Temperature", None)  # kelvin, o None
         return estado
     except FileNotFoundError:
         return None
@@ -1477,6 +1493,19 @@ def describir_estado_vuelo(st):
     partes.append(f"combustible principal: {st['fuel_principal']} toneladas")
     if st["combustible_bajo"]: partes.append("¡nivel de combustible bajo!")
     if st["sobrecalentamiento"]: partes.append("¡sobrecalentamiento!")
+    return ". ".join(partes) + "."
+
+def describir_estado_pie(st):
+    """Estado a pie (Odyssey): oxígeno, salud, entorno."""
+    partes = []
+    if st["a_pie_en_estacion"]: partes.append("A pie en una estación")
+    elif st["a_pie_en_planeta"]: partes.append("A pie en la superficie del planeta")
+    else: partes.append("A pie")
+    if st["oxigeno"] >= 0: partes.append(f"oxígeno al {st['oxigeno'] * 100:.0f} por ciento")
+    if st["salud"] >= 0: partes.append(f"salud al {st['salud'] * 100:.0f} por ciento")
+    partes.append("atmósfera respirable" if st["atmosfera_respirable"] else "sin atmósfera respirable: necesita el traje")
+    if st["muy_frio"] or st["frio"]: partes.append("entorno frío")
+    if st["muy_calor"] or st["calor"]: partes.append("entorno caluroso")
     return ". ".join(partes) + "."
 
 # --- VOZ Y ESCUCHA ---
@@ -1689,6 +1718,35 @@ cuerpos_anunciados = set()
 capacidad_carga = [0]          # toneladas de bodega (del último Loadout)
 bodega_llena_avisada = [False]
 
+# Exobiología (Odyssey): valor aproximado por GÉNERO en millones de créditos (mín, máx).
+# El valor real depende de la especie; damos un rango para decidir si merece la pena escanear.
+# El primer descubridor cobra x5 (bonus de primer registro).
+DB_EXOBIO_VALORES = {
+    "aleoida": (3.4, 12.9), "amphora plant": (1.6, 1.6), "anemone": (1.4, 3.9),
+    "bacterium": (0.5, 9.5), "bark mound": (1.5, 1.5), "brain tree": (1.6, 3.9),
+    "cactoida": (2.4, 7.8), "clypeus": (8.4, 16.2), "concha": (2.4, 19.0),
+    "crystalline shard": (1.6, 1.6), "electricae": (6.3, 6.3), "fonticulua": (1.6, 20.0),
+    "frutexa": (1.6, 5.7), "fumerola": (6.3, 16.2), "fungoida": (1.6, 3.7),
+    "osseus": (1.0, 12.9), "recepta": (8.4, 16.2), "sinuous tubers": (1.5, 3.5),
+    "stratum": (1.3, 19.2), "tubus": (2.5, 7.8), "tussock": (1.4, 8.4),
+}
+
+def _fmt_millones(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+def _valor_exobio(genero_localizado):
+    if not genero_localizado:
+        return ""
+    for genero, (lo, hi) in DB_EXOBIO_VALORES.items():
+        if genero in genero_localizado.lower():
+            if lo == hi:
+                return f" Valor aproximado: {_fmt_millones(lo)} millones."
+            return f" Valor estimado entre {_fmt_millones(lo)} y {_fmt_millones(hi)} millones según especie."
+    return ""
+
+# ScanType del evento ScanOrganic -> número de muestra (de 3)
+_MUESTRA_EXOBIO = {"Log": 1, "Sample": 2, "Analyse": 3}
+
 # Pitidos de minería (modo silencioso): tono según el interés del asteroide
 _TONOS_MINERIA = {"nada": (400, 90), "alto": (900, 120), "nucleo": (1400, 200), "agotado": (250, 150)}
 
@@ -1795,6 +1853,26 @@ def procesar_evento_monitor(evento):
         hablar(texto)
     elif tipo_evento == "FSSAllBodiesFound":
         hablar("Sistema completamente cartografiado. Todos los cuerpos identificados.")
+    elif tipo_evento == "ScanOrganic":
+        # Exobiología a pie: muestreo de plantas con el Muestreador Genético (3 muestras)
+        muestra = _MUESTRA_EXOBIO.get(evento.get("ScanType", ""), 0)
+        especie = evento.get("Species_Localised") or evento.get("Genus_Localised") or "forma de vida"
+        if muestra == 1:
+            valor = _valor_exobio(evento.get("Genus_Localised"))
+            texto = f"{especie} detectada.{valor} Muestra 1 de 3. Necesita 3 muestras separadas."
+            estado_nave["estado"] = texto
+            hablar(texto)
+        elif muestra == 2:
+            hablar(f"{especie}, muestra 2 de 3.")
+        elif muestra == 3:
+            texto = f"{especie}, muestra 3 de 3. Análisis completo. Véndalo en Vista Genomics."
+            estado_nave["estado"] = texto
+            hablar(texto)
+    elif tipo_evento == "CodexEntry":
+        # Primer registro personal de una especie biológica: cuenta para el bonus x5
+        if evento.get("IsNewEntry") and "Codex_Ent" in evento.get("Name", ""):
+            nombre_bio = evento.get("Name_Localised", "una nueva forma de vida")
+            hablar(f"¡Primer registro en el códice: {nombre_bio}! Bonus de primer descubridor.")
     elif tipo_evento == "ProspectedAsteroid":
         # Minería: el dron prospector revela el contenido del asteroide.
         # En modo pitidos, un tono corto sustituye a la voz salvo para el núcleo (lo mejor).
@@ -1864,6 +1942,7 @@ def monitorizar_journal():
     avisado = {"combustible_bajo": False, "sobrecalentamiento": False, "interdiccion": False}
     escudos_caidos_avisado = False
     deposito_lleno_avisado = False
+    pie_avisado = {"oxigeno_bajo": False, "salud_baja": False, "temp_extrema": False}
     ultima_revision_misiones = 0.0
     misiones_avisadas = set()
     while True:
@@ -1911,6 +1990,26 @@ def monitorizar_journal():
                         hablar("Depósito lleno, comandante. Puede continuar el salto.")
                 elif not st["recogiendo_fuel"]:
                     deposito_lleno_avisado = False
+
+                # Supervivencia A PIE (Odyssey): oxígeno, salud y temperatura extrema
+                if st["a_pie"]:
+                    if st["oxigeno_bajo"] and not pie_avisado["oxigeno_bajo"]:
+                        pie_avisado["oxigeno_bajo"] = True
+                        pct = f" al {st['oxigeno'] * 100:.0f} por ciento" if st["oxigeno"] >= 0 else ""
+                        hablar(f"¡Oxígeno bajo{pct}, comandante! Busque atmósfera respirable o una consola de recarga.")
+                    elif not st["oxigeno_bajo"]:
+                        pie_avisado["oxigeno_bajo"] = False
+                    if st["salud_baja"] and not pie_avisado["salud_baja"]:
+                        pie_avisado["salud_baja"] = True
+                        hablar("¡Salud crítica! Use un botiquín o repliéguese, comandante.")
+                    elif not st["salud_baja"]:
+                        pie_avisado["salud_baja"] = False
+                    if (st["muy_frio"] or st["muy_calor"]) and not pie_avisado["temp_extrema"]:
+                        pie_avisado["temp_extrema"] = True
+                        cual = "calor" if st["muy_calor"] else "frío"
+                        hablar(f"¡Temperatura extrema, {cual} peligroso! Su traje se está dañando.")
+                    elif not st["muy_frio"] and not st["muy_calor"]:
+                        pie_avisado["temp_extrema"] = False
 
             # Misiones a punto de caducar: revisión cada 2 minutos, solo con el juego en marcha
             if st and time.time() - ultima_revision_misiones > 120:
@@ -2000,7 +2099,7 @@ if __name__ == "__main__":
                 elif ("estado" in comando and ("vuelo" in comando or "informe" in comando)) or "situación" in comando:
                     st = leer_status()
                     if st:
-                        texto = describir_estado_vuelo(st)
+                        texto = describir_estado_pie(st) if st["a_pie"] else describir_estado_vuelo(st)
                         estado_nave["estado"] = texto
                         hablar(texto)
                     else:
