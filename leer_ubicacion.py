@@ -16,7 +16,11 @@ import hashlib
 import socket
 import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+
+def ahora_utc():
+    """UTC actual sin zona horaria (naive), comparable con las fechas del journal."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 try:
     import pyperclip
@@ -2014,7 +2018,7 @@ def monitorizar_journal():
             # Misiones a punto de caducar: revisión cada 2 minutos, solo con el juego en marcha
             if st and time.time() - ultima_revision_misiones > 120:
                 ultima_revision_misiones = time.time()
-                ahora = datetime.utcnow()
+                ahora = ahora_utc()
                 for m in obtener_misiones():
                     if m.get("expira") and m["id"] not in misiones_avisadas:
                         restante = (m["expira"] - ahora).total_seconds()
