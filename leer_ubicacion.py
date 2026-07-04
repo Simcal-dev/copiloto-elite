@@ -116,10 +116,24 @@ NAVES_DICT = {
     "type8": "Type 8 Transporter", "mandalay": "Mandalay", "cobramkv": "Cobra Mark 5", "corsair": "Corsair"
 }
 
-RANGOS_DICT = {
-    0: "Novato", 1: "Principiante", 2: "Competente", 3: "Maestro", 4: "Peligroso",
-    5: "Asesino", 6: "Élite", 7: "Élite I", 8: "Élite II"
+# Nombres de rango REALES por disciplina (0-8; del 9 al 13 son Élite I a V).
+# Cada categoría tiene su propia escala en el juego, no valen nombres genéricos.
+RANGOS_POR_CATEGORIA = {
+    "Combate": ["Inofensivo", "Casi inofensivo", "Novato", "Competente", "Experto",
+                "Maestro", "Peligroso", "Letal", "Élite"],
+    "Comercio": ["Sin blanca", "Casi sin blanca", "Buhonero", "Tratante", "Comerciante",
+                 "Corredor", "Emprendedor", "Magnate", "Élite"],
+    "Exploración": ["Sin rumbo", "Casi sin rumbo", "Explorador", "Topógrafo", "Rastreador",
+                    "Descubridor", "Expedicionario", "Pionero", "Élite"],
 }
+
+def nombre_rango(categoria, num):
+    nombres = RANGOS_POR_CATEGORIA.get(categoria, [])
+    if 0 <= num < len(nombres):
+        return nombres[num]
+    if 9 <= num <= 13:  # Élite I..V
+        return "Élite " + ["I", "II", "III", "IV", "V"][num - 9]
+    return "Desconocido"
 
 MAPEO_XML = {
     "tren de aterrizaje": "LandingGearToggle", "luces": "ShipSpotLightToggle", "bodega": "ToggleCargoScoop",
@@ -596,6 +610,7 @@ estado_nave = {
     "nave": "Desconocida", "creditos": "0",
     "rango_combate": "--", "rango_comercio": "--", "rango_exploracion": "--",
     "rango_combate_num": 0, "rango_comercio_num": 0, "rango_exploracion_num": 0,
+    "rango_combate_prog": 0, "rango_comercio_prog": 0, "rango_exploracion_prog": 0,
     "objetivo": "Ninguno", "hablando": False, "inventario": "",
     "ingenieros_desbloqueados": [], "modulos_nave": [],
     "ruta_destino": None, "ruta_timestamp": 0,
@@ -1354,6 +1369,9 @@ def journal_mas_reciente():
     archivos = glob.glob(os.path.join(RUTA_JOURNAL_DIR, 'Journal.*.log'))
     return max(archivos, key=os.path.getmtime) if archivos else None
 
+# Progreso (%) hacia el siguiente rango de cada disciplina; lo rellena obtener_estado_nave
+RANGO_PROGRESO = {"Combate": 0, "Comercio": 0, "Exploración": 0}
+
 def obtener_estado_nave():
     archivo = journal_mas_reciente()
     if not archivo:
@@ -1361,6 +1379,7 @@ def obtener_estado_nave():
     sistema_actual, estacion_actual, nombre_comandante, nave_actual, creditos = "Desconocido", "En el espacio profundo", "Comandante", "Desconocida", 0
     ingenieros_desbloqueados, rangos, modulos_nave = [], {"Combate": 0, "Comercio": 0, "Exploración": 0}, []
     loadout_encontrado, eng_prog_encontrado, ubicacion_encontrada = False, False, False
+    rango_encontrado, progreso_encontrado = False, False
 
     with open(archivo, 'r', encoding='utf-8', errors='ignore') as f:
         lineas = f.readlines()
@@ -1375,7 +1394,14 @@ def obtener_estado_nave():
             creditos = evento.get("Credits", 0)
             ship_id = evento.get("Ship", "").lower()
             nave_actual = NAVES_DICT.get(ship_id, evento.get("Ship_Localised", evento.get("Ship", "Desconocida")))
-            rangos = {"Combate": evento.get("RankCombat", 0), "Comercio": evento.get("RankTrade", 0), "Exploración": evento.get("RankExplore", 0)}
+        if tipo_evento == "Rank" and not rango_encontrado and "Combat" in evento:
+            # Los rangos vienen en su propio evento (LoadGame NO los trae)
+            rango_encontrado = True
+            rangos = {"Combate": evento.get("Combat", 0), "Comercio": evento.get("Trade", 0), "Exploración": evento.get("Explore", 0)}
+        if tipo_evento == "Progress" and not progreso_encontrado and "Combat" in evento:
+            # Porcentaje de avance hacia el SIGUIENTE rango (para las barras del panel)
+            progreso_encontrado = True
+            RANGO_PROGRESO.update({"Combate": evento.get("Combat", 0), "Comercio": evento.get("Trade", 0), "Exploración": evento.get("Explore", 0)})
         if tipo_evento == "EngineerProgress" and not eng_prog_encontrado and "Engineers" in evento:
             eng_prog_encontrado = True
             ingenieros_desbloqueados = [eng.get("Engineer") for eng in evento.get("Engineers", []) if eng.get("Progress") == "Unlocked"]
@@ -1394,7 +1420,7 @@ def obtener_estado_nave():
             ubicacion_encontrada = True
             if "StarSystem" in evento: sistema_actual = evento.get("StarSystem")
             if "StationName" in evento: estacion_actual = limpiar_nombre(evento.get("StationName"))
-        if nombre_comandante != "Comandante" and eng_prog_encontrado and loadout_encontrado and ubicacion_encontrada:
+        if nombre_comandante != "Comandante" and eng_prog_encontrado and loadout_encontrado and ubicacion_encontrada and rango_encontrado and progreso_encontrado:
             break
     return sistema_actual, estacion_actual, nombre_comandante, nave_actual, creditos, ingenieros_desbloqueados, rangos, modulos_nave
 
@@ -1627,8 +1653,8 @@ def analizar_progresion(rangos, ingenieros):
     val_max = rangos[cat_max]
     cat_min = min(rangos, key=rangos.get)
     val_min = rangos[cat_min]
-    rango_max_txt = RANGOS_DICT.get(val_max, "Desconocido")
-    rango_min_txt = RANGOS_DICT.get(val_min, "Desconocido")
+    rango_max_txt = nombre_rango(cat_max, val_max)
+    rango_min_txt = nombre_rango(cat_min, val_min)
     consejos = {
         "Combate": "busca zonas de conflicto (Conflict Zones) o misiones de caza.",
         "Comercio": "realice rutas de comercio de minerales o misiones de transporte.",
@@ -2060,9 +2086,9 @@ if __name__ == "__main__":
         sis, est, cmd, nave, creds = "Desconocido", "Desconocida", "Comandante", "Desconocida", 0
         engs, mods = [], []
         rangos = {"Combate": 0, "Comercio": 0, "Exploración": 0}
-    r_combate = RANGOS_DICT.get(rangos["Combate"], "Desconocido")
-    r_comercio = RANGOS_DICT.get(rangos["Comercio"], "Desconocido")
-    r_exploracion = RANGOS_DICT.get(rangos["Exploración"], "Desconocido")
+    r_combate = nombre_rango("Combate", rangos["Combate"])
+    r_comercio = nombre_rango("Comercio", rangos["Comercio"])
+    r_exploracion = nombre_rango("Exploración", rangos["Exploración"])
     objetivo_pendiente = cargar_objetivo()
 
     estado_nave.update({
@@ -2071,6 +2097,8 @@ if __name__ == "__main__":
         "rango_combate": r_combate, "rango_combate_num": rangos["Combate"],
         "rango_comercio": r_comercio, "rango_comercio_num": rangos["Comercio"],
         "rango_exploracion": r_exploracion, "rango_exploracion_num": rangos["Exploración"],
+        "rango_combate_prog": RANGO_PROGRESO["Combate"], "rango_comercio_prog": RANGO_PROGRESO["Comercio"],
+        "rango_exploracion_prog": RANGO_PROGRESO["Exploración"],
         "objetivo": objetivo_pendiente if objetivo_pendiente else "Ninguno",
         "ingenieros_desbloqueados": engs, "modulos_nave": mods
     })

@@ -320,12 +320,17 @@
                 document.getElementById('creditos').innerText = data.creditos;
                 document.getElementById('sistema').innerText = data.sistema;
                 document.getElementById('estacion').innerText = data.estacion;
-                document.getElementById('rango_combate_txt').innerText = data.rango_combate;
-                document.getElementById('barra_combate').style.width = (data.rango_combate_num * 12.5) + '%';
-                document.getElementById('rango_comercio_txt').innerText = data.rango_comercio;
-                document.getElementById('barra_comercio').style.width = (data.rango_comercio_num * 12.5) + '%';
-                document.getElementById('rango_exploracion_txt').innerText = data.rango_exploracion;
-                document.getElementById('barra_exploracion').style.width = (data.rango_exploracion_num * 12.5) + '%';
+                // Barra = rango alcanzado (9 tramos, 0-8) + avance parcial hacia el siguiente.
+                // Junto al nombre, el % de progreso al siguiente rango (del evento Progress del journal).
+                function pintarRango(id, nombre, num, prog) {
+                    const maximo = num >= 8;
+                    document.getElementById('rango_' + id + '_txt').innerText = nombre + (maximo ? '' : ` · ${prog}%`);
+                    const relleno = Math.min((num + (maximo ? 0 : prog / 100)) * 12.5, 100);
+                    document.getElementById('barra_' + id).style.width = relleno + '%';
+                }
+                pintarRango('combate', data.rango_combate, data.rango_combate_num, data.rango_combate_prog || 0);
+                pintarRango('comercio', data.rango_comercio, data.rango_comercio_num, data.rango_comercio_prog || 0);
+                pintarRango('exploracion', data.rango_exploracion, data.rango_exploracion_num, data.rango_exploracion_prog || 0);
                 document.getElementById('objetivo').innerText = data.objetivo || "Ninguno";
                 document.getElementById('estado').innerText = data.estado;
                 if (data.hablando) document.getElementById('waveform').classList.add('speaking');
