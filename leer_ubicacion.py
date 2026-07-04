@@ -1745,6 +1745,7 @@ CUERPOS_VALIOSOS = {
     "Ammonia world": "un mundo de amoníaco"
 }
 cuerpos_anunciados = set()
+senales_bio_anunciadas = set()  # cuerpos con biología ya anunciados (FSSBodySignals repite)
 capacidad_carga = [0]          # toneladas de bodega (del último Loadout)
 bodega_llena_avisada = [False]
 
@@ -1903,6 +1904,36 @@ def procesar_evento_monitor(evento):
         if evento.get("IsNewEntry") and "Codex_Ent" in evento.get("Name", ""):
             nombre_bio = evento.get("Name_Localised", "una nueva forma de vida")
             hablar(f"¡Primer registro en el códice: {nombre_bio}! Bonus de primer descubridor.")
+    elif tipo_evento == "FSSBodySignals":
+        # Señales detectadas desde el FSS (aún sin mapear): aviso ligero si hay biología
+        cuerpo = evento.get("BodyName", "")
+        if cuerpo and cuerpo not in senales_bio_anunciadas:
+            for s in evento.get("Signals", []):
+                if "Biological" in s.get("Type", ""):
+                    senales_bio_anunciadas.add(cuerpo)
+                    n = s.get("Count", 0)
+                    plural = "es" if n != 1 else ""
+                    hablar(f"{cuerpo}: {n} señal{plural} biológica{'s' if n != 1 else ''}. Mapéelo con sondas para identificar los géneros.")
+                    break
+    elif tipo_evento == "SAASignalsFound":
+        # Tras mapear con sondas: géneros biológicos concretos y su valor potencial
+        generos = [g.get("Genus_Localised") or g.get("Genus", "") for g in evento.get("Genuses", [])]
+        generos = [g for g in generos if g and not g.startswith("$")]
+        if generos:
+            cuerpo = evento.get("BodyName", "El planeta")
+            mejores = []
+            for g in generos:
+                for gen, (lo, hi) in DB_EXOBIO_VALORES.items():
+                    if gen in g.lower():
+                        mejores.append(hi)
+                        break
+            valor = f" Valor potencial: hasta {_fmt_millones(max(mejores))} millones por planta." if mejores else ""
+            texto = f"{cuerpo} mapeado: {len(generos)} género{'s' if len(generos) != 1 else ''} biológico{'s' if len(generos) != 1 else ''}: {', '.join(generos)}.{valor} Recomiendo aterrizar con el traje Artemis."
+            estado_nave["estado"] = texto
+            registro = estado_nave["descubrimientos"]
+            registro.insert(0, {"cuerpo": cuerpo, "tipo": "Biología: " + ", ".join(generos), "primicia": False})
+            del registro[30:]
+            hablar(texto)
     elif tipo_evento == "ProspectedAsteroid":
         # Minería: el dron prospector revela el contenido del asteroide.
         # En modo pitidos, un tono corto sustituye a la voz salvo para el núcleo (lo mejor).
