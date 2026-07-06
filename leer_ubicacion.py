@@ -988,6 +988,21 @@ def buscar_venta_cercana(nombre_ingles, sistema_referencia):
         log_error(f"Spansh no disponible (venta de {nombre_ingles})", e)
         return None
 
+def buscar_factores_cercanos(sistema_referencia):
+    """Estación más cercana con Factores Interestelares (pagar multas de cualquier facción)."""
+    try:
+        filtros = {"services": {"value": ["Interstellar Factors Contact"]}}
+        resultados = _buscar_estaciones_spansh(filtros, sistema_referencia, 5)
+        for r in resultados:
+            if r.get("type") != "Drake-Class Carrier":
+                return {"item": "Factores Interestelares (pagar multas)",
+                        "sistema": r.get("system_name"), "estacion": r.get("name"),
+                        "saltos": f"{r.get('distance', 0):.1f} años luz"}
+        return None
+    except Exception as e:
+        log_error("Spansh no disponible (Factores Interestelares)", e)
+        return None
+
 def sistema_referencia_actual():
     sis = estado_nave.get("sistema", "")
     return sis if sis and sis not in ("Esperando...", "Desconocido") else None
@@ -1841,6 +1856,21 @@ ultimo_escaneo_carga = [0.0]    # marca de tiempo del último aviso "nos escanea
 vales_sin_cobrar = [0]          # créditos en bonos de caza/combate pendientes de canjear
 vales_umbral_avisado = [False]  # ya avisamos al superar el umbral gordo
 UMBRAL_VALES = 3_000_000        # a partir de aquí recordamos cobrar
+multas_pendientes = {}          # facción -> créditos en multas (de esta sesión)
+recompensas_sobre_mi = {}       # facción -> recompensa puesta sobre el jugador
+
+# Tipos de delito del journal -> descripción hablable
+DELITOS = {
+    "fireinnofirezone": "disparar en zona de no fuego", "assault": "agresión",
+    "murder": "asesinato", "piracy": "piratería",
+    "collidedatspeedinnofirezone": "colisión a velocidad en zona de no fuego",
+    "collidedatspeedinnofirezone_hulldamage": "colisión con daños en zona de no fuego",
+    "dockingminortrespass": "intrusión en plataforma ajena",
+    "dockingmajortrespass": "intrusión grave en plataforma",
+    "dumpingdangerous": "vertido peligroso", "dumpingnearstation": "vertido cerca de la estación",
+    "recklessweaponsdischarge": "disparo imprudente", "illegalcargo": "carga ilegal",
+    "stolengoodsmarket": "venta de bienes robados",
+}
 capacidad_carga = [0]          # toneladas de bodega (del último Loadout)
 bodega_llena_avisada = [False]
 
@@ -1968,6 +1998,14 @@ def procesar_evento_monitor(evento):
             aviso_vales = ""
             if vales_sin_cobrar[0] >= UMBRAL_VALES:
                 aviso_vales = f" Recuerde: tiene {vales_sin_cobrar[0] / 1000000:.1f} millones en vales sin cobrar; canjéelos en Contactos."
+            # Multas pendientes: ¿se pueden pagar aquí? (Factores Interestelares = "facilitator")
+            deuda = sum(multas_pendientes.values()) + sum(recompensas_sobre_mi.values())
+            if deuda > 0:
+                servicios = [s.lower() for s in evento.get("StationServices", [])]
+                if "facilitator" in servicios:
+                    aviso_vales += f" Esta estación tiene Factores Interestelares: puede saldar aquí sus {deuda:,} créditos en multas, en Contactos."
+                else:
+                    aviso_vales += f" Debe {deuda:,} créditos en multas, pero aquí no hay Factores Interestelares. Pregúnteme dónde pagarlas."
             hablar(f"Acoplados en {nueva_estacion}. Maniobra completada.{aviso_vales}")
     elif tipo_evento == "Undocked":
         if estado_nave.get("estacion") != "En el espacio profundo":
@@ -2175,6 +2213,24 @@ def procesar_evento_monitor(evento):
             if sum(cargo.values()) > 0:
                 ultimo_escaneo_carga[0] = ahora
                 hablar("Nos están escaneando la carga. Posible pirata; prepárese para huir o defenderse.")
+    elif tipo_evento == "CommitCrime":
+        # Delito cometido (a veces sin querer): avisar al momento para que no pille de sorpresa
+        tipo_delito = DELITOS.get(evento.get("CrimeType", "").lower(), evento.get("CrimeType", "delito"))
+        faccion = evento.get("Faction", "")
+        multa = evento.get("Fine", 0)
+        recompensa = evento.get("Bounty", 0)
+        if multa:
+            multas_pendientes[faccion] = multas_pendientes.get(faccion, 0) + multa
+            hablar(f"Atención: multa de {multa:,} créditos por {tipo_delito}, impuesta por {faccion}.")
+        if recompensa:
+            recompensas_sobre_mi[faccion] = recompensas_sobre_mi.get(faccion, 0) + recompensa
+            hablar(f"¡Cuidado! {faccion} ha puesto una recompensa de {recompensa:,} créditos sobre usted por {tipo_delito}. Ahora es un objetivo legal.")
+    elif tipo_evento == "PayFines":
+        multas_pendientes.clear()
+        hablar("Multas saldadas, comandante. Expediente limpio.")
+    elif tipo_evento == "PayBounties":
+        recompensas_sobre_mi.clear()
+        hablar("Recompensas sobre usted saldadas. Vuelve a ser un ciudadano respetable.")
     elif tipo_evento in ("LoadGame", "ShipyardSwap"):
         # Nave y saldo en vivo: al cambiar de nave o reentrar en la partida
         ship_id = (evento.get("Ship") or "").lower()
@@ -2465,6 +2521,27 @@ if __name__ == "__main__":
                         if recompensa_total:
                             voz += f", con una recompensa total de {recompensa_total / 1000000:.1f} millones de créditos"
                         hablar(voz + ". Detalles en el panel visual.")
+                elif "multa" in comando:
+                    deuda = sum(multas_pendientes.values()) + sum(recompensas_sobre_mi.values())
+                    if "dónde" in comando or "donde" in comando or "pagar" in comando or "pago" in comando:
+                        referencia = sistema_referencia_actual()
+                        if not referencia:
+                            hablar("No conozco nuestra posición actual.")
+                        else:
+                            hablar("Buscando Factores Interestelares cercanos. Un momento.")
+                            resultado = buscar_factores_cercanos(referencia)
+                            if resultado:
+                                extra = f" Debe {deuda:,} créditos." if deuda else ""
+                                fijar_ruta(resultado, f"Los Factores Interestelares más cercanos están en {resultado['estacion']}, sistema {resultado['sistema']}, a {resultado['saltos']}.{extra} Recuerde: cobran un recargo del 25 por ciento.")
+                            else:
+                                hablar("No he podido consultar la red. Busque una estación en un sistema de seguridad baja: suelen tener Factores Interestelares.")
+                    elif deuda > 0:
+                        detalle = ", ".join(f"{f}: {c:,}" for f, c in list(multas_pendientes.items())[:4] if f)
+                        texto = f"Debe {deuda:,} créditos en multas de esta sesión." + (f" Desglose: {detalle}." if detalle else "")
+                        estado_nave["estado"] = texto
+                        hablar(texto)
+                    else:
+                        hablar("No tiene multas registradas en esta sesión. Si arrastra multas antiguas, pregúnteme dónde pagarlas.")
                 elif "sin cobrar" in comando or "sin canjear" in comando or ("vales" in comando or "bonos" in comando) and "cobr" in comando:
                     if vales_sin_cobrar[0] <= 0:
                         hablar("No tiene vales pendientes registrados en esta sesión.")
@@ -2746,7 +2823,7 @@ if __name__ == "__main__":
                             "dónde compro [item], dónde vendo [mercancía], busca comerciante de [crudos/fabricados/codificados], "
                             "cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián], traza ruta a [sistema], "
                             "a qué distancia está [sistema], precio de [mercancía] aquí, recuérdame en [N] minutos [texto], "
-                            "cuánto llevo sin cobrar, cómo fue la semana, "
+                            "cuánto llevo sin cobrar, cuántas multas tengo, dónde pago las multas, cómo fue la semana, "
                             "solicitar aterrizaje (cerca de una estación), estado de la nave, consulta [pregunta libre a la IA], "
                             "apagar (incluye resumen de la sesión). O maniobras: tren de aterrizaje, luces, armas, mapa. "
                             "Consejo: si hablo demasiado, pulse la tecla de hablar para cortarme.")
