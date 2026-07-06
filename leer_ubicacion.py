@@ -1455,6 +1455,37 @@ def resumen_periodo(dias=7):
         return cabecera + "."
     return cabecera + ". " + ". ".join(partes) + "."
 
+def _fmt_creditos(v):
+    """Formatea créditos grandes de forma hablable."""
+    if v >= 1_000_000_000:
+        return f"{v / 1_000_000_000:.2f} mil millones".replace(".", " coma ")
+    if v >= 1_000_000:
+        return f"{v / 1_000_000:.0f} millones"
+    return f"{v:,} créditos"
+
+def estadisticas_carrera():
+    """Recita hitos de toda la carrera desde el evento Statistics del journal. Texto o None."""
+    evento = buscar_ultimo_evento(["Statistics"])
+    if not evento:
+        return None
+    banco = evento.get("Bank_Account", {})
+    expl = evento.get("Exploration", {})
+    combate = evento.get("Combat", {})
+    partes = []
+    if banco.get("Current_Wealth"):
+        partes.append(f"patrimonio total: {_fmt_creditos(banco['Current_Wealth'])}")
+    if expl.get("Systems_Visited"):
+        partes.append(f"{expl['Systems_Visited']:,} sistemas visitados")
+    if expl.get("Total_Hyperspace_Distance"):
+        partes.append(f"{expl['Total_Hyperspace_Distance']:,} años luz recorridos en total")
+    if expl.get("Exploration_Profits"):
+        partes.append(f"beneficio de exploración: {_fmt_creditos(expl['Exploration_Profits'])}")
+    if combate.get("Bounty_Hunting_Profit"):
+        partes.append(f"beneficio de caza: {_fmt_creditos(combate['Bounty_Hunting_Profit'])}")
+    if not partes:
+        return None
+    return "Hoja de servicios del comandante. " + ". ".join(partes) + "."
+
 # --- FUNCIÓN PARA LIMPIAR NOMBRES RAROS DEL JUEGO ---
 def limpiar_nombre(texto):
     if not texto:
@@ -1928,8 +1959,21 @@ def distancia_superficie(lat1, lon1, lat2, lon2, radio):
     h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2
     return 2 * radio * asin(sqrt(h))
 
+_ROSA_VIENTOS = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"]
+
+def rumbo_brujula(lat1, lon1, lat2, lon2):
+    """Rumbo desde el punto 1 al 2, como punto cardinal en español (8 direcciones)."""
+    from math import radians, degrees, sin, cos, atan2
+    la1, la2, dlon = radians(lat1), radians(lat2), radians(lon2 - lon1)
+    y = sin(dlon) * cos(la2)
+    x = cos(la1) * sin(la2) - sin(la1) * cos(la2) * cos(dlon)
+    grados = (degrees(atan2(y, x)) + 360) % 360
+    return _ROSA_VIENTOS[round(grados / 45) % 8]
+
 # Estado del muestreo de exobiología en curso (radar de distancia entre muestras)
 muestreo_exobio = {"genero": None, "lat": None, "lon": None, "num": 0, "distancia_req": 0, "avisado": False}
+# Posición de la nave en superficie (evento Touchdown), para "¿dónde está mi nave?"
+posicion_nave = {"lat": None, "lon": None}
 
 # Pitidos de minería (modo silencioso): tono según el interés del asteroide
 _TONOS_MINERIA = {"nada": (400, 90), "alto": (900, 120), "nucleo": (1400, 200), "agotado": (250, 150)}
@@ -2012,6 +2056,12 @@ def procesar_evento_monitor(evento):
             estado_nave["estacion"] = "En el espacio profundo"
             estado_nave["estado"] = "Navegando en espacio abierto"
             hablar("Desacoplados. Buen viaje, comandante.")
+    elif tipo_evento == "Touchdown":
+        # La nave aterriza en un planeta: guardamos dónde para "¿dónde está mi nave?"
+        if evento.get("Latitude") is not None:
+            posicion_nave.update({"lat": evento["Latitude"], "lon": evento["Longitude"]})
+    elif tipo_evento == "Liftoff":
+        posicion_nave.update({"lat": None, "lon": None})  # ya no está en el suelo
     elif tipo_evento == "DockingGranted":
         plataforma = evento.get("LandingPad", "desconocida")
         estado_nave["estado"] = f"Permiso de atraque concedido. Plataforma {plataforma}."
@@ -2399,7 +2449,24 @@ if __name__ == "__main__":
         while True:
             comando = escuchar_comandante()
             if comando != "":
-                if "dónde" in comando and ("estamos" in comando or "estoy" in comando):
+                if ("dónde" in comando or "donde" in comando) and "nave" in comando:
+                    # "¿dónde está mi nave?" — solo tiene sentido a pie, en superficie
+                    st = leer_status()
+                    if not posicion_nave["lat"]:
+                        hablar("No tengo registrada la posición de aterrizaje de la nave. ¿Está aterrizada en un planeta?")
+                    elif not (st and st.get("latitud") is not None and st.get("radio_planeta")):
+                        hablar("Solo puedo localizar la nave cuando está usted a pie en la superficie.")
+                    else:
+                        d = distancia_superficie(st["latitud"], st["longitud"], posicion_nave["lat"], posicion_nave["lon"], st["radio_planeta"])
+                        rumbo = rumbo_brujula(st["latitud"], st["longitud"], posicion_nave["lat"], posicion_nave["lon"])
+                        if d < 50:
+                            texto = "Su nave está justo aquí, a menos de 50 metros."
+                        else:
+                            dist_txt = f"{d/1000:.1f} kilómetros" if d >= 1000 else f"{d:.0f} metros"
+                            texto = f"Su nave está a {dist_txt} al {rumbo}, comandante."
+                        estado_nave["estado"] = texto
+                        hablar(texto)
+                elif "dónde" in comando and ("estamos" in comando or "estoy" in comando):
                     sistema, estacion, cmdr, nave, creds, engs, rangos, mods = obtener_estado_nave()
                     estado_nave.update({"cmdr": cmdr, "sistema": sistema, "estacion": estacion, "estado": "Ubicación verbalizada", "modulos_nave": mods, "ingenieros_desbloqueados": engs})
                     if estacion == "En el espacio profundo": hablar(f"Estamos en el espacio profundo, sector {sistema}.")
@@ -2575,6 +2642,13 @@ if __name__ == "__main__":
                     analisis = analizar_progresion(rangos, engs)
                     estado_nave["estado"] = analisis
                     hablar(analisis)
+                elif "estadísticas" in comando or "estadisticas" in comando or "carrera" in comando or "hoja de servicio" in comando or "trayectoria" in comando:
+                    stats = estadisticas_carrera()
+                    if stats:
+                        estado_nave["estado"] = stats
+                        hablar(stats)
+                    else:
+                        hablar("No he podido leer sus estadísticas de carrera del registro.")
                 elif ("semana" in comando or "diario" in comando or "bitácora" in comando or "bitacora" in comando
                       or "cómo fue" in comando or "cómo ha ido" in comando or "qué tal la" in comando):
                     dias = 30 if "mes" in comando else 7
@@ -2824,6 +2898,7 @@ if __name__ == "__main__":
                             "cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián], traza ruta a [sistema], "
                             "a qué distancia está [sistema], precio de [mercancía] aquí, recuérdame en [N] minutos [texto], "
                             "cuánto llevo sin cobrar, cuántas multas tengo, dónde pago las multas, cómo fue la semana, "
+                            "dónde está mi nave (a pie), mis estadísticas de carrera, "
                             "solicitar aterrizaje (cerca de una estación), estado de la nave, consulta [pregunta libre a la IA], "
                             "apagar (incluye resumen de la sesión). O maniobras: tren de aterrizaje, luces, armas, mapa. "
                             "Consejo: si hablo demasiado, pulse la tecla de hablar para cortarme.")
