@@ -3,6 +3,8 @@
 ajustes.json
 # memoria.json es tu objetivo personal guardado
 memoria.json
+# diario.json es tu bitácora personal (hallazgos y sesiones)
+diario.json
 
 # --- Archivos generados por el programa ---
 # materiales_aprendidos.json se reconstruye solo desde el journal

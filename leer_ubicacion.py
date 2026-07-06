@@ -1312,14 +1312,13 @@ def buscar_precio_mercado(comando):
     return None
 
 # --- RESUMEN DE SESIÓN (se verbaliza al decir "apagar") ---
-def resumen_sesion():
-    """Estadísticas de la sesión actual leyendo el journal completo. Devuelve texto o None."""
+def estadisticas_sesion():
+    """Cifras de la sesión actual leyendo el journal completo. Devuelve dict (todo a cero si no hay journal)."""
+    s = {"saltos": 0, "distancia": 0.0, "recompensas_caza": 0, "misiones": 0,
+         "creditos_misiones": 0, "exploracion": 0, "bonos_cobrados": 0, "exobiologia": 0}
     archivo = journal_mas_reciente()
     if not archivo:
-        return None
-    saltos, distancia = 0, 0.0
-    recompensas_caza, misiones_hechas, creditos_misiones = 0, 0, 0
-    exploracion_vendida, bonos_cobrados = 0, 0
+        return s
     with open(archivo, 'r', encoding='utf-8', errors='ignore') as f:
         for linea in f:
             try:
@@ -1328,31 +1327,116 @@ def resumen_sesion():
                 continue
             tipo = evento.get("event")
             if tipo == "FSDJump":
-                saltos += 1
-                distancia += evento.get("JumpDist", 0)
+                s["saltos"] += 1
+                s["distancia"] += evento.get("JumpDist", 0)
             elif tipo == "Bounty":
-                recompensas_caza += evento.get("TotalReward", 0)
+                s["recompensas_caza"] += evento.get("TotalReward", 0)
             elif tipo == "MissionCompleted":
-                misiones_hechas += 1
-                creditos_misiones += evento.get("Reward", 0)
+                s["misiones"] += 1
+                s["creditos_misiones"] += evento.get("Reward", 0)
             elif tipo in ("SellExplorationData", "MultiSellExplorationData"):
-                exploracion_vendida += evento.get("TotalEarnings", 0)
+                s["exploracion"] += evento.get("TotalEarnings", 0)
             elif tipo == "RedeemVoucher":
-                bonos_cobrados += evento.get("Amount", 0)
+                s["bonos_cobrados"] += evento.get("Amount", 0)
+            elif tipo == "SellOrganicData":
+                for bio in evento.get("BioData", []):
+                    s["exobiologia"] += bio.get("Value", 0) + bio.get("Bonus", 0)
+    return s
+
+def _frases_stats(s):
+    """Convierte un dict de estadísticas en frases hablables (lista, puede ir vacía)."""
     partes = []
-    if saltos:
-        partes.append(f"{saltos} salto{'s' if saltos != 1 else ''}, {distancia:.0f} años luz recorridos")
-    if misiones_hechas:
-        partes.append(f"{misiones_hechas} misiones completadas por {creditos_misiones / 1000000:.1f} millones")
-    if recompensas_caza:
-        partes.append(f"recompensas de caza ganadas: {recompensas_caza / 1000000:.1f} millones")
-    if bonos_cobrados:
-        partes.append(f"bonos cobrados: {bonos_cobrados / 1000000:.1f} millones")
-    if exploracion_vendida:
-        partes.append(f"datos de exploración vendidos por {exploracion_vendida / 1000000:.1f} millones")
+    if s["saltos"]:
+        partes.append(f"{s['saltos']} salto{'s' if s['saltos'] != 1 else ''}, {s['distancia']:.0f} años luz recorridos")
+    if s["misiones"]:
+        partes.append(f"{s['misiones']} misiones completadas por {s['creditos_misiones'] / 1000000:.1f} millones")
+    if s["recompensas_caza"]:
+        partes.append(f"recompensas de caza: {s['recompensas_caza'] / 1000000:.1f} millones")
+    if s["bonos_cobrados"]:
+        partes.append(f"bonos cobrados: {s['bonos_cobrados'] / 1000000:.1f} millones")
+    if s["exploracion"]:
+        partes.append(f"datos de exploración vendidos por {s['exploracion'] / 1000000:.1f} millones")
+    if s["exobiologia"]:
+        partes.append(f"exobiología vendida por {s['exobiologia'] / 1000000:.1f} millones")
+    return partes
+
+def resumen_sesion():
+    """Texto hablable del resumen de la sesión actual, o None si no hubo actividad."""
+    partes = _frases_stats(estadisticas_sesion())
     if not partes:
         return None
     return "Resumen de la sesión: " + ". ".join(partes) + "."
+
+# --- DIARIO DEL COMANDANTE (persistente entre reinicios) ---
+RUTA_DIARIO = os.path.join(os.path.dirname(__file__), 'diario.json')
+
+def cargar_diario():
+    if os.path.exists(RUTA_DIARIO):
+        try:
+            with open(RUTA_DIARIO, 'r', encoding='utf-8') as f:
+                d = json.load(f)
+                d.setdefault("descubrimientos", [])
+                d.setdefault("sesiones", [])
+                return d
+        except Exception as e:
+            log_error("diario.json ilegible", e)
+    return {"descubrimientos": [], "sesiones": []}
+
+DIARIO = cargar_diario()
+
+def guardar_diario():
+    try:
+        with open(RUTA_DIARIO, 'w', encoding='utf-8') as f:
+            json.dump(DIARIO, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        log_error("No se pudo guardar el diario", e)
+
+def registrar_descubrimiento(entrada):
+    """Añade un hallazgo al panel Y al diario persistente (sin duplicar por cuerpo)."""
+    registro = estado_nave["descubrimientos"]
+    if any(r.get("cuerpo") == entrada.get("cuerpo") for r in registro):
+        return
+    registro.insert(0, entrada)
+    del registro[30:]
+    DIARIO["descubrimientos"].insert(0, dict(entrada, fecha=datetime.now().strftime("%d/%m/%Y")))
+    del DIARIO["descubrimientos"][200:]  # tope generoso en el histórico
+    guardar_diario()
+
+def registrar_sesion(stats):
+    """Guarda las cifras de la sesión en el diario si hubo actividad."""
+    if not any(v for v in stats.values()):
+        return
+    DIARIO["sesiones"].insert(0, dict(stats, fecha=datetime.now().strftime("%Y-%m-%d %H:%M")))
+    del DIARIO["sesiones"][100:]
+    guardar_diario()
+
+def resumen_periodo(dias=7):
+    """Suma las sesiones de los últimos N días desde el diario. Texto hablable o None."""
+    limite = datetime.now() - timedelta(days=dias)
+    total = {"saltos": 0, "distancia": 0.0, "recompensas_caza": 0, "misiones": 0,
+             "creditos_misiones": 0, "exploracion": 0, "bonos_cobrados": 0, "exobiologia": 0}
+    n_sesiones = 0
+    for ses in DIARIO["sesiones"]:
+        try:
+            fecha = datetime.strptime(ses.get("fecha", ""), "%Y-%m-%d %H:%M")
+        except ValueError:
+            continue
+        if fecha < limite:
+            continue
+        n_sesiones += 1
+        for k in total:
+            total[k] += ses.get(k, 0)
+    if not n_sesiones:
+        return None
+    partes = _frases_stats(total)
+    creditos = (total["recompensas_caza"] + total["creditos_misiones"] + total["exploracion"]
+                + total["bonos_cobrados"] + total["exobiologia"])
+    cabecera = f"En los últimos {dias} días, {n_sesiones} sesion{'es' if n_sesiones != 1 else ''}"
+    if creditos:
+        cabecera += f", unos {creditos / 1000000:.1f} millones ganados"
+    if not partes:
+        return cabecera + "."
+    return cabecera + ". " + ". ".join(partes) + "."
 
 # --- FUNCIÓN PARA LIMPIAR NOMBRES RAROS DEL JUEGO ---
 def limpiar_nombre(texto):
@@ -1501,6 +1585,10 @@ def leer_status():
         estado["oxigeno"] = datos.get("Oxygen", -1)      # 0..1, o -1 si no estás a pie
         estado["salud"] = datos.get("Health", -1)        # 0..1
         estado["temperatura"] = datos.get("Temperature", None)  # kelvin, o None
+        # Posición en superficie (para el radar de muestras de exobiología)
+        estado["latitud"] = datos.get("Latitude")        # grados, o None si no en superficie
+        estado["longitud"] = datos.get("Longitude")
+        estado["radio_planeta"] = datos.get("PlanetRadius")  # metros, o None
         return estado
     except FileNotFoundError:
         return None
@@ -1746,6 +1834,9 @@ CUERPOS_VALIOSOS = {
 }
 cuerpos_anunciados = set()
 senales_bio_anunciadas = set()  # cuerpos con biología ya anunciados (FSSBodySignals repite)
+vales_sin_cobrar = [0]          # créditos en bonos de caza/combate pendientes de canjear
+vales_umbral_avisado = [False]  # ya avisamos al superar el umbral gordo
+UMBRAL_VALES = 3_000_000        # a partir de aquí recordamos cobrar
 capacidad_carga = [0]          # toneladas de bodega (del último Loadout)
 bodega_llena_avisada = [False]
 
@@ -1777,6 +1868,34 @@ def _valor_exobio(genero_localizado):
 
 # ScanType del evento ScanOrganic -> número de muestra (de 3)
 _MUESTRA_EXOBIO = {"Log": 1, "Sample": 2, "Analyse": 3}
+
+# Distancia mínima (metros) entre muestras del mismo género. El juego apenas lo indica;
+# el radar avisa cuando el comandante se ha alejado lo suficiente. Fuente: comunidad ED.
+DB_EXOBIO_DISTANCIA = {
+    "aleoida": 150, "amphora plant": 100, "anemone": 100, "bacterium": 500,
+    "bark mound": 100, "brain tree": 100, "cactoida": 300, "clypeus": 150,
+    "concha": 150, "crystalline shard": 100, "electricae": 1000, "fonticulua": 500,
+    "frutexa": 150, "fumerola": 100, "fungoida": 300, "osseus": 800,
+    "recepta": 150, "sinuous tubers": 100, "stratum": 500, "tubus": 800, "tussock": 200,
+}
+_DISTANCIA_EXOBIO_DEFECTO = 150
+
+def _distancia_muestra(genero_localizado):
+    if genero_localizado:
+        for gen, dist in DB_EXOBIO_DISTANCIA.items():
+            if gen in genero_localizado.lower():
+                return dist
+    return _DISTANCIA_EXOBIO_DEFECTO
+
+def distancia_superficie(lat1, lon1, lat2, lon2, radio):
+    """Distancia sobre la superficie del planeta (haversine, metros)."""
+    from math import radians, sin, cos, asin, sqrt
+    la1, lo1, la2, lo2 = map(radians, (lat1, lon1, lat2, lon2))
+    h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2
+    return 2 * radio * asin(sqrt(h))
+
+# Estado del muestreo de exobiología en curso (radar de distancia entre muestras)
+muestreo_exobio = {"genero": None, "lat": None, "lon": None, "num": 0, "distancia_req": 0, "avisado": False}
 
 # Pitidos de minería (modo silencioso): tono según el interés del asteroide
 _TONOS_MINERIA = {"nada": (400, 90), "alto": (900, 120), "nucleo": (1400, 200), "agotado": (250, 150)}
@@ -1841,7 +1960,10 @@ def procesar_evento_monitor(evento):
         if nueva_estacion and nueva_estacion != estado_nave.get("estacion"):
             estado_nave["estacion"] = nueva_estacion
             estado_nave["estado"] = "Acoplado con éxito"
-            hablar(f"Acoplados en {nueva_estacion}. Maniobra completada.")
+            aviso_vales = ""
+            if vales_sin_cobrar[0] >= UMBRAL_VALES:
+                aviso_vales = f" Recuerde: tiene {vales_sin_cobrar[0] / 1000000:.1f} millones en vales sin cobrar; canjéelos en Contactos."
+            hablar(f"Acoplados en {nueva_estacion}. Maniobra completada.{aviso_vales}")
     elif tipo_evento == "Undocked":
         if estado_nave.get("estacion") != "En el espacio profundo":
             estado_nave["estacion"] = "En el espacio profundo"
@@ -1871,11 +1993,9 @@ def procesar_evento_monitor(evento):
                 primicia = " Además, somos los primeros en descubrirlo." if not evento.get("WasDiscovered", True) else ""
                 texto = f"Descubrimiento valioso: {nombre_cuerpo} es {descripcion}{extra}.{primicia} Recomiendo mapearlo con sondas."
                 estado_nave["estado"] = texto
-                # Registro para el panel: no perder de vista los cuerpos valiosos hasta venderlos
-                registro = estado_nave["descubrimientos"]
-                registro.insert(0, {"cuerpo": nombre_cuerpo, "tipo": descripcion + extra,
-                                    "primicia": not evento.get("WasDiscovered", True)})
-                del registro[30:]  # solo los 30 más recientes
+                # Registro para el panel y el diario: no perder de vista los cuerpos valiosos
+                registrar_descubrimiento({"cuerpo": nombre_cuerpo, "tipo": descripcion + extra,
+                                          "primicia": not evento.get("WasDiscovered", True)})
                 hablar(texto)
     elif tipo_evento == "FSSDiscoveryScan":
         cuerpos = evento.get("BodyCount", 0)
@@ -1887,15 +2007,23 @@ def procesar_evento_monitor(evento):
     elif tipo_evento == "ScanOrganic":
         # Exobiología a pie: muestreo de plantas con el Muestreador Genético (3 muestras)
         muestra = _MUESTRA_EXOBIO.get(evento.get("ScanType", ""), 0)
-        especie = evento.get("Species_Localised") or evento.get("Genus_Localised") or "forma de vida"
+        genero = evento.get("Genus_Localised")
+        especie = evento.get("Species_Localised") or genero or "forma de vida"
+        st_pos = leer_status()  # posición actual para el radar de distancia
+        if muestra in (1, 2) and st_pos and st_pos.get("latitud") is not None:
+            # Registrar dónde se tomó esta muestra y cuánto hay que alejarse para la siguiente
+            muestreo_exobio.update({"genero": genero, "lat": st_pos["latitud"], "lon": st_pos["longitud"],
+                                    "num": muestra, "distancia_req": _distancia_muestra(genero), "avisado": False})
         if muestra == 1:
-            valor = _valor_exobio(evento.get("Genus_Localised"))
-            texto = f"{especie} detectada.{valor} Muestra 1 de 3. Necesita 3 muestras separadas."
+            valor = _valor_exobio(genero)
+            dist = _distancia_muestra(genero)
+            texto = f"{especie} detectada.{valor} Muestra 1 de 3. Aléjese unos {dist} metros para la siguiente."
             estado_nave["estado"] = texto
             hablar(texto)
         elif muestra == 2:
-            hablar(f"{especie}, muestra 2 de 3.")
+            hablar(f"{especie}, muestra 2 de 3. Aléjese otra vez para la última.")
         elif muestra == 3:
+            muestreo_exobio.update({"genero": None, "num": 0})  # ciclo completo
             texto = f"{especie}, muestra 3 de 3. Análisis completo. Véndalo en Vista Genomics."
             estado_nave["estado"] = texto
             hablar(texto)
@@ -1930,9 +2058,7 @@ def procesar_evento_monitor(evento):
             valor = f" Valor potencial: hasta {_fmt_millones(max(mejores))} millones por planta." if mejores else ""
             texto = f"{cuerpo} mapeado: {len(generos)} género{'s' if len(generos) != 1 else ''} biológico{'s' if len(generos) != 1 else ''}: {', '.join(generos)}.{valor} Recomiendo aterrizar con el traje Artemis."
             estado_nave["estado"] = texto
-            registro = estado_nave["descubrimientos"]
-            registro.insert(0, {"cuerpo": cuerpo, "tipo": "Biología: " + ", ".join(generos), "primicia": False})
-            del registro[30:]
+            registrar_descubrimiento({"cuerpo": cuerpo, "tipo": "Biología: " + ", ".join(generos), "primicia": False})
             hablar(texto)
     elif tipo_evento == "ProspectedAsteroid":
         # Minería: el dron prospector revela el contenido del asteroide.
@@ -1997,6 +2123,19 @@ def procesar_evento_monitor(evento):
                 conteo_materiales[clave] = max(0, conteo_materiales.get(clave, 0) - pagado.get("Quantity", 0))
         if clave and cap_material(clave) and conteo_materiales.get(clave, 0) < cap_material(clave):
             materiales_tope_avisado.discard(clave)
+    elif tipo_evento == "Bounty":
+        vales_sin_cobrar[0] += evento.get("TotalReward", evento.get("Reward", 0))
+        if vales_sin_cobrar[0] >= UMBRAL_VALES and not vales_umbral_avisado[0]:
+            vales_umbral_avisado[0] = True
+            hablar(f"Lleva {vales_sin_cobrar[0] / 1000000:.1f} millones en vales sin cobrar. No muera sin canjearlos, comandante.")
+    elif tipo_evento == "FactionKillBond":
+        vales_sin_cobrar[0] += evento.get("Reward", 0)
+        if vales_sin_cobrar[0] >= UMBRAL_VALES and not vales_umbral_avisado[0]:
+            vales_umbral_avisado[0] = True
+            hablar(f"Lleva {vales_sin_cobrar[0] / 1000000:.1f} millones en bonos de combate sin cobrar. Canjéelos pronto.")
+    elif tipo_evento == "RedeemVoucher":
+        vales_sin_cobrar[0] = 0
+        vales_umbral_avisado[0] = False
 
 def monitorizar_journal():
     archivo_actual, f = None, None
@@ -2072,6 +2211,16 @@ def monitorizar_journal():
                     elif not st["muy_frio"] and not st["muy_calor"]:
                         pie_avisado["temp_extrema"] = False
 
+                    # Radar de muestras de exobiología: avisar al alejarse lo suficiente
+                    if (muestreo_exobio["genero"] and not muestreo_exobio["avisado"]
+                            and st.get("latitud") is not None and st.get("radio_planeta")):
+                        d = distancia_superficie(muestreo_exobio["lat"], muestreo_exobio["lon"],
+                                                 st["latitud"], st["longitud"], st["radio_planeta"])
+                        if d >= muestreo_exobio["distancia_req"]:
+                            muestreo_exobio["avisado"] = True
+                            siguiente = muestreo_exobio["num"] + 1
+                            hablar(f"Distancia suficiente. Puede tomar la muestra {siguiente} de 3, comandante.")
+
             # Misiones a punto de caducar: revisión cada 2 minutos, solo con el juego en marcha
             if st and time.time() - ultima_revision_misiones > 120:
                 ultima_revision_misiones = time.time()
@@ -2107,6 +2256,9 @@ if __name__ == "__main__":
         if isinstance(_fc, dict) and _fc.get("Main"):
             capacidad_fuel[0] = _fc["Main"]
     inicializar_conteo_materiales()  # base para el aviso de "material al máximo"
+    estado_nave["descubrimientos"] = [  # los hallazgos sobreviven a reinicios (desde el diario)
+        {k: v for k, v in d.items() if k != "fecha"} for d in DIARIO["descubrimientos"][:30]
+    ]
 
     print("Iniciando protocolos del Copiloto...")
     print("Abre tu navegador en http://localhost:5000 para ver el panel.")
@@ -2267,6 +2419,13 @@ if __name__ == "__main__":
                         if recompensa_total:
                             voz += f", con una recompensa total de {recompensa_total / 1000000:.1f} millones de créditos"
                         hablar(voz + ". Detalles en el panel visual.")
+                elif "sin cobrar" in comando or "sin canjear" in comando or ("vales" in comando or "bonos" in comando) and "cobr" in comando:
+                    if vales_sin_cobrar[0] <= 0:
+                        hablar("No tiene vales pendientes registrados en esta sesión.")
+                    else:
+                        texto = f"Lleva {vales_sin_cobrar[0] / 1000000:.2f} millones de créditos en vales sin cobrar. Canjéelos en Contactos o en un Intermediario."
+                        estado_nave["estado"] = texto
+                        hablar(texto)
                 elif "peligroso" in comando or "peligro" in comando or "seguro" in comando:
                     referencia = sistema_referencia_actual()
                     if not referencia:
@@ -2293,6 +2452,15 @@ if __name__ == "__main__":
                     analisis = analizar_progresion(rangos, engs)
                     estado_nave["estado"] = analisis
                     hablar(analisis)
+                elif ("semana" in comando or "diario" in comando or "bitácora" in comando or "bitacora" in comando
+                      or "cómo fue" in comando or "cómo ha ido" in comando or "qué tal la" in comando):
+                    dias = 30 if "mes" in comando else 7
+                    resumen = resumen_periodo(dias)
+                    if resumen:
+                        estado_nave["estado"] = resumen
+                        hablar(resumen)
+                    else:
+                        hablar(f"No hay sesiones registradas en el diario de los últimos {dias} días.")
                 elif "anota" in comando and "objetivo" in comando:
                     hablar("Listo para anotar. Diga su objetivo ahora.")
                     nuevo_objetivo = escuchar_comandante()
@@ -2532,6 +2700,7 @@ if __name__ == "__main__":
                             "dónde compro [item], dónde vendo [mercancía], busca comerciante de [crudos/fabricados/codificados], "
                             "cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián], traza ruta a [sistema], "
                             "a qué distancia está [sistema], precio de [mercancía] aquí, recuérdame en [N] minutos [texto], "
+                            "cuánto llevo sin cobrar, cómo fue la semana, "
                             "solicitar aterrizaje (cerca de una estación), estado de la nave, consulta [pregunta libre a la IA], "
                             "apagar (incluye resumen de la sesión). O maniobras: tren de aterrizaje, luces, armas, mapa. "
                             "Consejo: si hablo demasiado, pulse la tecla de hablar para cortarme.")
@@ -2549,9 +2718,11 @@ if __name__ == "__main__":
                     if not accion_encontrada:
                         if "apagar" in comando or "salir" in comando:
                             estado_nave["estado"] = "Apagando sistemas..."
-                            resumen = resumen_sesion()
-                            if resumen:
-                                hablar(resumen)
+                            stats = estadisticas_sesion()
+                            registrar_sesion(stats)  # guarda la sesión en el diario persistente
+                            partes = _frases_stats(stats)
+                            if partes:
+                                hablar("Resumen de la sesión: " + ". ".join(partes) + ".")
                             hablar("Apagando sistemas. Hasta pronto.")
                             break
     except KeyboardInterrupt:
