@@ -840,6 +840,8 @@ class MiServidor(BaseHTTPRequestHandler):
             self._responder_json(INFORME_INGENIEROS)
         elif self.path == '/ingenieros_odyssey':
             self._responder_json(INFORME_INGENIEROS_ODYSSEY)
+        elif self.path == '/diario':
+            self._responder_json(DIARIO)
         elif self.path == '/':
             ruta_html = os.path.join(os.path.dirname(__file__), 'panel.html')
             if os.path.exists(ruta_html):
@@ -1834,6 +1836,8 @@ CUERPOS_VALIOSOS = {
 }
 cuerpos_anunciados = set()
 senales_bio_anunciadas = set()  # cuerpos con biología ya anunciados (FSSBodySignals repite)
+hge_anunciadas = set()          # Emisiones de Alta Calidad ya cantadas en el sistema actual
+ultimo_escaneo_carga = [0.0]    # marca de tiempo del último aviso "nos escanean la carga"
 vales_sin_cobrar = [0]          # créditos en bonos de caza/combate pendientes de canjear
 vales_umbral_avisado = [False]  # ya avisamos al superar el umbral gordo
 UMBRAL_VALES = 3_000_000        # a partir de aquí recordamos cobrar
@@ -1935,6 +1939,7 @@ def procesar_evento_monitor(evento):
         if nuevo_sistema and nuevo_sistema != estado_nave.get("sistema"):
             estado_nave["sistema"] = nuevo_sistema
             estado_nave["estacion"] = "En el espacio profundo"
+            hge_anunciadas.clear()  # las HGE son de cada sistema
             # Honk automático: en paralelo, mientras se anuncia la llegada
             if AJUSTES.get("auto_escaneo") and not evento.get("Taxi"):
                 threading.Thread(target=ejecutar_honk, daemon=True).start()
@@ -2089,6 +2094,9 @@ def procesar_evento_monitor(evento):
         fuel_cap = evento.get("FuelCapacity", {})
         if isinstance(fuel_cap, dict) and fuel_cap.get("Main"):
             capacidad_fuel[0] = fuel_cap["Main"]
+        ship_id = (evento.get("Ship") or "").lower()  # nave en vivo si la cambias
+        if ship_id:
+            estado_nave["nave"] = NAVES_DICT.get(ship_id, evento.get("Ship_Localised", evento.get("Ship", estado_nave["nave"])))
     elif tipo_evento == "Cargo" and evento.get("Vessel", "Ship") == "Ship":
         total = evento.get("Count", 0)
         if capacidad_carga[0] > 0 and total >= capacidad_carga[0]:
@@ -2136,6 +2144,44 @@ def procesar_evento_monitor(evento):
     elif tipo_evento == "RedeemVoucher":
         vales_sin_cobrar[0] = 0
         vales_umbral_avisado[0] = False
+    elif tipo_evento == "FSSSignalDiscovered":
+        # Emisiones de Alta Calidad (para el farmeo de fabricados de Core Dynamics)
+        nombre = evento.get("SignalName", "")
+        localizado = (evento.get("SignalName_Localised") or "").lower()
+        es_hge = "HighGradeEmissions" in nombre or "alta calidad" in localizado or "high grade" in localizado
+        if es_hge:
+            restante = evento.get("TimeRemaining")
+            clave = round(restante / 300) if restante else nombre  # evita repetir la misma señal
+            if clave not in hge_anunciadas:
+                hge_anunciadas.add(clave)
+                cola = ""
+                if restante:
+                    cola = f" Expira en unos {int(restante / 60)} minutos."
+                texto = f"Emisión de Alta Calidad detectada en el sistema.{cola} Fabricados de Core Dynamics a la vista."
+                estado_nave["estado"] = texto
+                hablar(texto)
+    elif tipo_evento == "Interdicted":
+        # Nos han sacado de supercrucero: distinguir jugador real de NPC
+        if evento.get("IsPlayer"):
+            quien = evento.get("Interdictor", "un comandante")
+            hablar(f"¡Alerta máxima! Le intercepta un jugador real, {quien}. Decida rápido: someterse o huir.")
+        else:
+            hablar("Interceptados por un NPC. Someterse o luchar, comandante.")
+    elif tipo_evento == "Scanned" and evento.get("ScanType") == "Cargo":
+        # Un NPC (posible pirata) nos escanea la carga: solo avisamos si llevamos algo
+        ahora = time.time()
+        if capacidad_carga[0] and ahora - ultimo_escaneo_carga[0] > 30:
+            cargo = obtener_cargo()
+            if sum(cargo.values()) > 0:
+                ultimo_escaneo_carga[0] = ahora
+                hablar("Nos están escaneando la carga. Posible pirata; prepárese para huir o defenderse.")
+    elif tipo_evento in ("LoadGame", "ShipyardSwap"):
+        # Nave y saldo en vivo: al cambiar de nave o reentrar en la partida
+        ship_id = (evento.get("Ship") or "").lower()
+        if ship_id:
+            estado_nave["nave"] = NAVES_DICT.get(ship_id, evento.get("Ship_Localised", evento.get("Ship", estado_nave["nave"])))
+        if "Credits" in evento:  # solo LoadGame trae el saldo total
+            estado_nave["creditos"] = f"{evento['Credits'] / 1000000:.1f}M Créditos"
 
 def monitorizar_journal():
     archivo_actual, f = None, None
@@ -2167,9 +2213,9 @@ def monitorizar_journal():
             st = leer_status()
             if st:
                 estado_nave["vuelo"] = st
+                # (la interdicción se anuncia por el evento Interdicted, con detalle jugador/NPC)
                 for clave, mensaje in [("combustible_bajo", "Aviso: nivel de combustible por debajo del 25 por ciento. Recomiendo repostar."),
-                                       ("sobrecalentamiento", "¡Alerta! Sobrecalentamiento de la nave. Despliegue un disipador."),
-                                       ("interdiccion", "¡Alerta! Nos están interceptando. Someterse o luchar, comandante.")]:
+                                       ("sobrecalentamiento", "¡Alerta! Sobrecalentamiento de la nave. Despliegue un disipador.")]:
                     if st[clave] and not avisado[clave]:
                         avisado[clave] = True
                         hablar(mensaje)

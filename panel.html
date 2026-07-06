@@ -49,6 +49,7 @@
         .nave-btn { background: #ff00ff; color: #000; }
         .rutas-btn { background: #ff8800; color: #000; }
         .desc-btn { background: #33cc66; color: #000; }
+        .diario-btn { background: #c084fc; color: #000; }
         
         .modal { display: none; position: fixed; z-index: 10; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; max-height: 80vh; overflow-y: auto; background: #111; border: 2px solid #00ffcc; padding: 20px; box-shadow: 0 0 30px rgba(0,255,204,0.5); }
         .modal h2 { margin-top: 0; }
@@ -136,6 +137,7 @@
         <div class="btn-grupo">
             <button class="btn rutas-btn" onclick="abrirModal('modalRutas', cargarRutas)">🧭 RUTAS</button>
             <button class="btn desc-btn" onclick="abrirModal('modalDescubrimientos', cargarDescubrimientos)">🌍 HALLAZGOS</button>
+            <button class="btn diario-btn" onclick="abrirModal('modalDiario', cargarDiario)">📖 DIARIO</button>
             <button class="btn nave-btn" onclick="abrirModal('modalNave', cargarNave)">🛠 NAVE</button>
             <button class="btn ing-btn" onclick="abrirModal('modalIngenieros', cargarIngenieros)">🔧 INGENIEROS</button>
             <button class="btn config-btn" onclick="abrirModal('modalConfig', cargarConfig)">⚙ CONFIG</button>
@@ -253,6 +255,7 @@
             <li>"Recuérdame en [N] minutos [texto]" (temporizador por voz)</li>
             <li>Odyssey a pie: alertas de oxígeno/salud/temperatura y ayudante de exobiología (muestras 1/3, radar de distancia, valor, primer registro)</li>
             <li>"¿Cuánto llevo sin cobrar?" (vales de caza/combate) · "¿Cómo fue la semana?" (diario del comandante)</li>
+            <li>Avisos automáticos: Emisiones de Alta Calidad (farmeo), interdicción jugador/NPC, escaneo de carga (pirata)</li>
             <li>"Traza ruta a [sistema]" (autopista de neutrones; te avisa en cada salto) / "Cancela ruta"</li>
             <li>"¿A qué distancia está [sistema]?" / "Precio de [mercancía] aquí" (mercado local)</li>
             <li>"Solicitar aterrizaje" (abre el panel de contactos cerca de una estación)</li>
@@ -301,6 +304,13 @@
         <h2 style="color:#33cc66;">Registro de Descubrimientos</h2>
         <p style="font-size:14px; color:#aaa;">Cuerpos valiosos detectados al escanear (los 30 más recientes). ⭐ = primer descubridor.</p>
         <div id="descForm"></div>
+    </div>
+
+    <div class="modal modal-rutas" id="modalDiario">
+        <button class="close-btn" onclick="cerrarModal('modalDiario')">X</button>
+        <h2 style="color:#c084fc;">Diario del Comandante</h2>
+        <p style="font-size:14px; color:#aaa;">Historial de sesiones guardadas (créditos en millones).</p>
+        <div id="diarioForm"></div>
     </div>
 
     <script>
@@ -371,7 +381,7 @@
         function abrirModal(id, funcionCargar) {
             let modal = document.getElementById(id);
             if (modal.style.display === 'block') { modal.style.display = 'none'; return; }
-            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos'];
+            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario'];
             for (let idModal of idsModales) {
                 if (idModal !== id && document.getElementById(idModal).style.display === 'block') {
                     alert("Debe cerrar la ventana actual antes de abrir otra.");
@@ -385,7 +395,27 @@
         function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
 
         function cerrarTodosLosModales() {
-            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos'].forEach(cerrarModal);
+            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario'].forEach(cerrarModal);
+        }
+
+        function cargarDiario() {
+            let form = document.getElementById('diarioForm');
+            form.innerHTML = '<p style="color:#888;">Cargando...</p>';
+            fetch('/diario').then(r => r.json()).then(d => {
+                let ses = d.sesiones || [];
+                if (!ses.length) { form.innerHTML = '<p style="color:#888;">Aún no hay sesiones guardadas. Se registran al decir "apagar".</p>'; return; }
+                const M = v => v ? (v / 1000000).toFixed(1) + 'M' : '';
+                let filas = ses.map(s => {
+                    let bits = [];
+                    if (s.saltos) bits.push(`${s.saltos} saltos (${Math.round(s.distancia)} al)`);
+                    if (s.creditos_misiones) bits.push(`misiones ${M(s.creditos_misiones)}`);
+                    if (s.recompensas_caza) bits.push(`caza ${M(s.recompensas_caza)}`);
+                    if (s.exploracion) bits.push(`explor. ${M(s.exploracion)}`);
+                    if (s.exobiologia) bits.push(`exobio ${M(s.exobiologia)}`);
+                    return `<div class="config-item"><label>${s.fecha}</label><span style="color:#c084fc;">${bits.join(' · ') || 'sin actividad'}</span></div>`;
+                }).join('');
+                form.innerHTML = filas;
+            }).catch(() => { form.innerHTML = '<p style="color:#f66;">No se pudo cargar el diario.</p>'; });
         }
 
         function cargarDescubrimientos() {
