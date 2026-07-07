@@ -5,6 +5,8 @@ ajustes.json
 memoria.json
 # diario.json es tu bitácora personal (hallazgos y sesiones)
 diario.json
+# backups/ son copias de tus datos personales (claves API incluidas)
+backups/
 
 # --- Archivos generados por el programa ---
 # materiales_aprendidos.json se reconstruye solo desde el journal

@@ -2,6 +2,7 @@ import os
 import glob
 import json
 import re
+import shutil
 import ctypes
 import winsound
 import pyttsx3
@@ -1498,6 +1499,34 @@ def registrar_descubrimiento(entrada):
     DIARIO["descubrimientos"].insert(0, dict(entrada, fecha=datetime.now().strftime("%d/%m/%Y")))
     del DIARIO["descubrimientos"][200:]  # tope generoso en el histórico
     guardar_diario()
+
+# --- COPIA DE SEGURIDAD DE DATOS PERSONALES (git protege el código, esto lo tuyo) ---
+# ajustes.json (claves API), diario.json (bitácora), materiales_aprendidos.json y
+# memoria.json están fuera de git a propósito. Al apagar se copian aquí, con fecha,
+# conservando las 5 más recientes. Si el disco falla, al menos hay copias locales.
+RUTA_BACKUPS = os.path.join(os.path.dirname(__file__), 'backups')
+ARCHIVOS_PERSONALES = ['ajustes.json', 'diario.json', 'materiales_aprendidos.json', 'memoria.json']
+
+def respaldar_datos_personales():
+    """Copia los archivos personales a backups/<fecha>/. Devuelve nº de archivos copiados."""
+    base = os.path.dirname(__file__)
+    presentes = [n for n in ARCHIVOS_PERSONALES if os.path.exists(os.path.join(base, n))]
+    if not presentes:
+        return 0
+    try:
+        sello = datetime.now().strftime('%Y-%m-%d_%H%M%S')
+        destino = os.path.join(RUTA_BACKUPS, sello)
+        os.makedirs(destino, exist_ok=True)
+        for nombre in presentes:
+            shutil.copy2(os.path.join(base, nombre), os.path.join(destino, nombre))
+        # conservar solo las 5 copias más recientes
+        carpetas = sorted(d for d in glob.glob(os.path.join(RUTA_BACKUPS, '*')) if os.path.isdir(d))
+        for vieja in carpetas[:-5]:
+            shutil.rmtree(vieja, ignore_errors=True)
+        return len(presentes)
+    except Exception as e:
+        log_error("No se pudo respaldar los datos personales", e)
+        return 0
 
 def registrar_sesion(stats):
     """Guarda las cifras de la sesión en el diario si hubo actividad."""
@@ -3028,6 +3057,7 @@ if __name__ == "__main__":
                             estado_nave["estado"] = "Apagando sistemas..."
                             stats = estadisticas_sesion()
                             registrar_sesion(stats)  # guarda la sesión en el diario persistente
+                            respaldar_datos_personales()  # copia de seguridad de lo tuyo
                             partes = _frases_stats(stats)
                             if partes:
                                 hablar("Resumen de la sesión: " + ". ".join(partes) + ".")
