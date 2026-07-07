@@ -1,0 +1,7061 @@
+{
+ "AFM_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Auto field mainentance unit",
+   "AFMU"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Armour_Advanced": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Bulkheads",
+   "Armour"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "militarygradealloys",
+     "nombre_es": "Military Grade Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Armour_Explosive": {
+  "nombre": "Blast resistant",
+  "modulo": [
+   "Bulkheads",
+   "Armour"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mercury",
+     "nombre_es": "Mercurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "ruthenium",
+     "nombre_es": "Rutenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Armour_HeavyDuty": {
+  "nombre": "Heavy duty",
+  "modulo": [
+   "Bulkheads",
+   "Armour"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Armour_Kinetic": {
+  "nombre": "Kinetic resistant",
+  "modulo": [
+   "Bulkheads",
+   "Armour"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Armour_Thermic": {
+  "nombre": "Thermal resistant",
+  "modulo": [
+   "Bulkheads",
+   "Armour"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatvanes",
+     "nombre_es": "Heat Vanes",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoheatradiators",
+     "nombre_es": "Proto Heat Radiators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Misc_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Chaff launcher",
+   "Electronic counter measures",
+   "ECM",
+   "Wake scanner",
+   "Frame shift wake scanner",
+   "Heat sink launcher",
+   "Kill warrant scanner",
+   "KWS",
+   "Cargo scanner",
+   "Manifest scanner",
+   "Point defence"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Misc_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Chaff launcher",
+   "Electronic counter measures",
+   "ECM",
+   "Wake scanner",
+   "Frame shift wake scanner",
+   "Heat sink launcher",
+   "Kill warrant scanner",
+   "KWS",
+   "Cargo scanner",
+   "Manifest scanner",
+   "Point defence"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Misc_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Chaff launcher",
+   "Electronic counter measures",
+   "ECM",
+   "Wake scanner",
+   "Frame shift wake scanner",
+   "Heat sink launcher",
+   "Kill warrant scanner",
+   "KWS",
+   "Cargo scanner",
+   "Manifest scanner",
+   "Point defence"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Misc_ChaffCapacity": {
+  "nombre": "Ammo capacity",
+  "modulo": [
+   "Chaff launcher"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "CollectionLimpet_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Collector limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "CollectionLimpet_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Collector limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "CollectionLimpet_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Collector limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Engine_Dirty": {
+  "nombre": "Dirty",
+  "modulo": [
+   "Thrusters",
+   "Engines"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "configurablecomponents",
+     "nombre_es": "Configurable Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "pharmaceuticalisolators",
+     "nombre_es": "Pharmaceutical Isolators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Engine_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Thrusters",
+   "Engines"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "imperialshielding",
+     "nombre_es": "Imperial Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Engine_Tuned": {
+  "nombre": "Clean",
+  "modulo": [
+   "Thrusters",
+   "Engines"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "emissiondata",
+     "nombre_es": "Unexpected Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "decodedemissiondata",
+     "nombre_es": "Decoded Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compactemissionsdata",
+     "nombre_es": "Abnormal Compact Emissions Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FSD_FastBoot": {
+  "nombre": "Faster boot sequence",
+  "modulo": [
+   "Frame shift drive",
+   "FSD"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatvanes",
+     "nombre_es": "Heat Vanes",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tellurium",
+     "nombre_es": "Telurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FSD_LongRange": {
+  "nombre": "Increased range",
+  "modulo": [
+   "Frame shift drive",
+   "FSD"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "disruptedwakeechoes",
+     "nombre_es": "Atypical Disrupted Wake Echoes",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "disruptedwakeechoes",
+     "nombre_es": "Atypical Disrupted Wake Echoes",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "chemicalprocessors",
+     "nombre_es": "Chemical Processors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "chemicalprocessors",
+     "nombre_es": "Chemical Processors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "wakesolutions",
+     "nombre_es": "Strange Wake Solutions",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "chemicaldistillery",
+     "nombre_es": "Chemical Distillery",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hyperspacetrajectories",
+     "nombre_es": "Eccentric Hyperspace Trajectories",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "arsenic",
+     "nombre_es": "Arsénico",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "chemicalmanipulators",
+     "nombre_es": "Chemical Manipulators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "dataminedwake",
+     "nombre_es": "Datamined Wake Exceptions",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FSD_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Frame shift drive",
+   "FSD"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "imperialshielding",
+     "nombre_es": "Imperial Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FSDinterdictor_Expanded": {
+  "nombre": "Expanded capture arc",
+  "modulo": [
+   "Frame shift drive interdictor",
+   "FSDI"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "encryptedfiles",
+     "nombre_es": "Unusual Encrypted Files",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "encryptioncodes",
+     "nombre_es": "Tagged Encryption Codes",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "encodedscandata",
+     "nombre_es": "Divergent Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "wakesolutions",
+     "nombre_es": "Strange Wake Solutions",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hyperspacetrajectories",
+     "nombre_es": "Eccentric Hyperspace Trajectories",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "classifiedscandata",
+     "nombre_es": "Classified Scan Fragment",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FSDinterdictor_LongRange": {
+  "nombre": "Long range",
+  "modulo": [
+   "Frame shift drive interdictor",
+   "FSDI"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "encryptedfiles",
+     "nombre_es": "Unusual Encrypted Files",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "disruptedwakeechoes",
+     "nombre_es": "Atypical Disrupted Wake Echoes",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "encryptioncodes",
+     "nombre_es": "Tagged Encryption Codes",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "bulkscandata",
+     "nombre_es": "Anomalous Bulk Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fsdtelemetry",
+     "nombre_es": "Anomalous FSD Telemetry",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "symmetrickeys",
+     "nombre_es": "Open Symmetric Keys",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "scanarchives",
+     "nombre_es": "Unidentified Scan Archives",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "wakesolutions",
+     "nombre_es": "Strange Wake Solutions",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "encryptionarchives",
+     "nombre_es": "Atypical Encryption Archives",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "scandatabanks",
+     "nombre_es": "Classified Scan Databanks",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hyperspacetrajectories",
+     "nombre_es": "Eccentric Hyperspace Trajectories",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "adaptiveencryptors",
+     "nombre_es": "Adaptive Encryptors Capture",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FuelScoop_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Fuel scoop"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FuelTransferLimpet_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Fuel transfer limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FuelTransferLimpet_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Fuel transfer limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "FuelTransferLimpet_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Fuel transfer limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HatchBreakerLimpet_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Hatch breaker limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HatchBreakerLimpet_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Hatch breaker limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HatchBreakerLimpet_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Hatch breaker limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Misc_HeatSinkCapacity": {
+  "nombre": "Ammo capacity",
+  "modulo": [
+   "Heat sink launcher"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HullReinforcement_Advanced": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Hull reinforcement",
+   "Hull reinforcement package",
+   "HRP"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "militarygradealloys",
+     "nombre_es": "Military Grade Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HullReinforcement_Explosive": {
+  "nombre": "Blast resistant",
+  "modulo": [
+   "Hull reinforcement",
+   "Hull reinforcement package",
+   "HRP"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zirconium",
+     "nombre_es": "Zirconio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mercury",
+     "nombre_es": "Mercurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "ruthenium",
+     "nombre_es": "Rutenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HullReinforcement_HeavyDuty": {
+  "nombre": "Heavy duty",
+  "modulo": [
+   "Hull reinforcement",
+   "Hull reinforcement package",
+   "HRP"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HullReinforcement_Kinetic": {
+  "nombre": "Kinetic resistant",
+  "modulo": [
+   "Hull reinforcement",
+   "Hull reinforcement package",
+   "HRP"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "HullReinforcement_Thermic": {
+  "nombre": "Thermal resistant",
+  "modulo": [
+   "Hull reinforcement",
+   "Hull reinforcement package",
+   "HRP"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatvanes",
+     "nombre_es": "Heat Vanes",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoheatradiators",
+     "nombre_es": "Proto Heat Radiators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "LifeSupport_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Life support"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "LifeSupport_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Life support"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "LifeSupport_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Life support"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Misc_PointDefenseCapacity": {
+  "nombre": "Ammo capacity",
+  "modulo": [
+   "Point defence"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerDistributor_HighCapacity": {
+  "nombre": "High charge capacity",
+  "modulo": [
+   "Power distributor",
+   "Distributor"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "militarysupercapacitors",
+     "nombre_es": "Military Supercapacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerDistributor_HighFrequency": {
+  "nombre": "Charge enhanced",
+  "modulo": [
+   "Power distributor",
+   "Distributor"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "chemicalprocessors",
+     "nombre_es": "Chemical Processors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "chemicaldistillery",
+     "nombre_es": "Chemical Distillery",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "chemicalmanipulators",
+     "nombre_es": "Chemical Manipulators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "chemicalmanipulators",
+     "nombre_es": "Chemical Manipulators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "exquisitefocuscrystals",
+     "nombre_es": "Exquisite Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerDistributor_PriorityEngines": {
+  "nombre": "Engine focused",
+  "modulo": [
+   "Power distributor",
+   "Distributor"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "bulkscandata",
+     "nombre_es": "Anomalous Bulk Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "scanarchives",
+     "nombre_es": "Unidentified Scan Archives",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "scandatabanks",
+     "nombre_es": "Classified Scan Databanks",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "militarysupercapacitors",
+     "nombre_es": "Military Supercapacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerDistributor_PrioritySystems": {
+  "nombre": "System focused",
+  "modulo": [
+   "Power distributor",
+   "Distributor"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "bulkscandata",
+     "nombre_es": "Anomalous Bulk Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "scanarchives",
+     "nombre_es": "Unidentified Scan Archives",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "scandatabanks",
+     "nombre_es": "Classified Scan Databanks",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "militarysupercapacitors",
+     "nombre_es": "Military Supercapacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerDistributor_PriorityWeapons": {
+  "nombre": "Weapon focused",
+  "modulo": [
+   "Power distributor",
+   "Distributor"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "bulkscandata",
+     "nombre_es": "Anomalous Bulk Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "scanarchives",
+     "nombre_es": "Unidentified Scan Archives",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "scandatabanks",
+     "nombre_es": "Classified Scan Databanks",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tellurium",
+     "nombre_es": "Telurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerDistributor_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Power distributor",
+   "Distributor"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerPlant_Armoured": {
+  "nombre": "Armoured",
+  "modulo": [
+   "Power plant"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerPlant_Boosted": {
+  "nombre": "Overcharged",
+  "modulo": [
+   "Power plant"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "chemicalmanipulators",
+     "nombre_es": "Chemical Manipulators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tellurium",
+     "nombre_es": "Telurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "PowerPlant_Stealth": {
+  "nombre": "Low emissions",
+  "modulo": [
+   "Power plant"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "archivedemissiondata",
+     "nombre_es": "Irregular Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "archivedemissiondata",
+     "nombre_es": "Irregular Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "heatvanes",
+     "nombre_es": "Heat Vanes",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "emissiondata",
+     "nombre_es": "Unexpected Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "protoheatradiators",
+     "nombre_es": "Proto Heat Radiators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "decodedemissiondata",
+     "nombre_es": "Decoded Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ProspectingLimpet_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Prospector limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ProspectingLimpet_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Prospector limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ProspectingLimpet_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Prospector limpet controller"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Refineries_Shielded": {
+  "nombre": "Shielded",
+  "modulo": [
+   "Refinery"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "wornshieldemitters",
+     "nombre_es": "Worn Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldingsensors",
+     "nombre_es": "Shielding Sensors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "fedcorecomposites",
+     "nombre_es": "Core Dynamics Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "compoundshielding",
+     "nombre_es": "Compound Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Sensor_FastScan": {
+  "nombre": "Fast scan",
+  "modulo": [
+   "Wake scanner",
+   "Frame shift wake scanner",
+   "Kill warrant scanner",
+   "KWS",
+   "Cargo scanner",
+   "Manifest scanner"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "uncutfocuscrystals",
+     "nombre_es": "Flawed Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "uncutfocuscrystals",
+     "nombre_es": "Flawed Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "symmetrickeys",
+     "nombre_es": "Open Symmetric Keys",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "encryptionarchives",
+     "nombre_es": "Atypical Encryption Archives",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "adaptiveencryptors",
+     "nombre_es": "Adaptive Encryptors Capture",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "arsenic",
+     "nombre_es": "Arsénico",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Scanner_LongRange": {
+  "nombre": "Long range",
+  "modulo": [
+   "Wake scanner",
+   "Frame shift wake scanner",
+   "Kill warrant scanner",
+   "KWS",
+   "Cargo scanner",
+   "Manifest scanner"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "emissiondata",
+     "nombre_es": "Unexpected Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "decodedemissiondata",
+     "nombre_es": "Decoded Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compactemissionsdata",
+     "nombre_es": "Abnormal Compact Emissions Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Scanner_WideAngle": {
+  "nombre": "Wide angle",
+  "modulo": [
+   "Wake scanner",
+   "Frame shift wake scanner",
+   "Kill warrant scanner",
+   "KWS",
+   "Cargo scanner",
+   "Manifest scanner"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "scandatabanks",
+     "nombre_es": "Classified Scan Databanks",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "encodedscandata",
+     "nombre_es": "Divergent Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "classifiedscandata",
+     "nombre_es": "Classified Scan Fragment",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Sensor_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Sensors"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Sensor_LongRange": {
+  "nombre": "Long range",
+  "modulo": [
+   "Sensors"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "emissiondata",
+     "nombre_es": "Unexpected Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "decodedemissiondata",
+     "nombre_es": "Decoded Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "compactemissionsdata",
+     "nombre_es": "Abnormal Compact Emissions Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Sensor_WideAngle": {
+  "nombre": "Wide angle",
+  "modulo": [
+   "Sensors"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "scandatabanks",
+     "nombre_es": "Classified Scan Databanks",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "encodedscandata",
+     "nombre_es": "Divergent Scan Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "classifiedscandata",
+     "nombre_es": "Classified Scan Fragment",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Sensor_Expanded": {
+  "nombre": "Expanded Probe Scanning Radius",
+  "modulo": [
+   "Detailed surface scanner",
+   "DSS"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldBooster_Explosive": {
+  "nombre": "Blast resistant",
+  "modulo": [
+   "Shield booster"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "shieldpatternanalysis",
+     "nombre_es": "Aberrant Shield Pattern Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "exquisitefocuscrystals",
+     "nombre_es": "Exquisite Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldBooster_HeavyDuty": {
+  "nombre": "Heavy duty",
+  "modulo": [
+   "Shield booster"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldsoakanalysis",
+     "nombre_es": "Inconsistent Shield Soak Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "antimony",
+     "nombre_es": "Antimonio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldBooster_Kinetic": {
+  "nombre": "Kinetic resistant",
+  "modulo": [
+   "Shield booster"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "galvanisingalloys",
+     "nombre_es": "Galvanising Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "shieldpatternanalysis",
+     "nombre_es": "Aberrant Shield Pattern Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "exquisitefocuscrystals",
+     "nombre_es": "Exquisite Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldBooster_Resistive": {
+  "nombre": "Resistance augmented",
+  "modulo": [
+   "Shield booster"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "imperialshielding",
+     "nombre_es": "Imperial Shielding",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldBooster_Thermic": {
+  "nombre": "Thermal resistant",
+  "modulo": [
+   "Shield booster"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatconductionwiring",
+     "nombre_es": "Heat Conduction Wiring",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "shieldpatternanalysis",
+     "nombre_es": "Aberrant Shield Pattern Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "exquisitefocuscrystals",
+     "nombre_es": "Exquisite Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldCellBank_Rapid": {
+  "nombre": "Rapid charge",
+  "modulo": [
+   "Shield cell bank",
+   "SCB"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "gridresistors",
+     "nombre_es": "Grid Resistors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "precipitatedalloys",
+     "nombre_es": "Precipitated Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "hybridcapacitors",
+     "nombre_es": "Hybrid Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "precipitatedalloys",
+     "nombre_es": "Precipitated Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldCellBank_Specialised": {
+  "nombre": "Specialised",
+  "modulo": [
+   "Shield cell bank",
+   "SCB"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "scrambledemissiondata",
+     "nombre_es": "Exceptional Scrambled Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "yttrium",
+     "nombre_es": "Itrio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldGenerator_Kinetic": {
+  "nombre": "Kinetic resistant",
+  "modulo": [
+   "Shield generator",
+   "Shields"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldsoakanalysis",
+     "nombre_es": "Inconsistent Shield Soak Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mercury",
+     "nombre_es": "Mercurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "ruthenium",
+     "nombre_es": "Rutenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldGenerator_Optimised": {
+  "nombre": "Enhanced low power",
+  "modulo": [
+   "Shield generator",
+   "Shields"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "precipitatedalloys",
+     "nombre_es": "Precipitated Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "shieldsoakanalysis",
+     "nombre_es": "Inconsistent Shield Soak Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "thermicalloys",
+     "nombre_es": "Thermic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "militarygradealloys",
+     "nombre_es": "Military Grade Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldGenerator_Reinforced": {
+  "nombre": "Reinforced",
+  "modulo": [
+   "Shield generator",
+   "Shields"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "configurablecomponents",
+     "nombre_es": "Configurable Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "arsenic",
+     "nombre_es": "Arsénico",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "conductivepolymers",
+     "nombre_es": "Conductive Polymers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "improvisedcomponents",
+     "nombre_es": "Improvised Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "ShieldGenerator_Thermic": {
+  "nombre": "Thermal resistant",
+  "modulo": [
+   "Shield generator",
+   "Shields"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "shieldcyclerecordings",
+     "nombre_es": "Distorted Shield Cycle Recordings",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldsoakanalysis",
+     "nombre_es": "Inconsistent Shield Soak Analysis",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mercury",
+     "nombre_es": "Mercurio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "ruthenium",
+     "nombre_es": "Rutenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shielddensityreports",
+     "nombre_es": "Untypical Shield Scans",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_DoubleShot": {
+  "nombre": "Double shot",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "carbon",
+     "nombre_es": "Carbono",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "securityfirmware",
+     "nombre_es": "Security Firmware Patch",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "configurablecomponents",
+     "nombre_es": "Configurable Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "embeddedfirmware",
+     "nombre_es": "Modified Embedded Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_Efficient": {
+  "nombre": "Efficient",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "scrambledemissiondata",
+     "nombre_es": "Exceptional Scrambled Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "heatexchangers",
+     "nombre_es": "Heat Exchangers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "heatvanes",
+     "nombre_es": "Heat Vanes",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "archivedemissiondata",
+     "nombre_es": "Irregular Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "selenium",
+     "nombre_es": "Selenio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "cadmium",
+     "nombre_es": "Cadmio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoheatradiators",
+     "nombre_es": "Proto Heat Radiators",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "emissiondata",
+     "nombre_es": "Unexpected Emission Data",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_Focused": {
+  "nombre": "Focused",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "chromium",
+     "nombre_es": "Cromo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "iron",
+     "nombre_es": "Hierro",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "germanium",
+     "nombre_es": "Germanio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "militarysupercapacitors",
+     "nombre_es": "Military Supercapacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "refinedfocuscrystals",
+     "nombre_es": "Refined Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_HighCapacity": {
+  "nombre": "High capacity",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "niobium",
+     "nombre_es": "Niobio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "vanadium",
+     "nombre_es": "Vanadio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tin",
+     "nombre_es": "Estaño",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "militarysupercapacitors",
+     "nombre_es": "Military Supercapacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "fedproprietarycomposites",
+     "nombre_es": "Proprietary Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_LightWeight": {
+  "nombre": "Lightweight",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "phosphorus",
+     "nombre_es": "Fósforo",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "manganese",
+     "nombre_es": "Manganeso",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "salvagedalloys",
+     "nombre_es": "Salvaged Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "phasealloys",
+     "nombre_es": "Phase Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protolightalloys",
+     "nombre_es": "Proto Light Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "protoradiolicalloys",
+     "nombre_es": "Proto Radiolic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_LongRange": {
+  "nombre": "Long range",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "sulphur",
+     "nombre_es": "Azufre",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivepolymers",
+     "nombre_es": "Conductive Polymers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "focuscrystals",
+     "nombre_es": "Focus Crystals",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "biotechconductors",
+     "nombre_es": "Biotech Conductors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "thermicalloys",
+     "nombre_es": "Thermic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "MC_Overcharged": {
+  "nombre": "Overcharged",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductivepolymers",
+     "nombre_es": "Conductive Polymers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "embeddedfirmware",
+     "nombre_es": "Modified Embedded Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "zirconium",
+     "nombre_es": "Zirconio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_Overcharged": {
+  "nombre": "Overcharged",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "conductivecomponents",
+     "nombre_es": "Conductive Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductiveceramics",
+     "nombre_es": "Conductive Ceramics",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "polymercapacitors",
+     "nombre_es": "Polymer Capacitors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "conductivepolymers",
+     "nombre_es": "Conductive Polymers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "embeddedfirmware",
+     "nombre_es": "Modified Embedded Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "zirconium",
+     "nombre_es": "Zirconio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_RapidFire": {
+  "nombre": "Rapid fire",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "heatdispersionplate",
+     "nombre_es": "Heat Dispersion Plate",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "mechanicalscrap",
+     "nombre_es": "Mechanical Scrap",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "mechanicalequipment",
+     "nombre_es": "Mechanical Equipment",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "precipitatedalloys",
+     "nombre_es": "Precipitated Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "legacyfirmware",
+     "nombre_es": "Specialised Legacy Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "mechanicalcomponents",
+     "nombre_es": "Mechanical Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "thermicalloys",
+     "nombre_es": "Thermic Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "configurablecomponents",
+     "nombre_es": "Configurable Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "precipitatedalloys",
+     "nombre_es": "Precipitated Alloys",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_ShortRange": {
+  "nombre": "Short range",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    },
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "conductivepolymers",
+     "nombre_es": "Conductive Polymers",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "electrochemicalarrays",
+     "nombre_es": "Electrochemical Arrays",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "consumerfirmware",
+     "nombre_es": "Modified Consumer Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "biotechconductors",
+     "nombre_es": "Biotech Conductors",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "configurablecomponents",
+     "nombre_es": "Configurable Components",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "industrialfirmware",
+     "nombre_es": "Cracked Industrial Firmware",
+     "categoria": "Codificado",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "Weapon_Sturdy": {
+  "nombre": "Sturdy",
+  "modulo": [
+   "Weapon"
+  ],
+  "grados": {
+   "1": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "2": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    }
+   ],
+   "3": [
+    {
+     "clave": "nickel",
+     "nombre_es": "Níquel",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "shieldemitters",
+     "nombre_es": "Shield Emitters",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "4": [
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "tungsten",
+     "nombre_es": "Tungsteno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "zinc",
+     "nombre_es": "Zinc",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ],
+   "5": [
+    {
+     "clave": "highdensitycomposites",
+     "nombre_es": "High Density Composites",
+     "categoria": "Fabricado",
+     "cantidad": 1
+    },
+    {
+     "clave": "molybdenum",
+     "nombre_es": "Molibdeno",
+     "categoria": "Crudo",
+     "cantidad": 1
+    },
+    {
+     "clave": "technetium",
+     "nombre_es": "Tecnecio",
+     "categoria": "Crudo",
+     "cantidad": 1
+    }
+   ]
+  }
+ },
+ "CargoRack_IncreasedCapacity": {
+  "nombre": "Expanded Capacity",
+  "modulo": [
+   "Expanded Capacity Cargo Rack"
+  ],
+  "grados": {
+   "5": []
+  }
+ }
+}

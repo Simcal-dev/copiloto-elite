@@ -362,6 +362,86 @@ DB_FARMEO = {
     }
 }
 
+# --- BASE DE DATOS DE PLANOS DE INGENIERÍA (recetas de material, generada desde EDCD) ---
+# ruta: planos_datos.json — datos oficiales del repo coriolis-data (EDCD). Materiales POR TIRADA
+# de cada grado, ya mapeados a la clave interna del juego y su categoría. NO son cantidades
+# inventadas: vienen de la fuente comunitaria de referencia. Aviso importante: cada grado
+# necesita VARIAS tiradas en la práctica; esto es el mínimo de una tirada por grado.
+RUTA_PLANOS_DATOS = os.path.join(os.path.dirname(__file__), 'planos_datos.json')
+
+def cargar_planos_datos():
+    try:
+        with open(RUTA_PLANOS_DATOS, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except Exception as e:
+        log_error("No se pudo cargar planos_datos.json", e)
+        return {}
+
+DB_PLANOS = cargar_planos_datos()
+
+# Disparadores de voz (español) -> nombre interno del plano (fdname de EDCD). Los más usados;
+# el primero que coincida gana, así que van de más específico a más genérico.
+DISPARADORES_PLANO = [
+    (("propulsores sucios", "motores sucios", "sucio"), "Engine_Dirty"),
+    (("propulsores reforzados", "motores reforzados"), "Engine_Reinforced"),
+    (("propulsores afinados", "motores afinados", "afinado"), "Engine_Tuned"),
+    (("hipermotor", "fsd", "motor de salto", "largo alcance del fsd"), "FSD_LongRange"),
+    (("interdictor",), "FSDinterdictor_LongRange"),
+    (("escudo térmico", "escudo termico"), "ShieldGenerator_Thermic"),
+    (("escudo cinético", "escudo cinetico"), "ShieldGenerator_Kinetic"),
+    (("escudo optimizado", "escudo enhanced"), "ShieldGenerator_Optimised"),
+    (("escudo reforzado", "generador de escudo"), "ShieldGenerator_Reinforced"),
+    (("potenciador de escudo", "amplificador de escudo", "booster de escudo"), "ShieldBooster_HeavyDuty"),
+    (("planta blindada", "reactor blindado", "planta de energía blindada"), "PowerPlant_Armoured"),
+    (("planta sobrealimentada", "reactor sobrealimentado"), "PowerPlant_Boosted"),
+    (("distribuidor de alta frecuencia", "distribuidor cargado"), "PowerDistributor_HighFrequency"),
+    (("distribuidor de energía", "distribuidor de alta capacidad", "distribuidor"), "PowerDistributor_HighCapacity"),
+    (("arma sobrecargada", "sobrecargada"), "Weapon_Overcharged"),
+    (("arma de largo alcance", "cañón de largo alcance"), "Weapon_LongRange"),
+    (("arma eficiente", "eficiente"), "Weapon_Efficient"),
+    (("cadencia rápida", "disparo rápido"), "Weapon_RapidFire"),
+    (("blindaje pesado", "coraza pesada", "blindaje reforzado", "blindaje"), "Armour_HeavyDuty"),
+    (("refuerzo de casco",), "HullReinforcement_HeavyDuty"),
+    (("sensores de largo alcance", "sensores largo alcance"), "Sensor_LongRange"),
+    (("recolector blindado", "fuel scoop", "recolector de combustible"), "FuelScoop_Shielded"),
+]
+
+def buscar_plano_por_voz(comando):
+    for claves, fdname in DISPARADORES_PLANO:
+        if any(k in comando for k in claves):
+            return fdname
+    return None
+
+def grado_de_comando(comando):
+    m = re.search(r"grado\s+(\d)", comando) or re.search(r"nivel\s+(\d)", comando) or re.search(r"\bg\s?(\d)\b", comando)
+    if m:
+        return max(1, min(5, int(m.group(1))))
+    for palabra, val in {"uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5}.items():
+        if f"grado {palabra}" in comando or f"nivel {palabra}" in comando:
+            return val
+    return 5
+
+def analizar_plano(fdname, grado):
+    """Materiales que faltan para llegar a 'grado' (mínimo de una tirada por grado, 1..grado).
+    Cruza con el inventario vivo. Devuelve dict o None."""
+    plano = DB_PLANOS.get(fdname)
+    if not plano:
+        return None
+    necesita = {}
+    for g in range(1, grado + 1):
+        for c in plano["grados"].get(str(g), []):
+            if c.get("clave"):
+                necesita[c["clave"]] = necesita.get(c["clave"], 0) + c["cantidad"]
+    faltan = []
+    for clave, req in necesita.items():
+        tengo = conteo_materiales.get(clave, 0)
+        if tengo < req:
+            datos = MATERIALES_DATOS.get(clave, {})
+            faltan.append({"nombre": nombre_mostrar_material(clave, datos),
+                           "categoria": datos.get("categoria", "?"), "faltan": req - tengo})
+    faltan.sort(key=lambda x: -x["faltan"])
+    return {"nombre": plano["nombre"], "faltan": faltan, "total": len(necesita)}
+
 # Vista para el panel /ingenieros — derivada de DB_INGENIEROS, sin datos duplicados
 def construir_informe_ingenieros():
     informe = {}
@@ -2676,6 +2756,36 @@ if __name__ == "__main__":
                         hablar(confirmacion)
                     else:
                         hablar("No he entendido el tiempo. Diga, por ejemplo: recuérdame en 20 minutos comprobar el mercado.")
+                elif "qué me falta" in comando or "que me falta" in comando or "receta" in comando or "materiales para" in comando or "plano de" in comando:
+                    # Asistente de ingeniería: "¿qué me falta para [plano] grado N?"
+                    fdname = buscar_plano_por_voz(comando)
+                    if not fdname:
+                        hablar("No he reconocido ese plano. Pruebe con: propulsores sucios, hipermotor de largo alcance, "
+                               "escudo reforzado, planta blindada, arma sobrecargada, blindaje pesado, entre otros.")
+                    else:
+                        grado = grado_de_comando(comando)
+                        analisis = analizar_plano(fdname, grado)
+                        if not analisis:
+                            hablar("No tengo la receta de ese plano.")
+                        elif not analisis["faltan"]:
+                            texto = f"Tiene todos los materiales para {analisis['nombre']} hasta grado {grado}. ¡A ingenierizar!"
+                            estado_nave["estado"] = texto
+                            hablar(texto)
+                        else:
+                            faltan = analisis["faltan"]
+                            # Voz: cuántos y los primeros; panel: la lista entera
+                            lineas = [f"{x['faltan']} de {x['nombre']} ({x['categoria']})" for x in faltan]
+                            estado_nave["estado"] = (f"FALTA para {analisis['nombre']} grado {grado} "
+                                                     f"(mínimo 1 tirada por grado):\n- " + "\n- ".join(lineas))
+                            resumen_voz = "; ".join(lineas[:5])
+                            cola = "" if len(faltan) <= 5 else f", y {len(faltan) - 5} materiales más en el panel"
+                            cats = set(x["categoria"] for x in faltan)
+                            pista = ""
+                            if "Crudo" in cats: pista += " Los crudos, en HIP 36601 o comerciantes."
+                            if "Codificado" in cats: pista += " Los codificados, en el accidente de Jameson."
+                            if "Fabricado" in cats: pista += " Los fabricados, en Emisiones de Alta Calidad."
+                            hablar(f"Para {analisis['nombre']} grado {grado} le falta: {resumen_voz}{cola}.{pista} "
+                                   "Recuerde: es el mínimo de una tirada por grado; necesitará varias.")
                 elif "farmeo" in comando or "farmear" in comando or "farmea" in comando:
                     # Guía de farmeo personal: "cómo farmeo [datos/compuestos/materias primas]"
                     categoria_farmeo = None
@@ -2898,7 +3008,7 @@ if __name__ == "__main__":
                             "cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián], traza ruta a [sistema], "
                             "a qué distancia está [sistema], precio de [mercancía] aquí, recuérdame en [N] minutos [texto], "
                             "cuánto llevo sin cobrar, cuántas multas tengo, dónde pago las multas, cómo fue la semana, "
-                            "dónde está mi nave (a pie), mis estadísticas de carrera, "
+                            "dónde está mi nave (a pie), mis estadísticas de carrera, qué me falta para [plano] grado N, "
                             "solicitar aterrizaje (cerca de una estación), estado de la nave, consulta [pregunta libre a la IA], "
                             "apagar (incluye resumen de la sesión). O maniobras: tren de aterrizaje, luces, armas, mapa. "
                             "Consejo: si hablo demasiado, pulse la tecla de hablar para cortarme.")
