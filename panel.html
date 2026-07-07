@@ -50,6 +50,11 @@
         .rutas-btn { background: #ff8800; color: #000; }
         .desc-btn { background: #33cc66; color: #000; }
         .diario-btn { background: #c084fc; color: #000; }
+        .cmd-cat { color: #00ffcc; margin: 22px 0 6px; font-size: 16px; border-bottom: 1px solid #024; padding-bottom: 4px; }
+        .cmd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .cmd-table td { padding: 5px 8px; vertical-align: top; border-bottom: 1px solid #111; }
+        .cmd-table td:first-child { color: #00ffcc; white-space: normal; width: 46%; font-weight: bold; }
+        .cmd-table td:last-child { color: #aaa; }
         
         .modal { display: none; position: fixed; z-index: 10; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 700px; max-height: 80vh; overflow-y: auto; background: #111; border: 2px solid #00ffcc; padding: 20px; box-shadow: 0 0 30px rgba(0,255,204,0.5); }
         .modal h2 { margin-top: 0; }
@@ -240,36 +245,82 @@
         <button class="save-btn" onclick="guardarConfig()">GUARDAR CAMBIOS</button>
 
         <h2 style="margin-top:30px;">Comandos de Voz</h2>
-        <ul style="font-size:14px; color:#aaa;">
-            <li>"¿Dónde estamos?" / "Información del sistema"</li>
-            <li>"¿Es peligroso el sistema?" (Muertes y tráfico reales)</li>
-            <li>"Estado de vuelo" / "Combustible"</li>
-            <li>"¿Cuántos saltos quedan?" (Ruta del mapa galáctico)</li>
-            <li>"¿Qué misiones tengo?"</li>
-            <li>"Analizar progresión"</li>
-            <li>"Anota objetivo" / "Borrar objetivo"</li>
-            <li>"Listar materiales" / "Buscar [material]"</li>
-            <li>"Ruta para [ingeniero]" / "Informe de ingenieros"</li>
-            <li>"Dónde compro [item]" / "Dónde vendo [mercancía]" / "Busca comerciante de [crudos/fabricados/codificados]"</li>
-            <li>"Cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián]" (tus rutas personales)</li>
-            <li>"Recuérdame en [N] minutos [texto]" (temporizador por voz)</li>
-            <li>Odyssey a pie: alertas de oxígeno/salud/temperatura y ayudante de exobiología (muestras 1/3, radar de distancia, valor, primer registro)</li>
-            <li>"¿Cuánto llevo sin cobrar?" (vales de caza/combate) · "¿Cómo fue la semana?" (diario del comandante)</li>
-            <li>Avisos automáticos: Emisiones de Alta Calidad (farmeo), interdicción jugador/NPC, escaneo de carga (pirata)</li>
-            <li>Multas: aviso al cometer delito, al atracar te dice si puedes pagarlas allí · "¿Dónde pago las multas?" (Factores Interestelares)</li>
-            <li>"Traza ruta a [sistema]" (autopista de neutrones; te avisa en cada salto) / "Cancela ruta"</li>
-            <li>"¿A qué distancia está [sistema]?" / "Precio de [mercancía] aquí" (mercado local)</li>
-            <li>"Solicitar aterrizaje" (abre el panel de contactos cerca de una estación)</li>
-            <li>"Consulta [pregunta libre]" (IA de a bordo, recuerda la conversación)</li>
-            <li>"Estado de la nave" (Muestra ingeniería)</li>
-            <li>"Tren de aterrizaje", "Luces", "Bodega", "Armas"...</li>
-            <li>"Apagar" (incluye resumen de la sesión)</li>
-        </ul>
-        <p style="font-size:12px; color:#666;">
-            Avisos automáticos: plataforma asignada, casco/escudos, combustible, cuerpos valiosos y señales biológicas al escanear,
-            prospección de asteroides, bodega llena, misiones a punto de caducar y honk automático al llegar a cada sistema.
-            Si el copiloto habla demasiado, pulsa la tecla de hablar para cortarle.
-        </p>
+        <p style="font-size:14px; color:#aaa;">Consulta la lista completa de órdenes por voz, organizada por actividad.</p>
+        <button class="btn" style="background:#00ffcc; color:#000; margin-top:5px;" onclick="cerrarModal('modalConfig'); abrirModal('modalComandos', null);">📋 VER TABLAS DE COMANDOS</button>
+    </div>
+
+    <div class="modal" id="modalComandos">
+        <button class="close-btn" onclick="cerrarModal('modalComandos')">X</button>
+        <h2 style="color:#00ffcc;">📋 Comandos de Voz</h2>
+        <p style="font-size:13px; color:#888;">Pulsa la tecla de hablar (F4 por defecto) o di la palabra de activación, y una de estas órdenes. Los <b>[corchetes]</b> son lo que dices tú.</p>
+
+        <h3 class="cmd-cat">🧭 Navegación y sistema</h3>
+        <table class="cmd-table">
+            <tr><td>"¿Dónde estamos?"</td><td>Sistema y estación actuales</td></tr>
+            <tr><td>"Información del sistema"</td><td>Facción, seguridad, economía, población</td></tr>
+            <tr><td>"¿Es peligroso el sistema?"</td><td>Muertes y tráfico reales (EDSM)</td></tr>
+            <tr><td>"¿A qué distancia está [sistema]?"</td><td>Años luz y saltos aproximados</td></tr>
+            <tr><td>"Traza ruta a [sistema]"</td><td>Autopista de neutrones; te avisa en cada salto</td></tr>
+            <tr><td>"Cancela ruta"</td><td>Borra la ruta de neutrones activa</td></tr>
+            <tr><td>"¿Cuántos saltos quedan?"</td><td>Progreso de la ruta trazada</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">🚀 Nave y vuelo</h3>
+        <table class="cmd-table">
+            <tr><td>"Estado de vuelo" / "Situación"</td><td>Informe completo (detecta si vas a pie)</td></tr>
+            <tr><td>"Combustible"</td><td>Nivel de depósito y reserva</td></tr>
+            <tr><td>"Estado de la nave"</td><td>Módulos ingenierizados (en el panel)</td></tr>
+            <tr><td>"Solicitar aterrizaje"</td><td>Abre el panel de contactos cerca de una estación</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">💱 Comercio y mercado</h3>
+        <table class="cmd-table">
+            <tr><td>"¿Dónde compro [mercancía]?"</td><td>Estación más cercana que la vende (Spansh)</td></tr>
+            <tr><td>"¿Dónde vendo [mercancía]?"</td><td>Estación más cercana que la compra</td></tr>
+            <tr><td>"Precio de [mercancía] aquí"</td><td>Precio real del mercado local (acoplado)</td></tr>
+            <tr><td>"Busca comerciante de [crudos/fabricados/codificados]"</td><td>Comerciante de materiales cercano</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">🔧 Ingeniería y materiales</h3>
+        <table class="cmd-table">
+            <tr><td>"¿Qué me falta para [plano] grado N?"</td><td>Materiales que faltan según tu inventario</td></tr>
+            <tr><td>"Ruta para [ingeniero]"</td><td>Cómo desbloquearlo (nave u Odyssey)</td></tr>
+            <tr><td>"Informe de ingenieros" / "…de Odyssey"</td><td>Lista en el panel</td></tr>
+            <tr><td>"Listar materiales" / "Inventario"</td><td>Tu inventario de materiales</td></tr>
+            <tr><td>"Buscar [material]"</td><td>Grado y categoría de un material</td></tr>
+            <tr><td>"¿Cómo farmeo [datos/compuestos/materias primas/Guardián]?"</td><td>Tus rutas personales de farmeo</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">🌍 Exploración y a pie (Odyssey)</h3>
+        <table class="cmd-table">
+            <tr><td>"¿Dónde está mi nave?"</td><td>Distancia y rumbo hasta la nave (a pie)</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">💰 Misiones, dinero y carrera</h3>
+        <table class="cmd-table">
+            <tr><td>"¿Qué misiones tengo?"</td><td>Misiones activas y recompensa total</td></tr>
+            <tr><td>"¿Cuánto llevo sin cobrar?"</td><td>Vales de caza/combate pendientes</td></tr>
+            <tr><td>"¿Cuántas multas tengo?" / "¿Dónde pago las multas?"</td><td>Deuda y Factores Interestelares cercanos</td></tr>
+            <tr><td>"Analizar progresión"</td><td>Fase de tu carrera y consejo</td></tr>
+            <tr><td>"Mis estadísticas de carrera"</td><td>Patrimonio, distancia, sistemas… de toda tu vida</td></tr>
+            <tr><td>"¿Cómo fue la semana?"</td><td>Resumen del diario (di "el mes" para 30 días)</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">🛠️ Utilidades</h3>
+        <table class="cmd-table">
+            <tr><td>"Consulta [pregunta]"</td><td>Pregunta libre a la IA (recuerda la conversación)</td></tr>
+            <tr><td>"Anota objetivo" / "Borrar objetivo"</td><td>Guarda un recordatorio de objetivo</td></tr>
+            <tr><td>"Recuérdame en [N] minutos [texto]"</td><td>Temporizador por voz</td></tr>
+            <tr><td>"Comandos" / "Ayuda"</td><td>Muestra la lista en el panel</td></tr>
+            <tr><td>"Apagar"</td><td>Resumen, guarda diario, copia de seguridad y cierra</td></tr>
+        </table>
+
+        <h3 class="cmd-cat">🎮 Maniobras (envían la tecla del juego)</h3>
+        <p style="font-size:13px; color:#aaa;">"Tren de aterrizaje", "Luces", "Bodega", "Armas", "Silencio", "Flight assist", "Mapa galáctico", "Mapa de sistema", "Panel de rol", "Cámara externa", "Disipador", "Chaff".</p>
+
+        <h3 class="cmd-cat">🔔 Avisos automáticos (sin pedirlos)</h3>
+        <p style="font-size:13px; color:#aaa;">Plataforma asignada al atracar · casco/escudos en combate · interdicción (jugador o NPC) · escaneo de carga (pirata) · delitos y multas · depósito lleno al repostar · honk y nº de cuerpos al llegar · cuerpos valiosos y señales biológicas al escanear · radar de muestras de exobiología · oxígeno/salud/temperatura a pie · asteroides al prospectar · bodega/material al máximo · Emisiones de Alta Calidad · misiones a punto de caducar.</p>
+        <p style="font-size:12px; color:#666; margin-top:15px;">Si el copiloto habla demasiado, pulsa la tecla de hablar para cortarle.</p>
     </div>
 
     <div class="modal modal-ing" id="modalIngenieros">
@@ -382,7 +433,7 @@
         function abrirModal(id, funcionCargar) {
             let modal = document.getElementById(id);
             if (modal.style.display === 'block') { modal.style.display = 'none'; return; }
-            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario'];
+            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario', 'modalComandos'];
             for (let idModal of idsModales) {
                 if (idModal !== id && document.getElementById(idModal).style.display === 'block') {
                     alert("Debe cerrar la ventana actual antes de abrir otra.");
@@ -396,7 +447,7 @@
         function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
 
         function cerrarTodosLosModales() {
-            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario'].forEach(cerrarModal);
+            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario', 'modalComandos'].forEach(cerrarModal);
         }
 
         function cargarDiario() {
