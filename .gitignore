@@ -7,6 +7,9 @@ memoria.json
 diario.json
 # backups/ son copias de tus datos personales (claves API incluidas)
 backups/
+# reportes del usuario y log de errores (personales / generados)
+feedback.json
+errores.log
 
 # --- Archivos generados por el programa ---
 # materiales_aprendidos.json se reconstruye solo desde el journal

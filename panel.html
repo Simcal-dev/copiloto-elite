@@ -50,6 +50,7 @@
         .rutas-btn { background: #ff8800; color: #000; }
         .desc-btn { background: #33cc66; color: #000; }
         .diario-btn { background: #c084fc; color: #000; }
+        .repo-btn { background: #ffcc00; color: #000; }
         .cmd-cat { color: #00ffcc; margin: 22px 0 6px; font-size: 16px; border-bottom: 1px solid #024; padding-bottom: 4px; }
         .cmd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
         .cmd-table td { padding: 5px 8px; vertical-align: top; border-bottom: 1px solid #111; }
@@ -143,6 +144,7 @@
             <button class="btn rutas-btn" onclick="abrirModal('modalRutas', cargarRutas)">🧭 RUTAS</button>
             <button class="btn desc-btn" onclick="abrirModal('modalDescubrimientos', cargarDescubrimientos)">🌍 HALLAZGOS</button>
             <button class="btn diario-btn" onclick="abrirModal('modalDiario', cargarDiario)">📖 DIARIO</button>
+            <button class="btn repo-btn" onclick="abrirModal('modalReportes', cargarReportes)">📮 REPORTES</button>
             <button class="btn nave-btn" onclick="abrirModal('modalNave', cargarNave)">🛠 NAVE</button>
             <button class="btn ing-btn" onclick="abrirModal('modalIngenieros', cargarIngenieros)">🔧 INGENIEROS</button>
             <button class="btn config-btn" onclick="abrirModal('modalConfig', cargarConfig)">⚙ CONFIG</button>
@@ -323,6 +325,28 @@
         <p style="font-size:12px; color:#666; margin-top:15px;">Si el copiloto habla demasiado, pulsa la tecla de hablar para cortarle.</p>
     </div>
 
+    <div class="modal" id="modalReportes">
+        <button class="close-btn" onclick="cerrarModal('modalReportes')">X</button>
+        <h2 style="color:#ffcc00;">📮 Reportes</h2>
+        <p style="font-size:14px; color:#aaa;">Deja una sugerencia de mejora o comunica un fallo. Se guarda en tu PC (feedback.json).</p>
+        <div class="config-item">
+            <label>Tipo:</label>
+            <select id="repo_tipo">
+                <option value="sugerencia">💡 Sugerencia</option>
+                <option value="bug">🐞 Bug / fallo</option>
+            </select>
+        </div>
+        <textarea id="repo_texto" rows="4" placeholder="Describe tu idea o el fallo (qué hacías, qué esperabas, qué pasó)..." style="width:100%; background:#000; color:#00ffcc; border:1px solid #00ffcc; font-family:inherit; font-size:14px; padding:8px; box-sizing:border-box;"></textarea>
+        <button class="save-btn" style="margin-top:8px;" onclick="enviarReporte()">ENVIAR REPORTE</button>
+
+        <h3 class="cmd-cat">📋 Tus reportes</h3>
+        <div id="repoLista"><p style="color:#888;">Cargando...</p></div>
+
+        <h3 class="cmd-cat">⚠ Registro de errores (últimos)</h3>
+        <p style="font-size:12px; color:#888;">Avisos técnicos del copiloto. Útiles si algo falla: cópialos en tu reporte de bug.</p>
+        <pre id="repoLog" style="background:#000; border:1px solid #333; color:#f88; font-size:12px; padding:8px; max-height:200px; overflow:auto; white-space:pre-wrap;"></pre>
+    </div>
+
     <div class="modal modal-ing" id="modalIngenieros">
         <button class="close-btn" onclick="cerrarModal('modalIngenieros')">X</button>
         <h2 style="color:#00aaff;">Informe de Ingenieros</h2>
@@ -433,7 +457,7 @@
         function abrirModal(id, funcionCargar) {
             let modal = document.getElementById(id);
             if (modal.style.display === 'block') { modal.style.display = 'none'; return; }
-            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario', 'modalComandos'];
+            const idsModales = ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario', 'modalComandos', 'modalReportes'];
             for (let idModal of idsModales) {
                 if (idModal !== id && document.getElementById(idModal).style.display === 'block') {
                     alert("Debe cerrar la ventana actual antes de abrir otra.");
@@ -447,7 +471,33 @@
         function cerrarModal(id) { document.getElementById(id).style.display = 'none'; }
 
         function cerrarTodosLosModales() {
-            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario', 'modalComandos'].forEach(cerrarModal);
+            ['modalConfig', 'modalIngenieros', 'modalNave', 'modalRutas', 'modalDescubrimientos', 'modalDiario', 'modalComandos', 'modalReportes'].forEach(cerrarModal);
+        }
+
+        function cargarReportes() {
+            fetch('/reportes').then(r => r.json()).then(d => {
+                let lista = d.feedback || [];
+                let cont = document.getElementById('repoLista');
+                if (!lista.length) { cont.innerHTML = '<p style="color:#888;">Aún no has dejado ningún reporte.</p>'; }
+                else {
+                    cont.innerHTML = lista.map(f => {
+                        let icono = f.tipo === 'bug' ? '🐞' : '💡';
+                        let color = f.tipo === 'bug' ? '#ff8888' : '#ffcc00';
+                        return `<div class="config-item" style="display:block;"><span style="color:${color};">${icono} ${f.fecha}</span><br><span style="color:#ccc;">${(f.texto||'').replace(/</g,'&lt;')}</span></div>`;
+                    }).join('');
+                }
+                let log = (d.errores || []);
+                document.getElementById('repoLog').textContent = log.length ? log.join('\n') : 'Sin errores registrados. 👍';
+            }).catch(() => { document.getElementById('repoLista').innerHTML = '<p style="color:#f66;">No se pudieron cargar los reportes.</p>'; });
+        }
+
+        function enviarReporte() {
+            let texto = document.getElementById('repo_texto').value.trim();
+            if (!texto) { alert('Escribe algo antes de enviar.'); return; }
+            let tipo = document.getElementById('repo_tipo').value;
+            fetch('/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tipo, texto }) })
+            .then(r => { if (!r.ok) throw new Error(); document.getElementById('repo_texto').value = ''; cargarReportes(); alert('¡Gracias! Reporte guardado.'); })
+            .catch(() => alert('No se pudo guardar el reporte.'));
         }
 
         function cargarDiario() {

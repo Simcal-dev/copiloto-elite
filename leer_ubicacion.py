@@ -43,8 +43,47 @@ URL_SPANSH_ESTACIONES = "https://spansh.co.uk/api/stations/search"
 URL_SPANSH_RUTA_NEUTRON = "https://spansh.co.uk/api/route"        # plotter de la autopista de neutrones
 URL_SPANSH_RESULTADO = "https://spansh.co.uk/api/results/"        # + job_id (el plotter es asíncrono)
 
+RUTA_LOG = os.path.join(os.path.dirname(__file__), 'errores.log')
+RUTA_FEEDBACK = os.path.join(os.path.dirname(__file__), 'feedback.json')
+
 def log_error(contexto, e):
-    print(f"[AVISO] {contexto}: {type(e).__name__}: {e}")
+    """Registra un aviso en consola Y en errores.log (con tope de tamaño para no crecer sin fin)."""
+    linea = f"{datetime.now():%Y-%m-%d %H:%M:%S} [AVISO] {contexto}: {type(e).__name__}: {e}"
+    print(linea)
+    try:
+        if os.path.exists(RUTA_LOG) and os.path.getsize(RUTA_LOG) > 500_000:
+            with open(RUTA_LOG, 'r', encoding='utf-8', errors='ignore') as f:
+                ultimas = f.readlines()[-200:]  # conservar solo lo reciente
+            with open(RUTA_LOG, 'w', encoding='utf-8') as f:
+                f.writelines(ultimas)
+        with open(RUTA_LOG, 'a', encoding='utf-8') as f:
+            f.write(linea + "\n")
+    except Exception:
+        pass  # el log nunca debe romper el programa
+
+def cargar_feedback():
+    if os.path.exists(RUTA_FEEDBACK):
+        try:
+            with open(RUTA_FEEDBACK, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        except Exception as e:
+            log_error("feedback.json ilegible", e)
+    return []
+
+def guardar_feedback(lista):
+    try:
+        with open(RUTA_FEEDBACK, 'w', encoding='utf-8') as f:
+            json.dump(lista, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        log_error("No se pudo guardar feedback.json", e)
+
+def leer_log_errores(max_lineas=80):
+    """Últimas líneas del log de errores (para verlas en el panel)."""
+    try:
+        with open(RUTA_LOG, 'r', encoding='utf-8', errors='ignore') as f:
+            return [l.rstrip("\n") for l in f.readlines()[-max_lineas:]]
+    except Exception:
+        return []
 
 # --- AJUSTES DEL COPILOTO (tecla, voz, IA) — editables desde el panel CONFIG ---
 AJUSTES_POR_DEFECTO = {
@@ -923,6 +962,8 @@ class MiServidor(BaseHTTPRequestHandler):
             self._responder_json(INFORME_INGENIEROS_ODYSSEY)
         elif self.path == '/diario':
             self._responder_json(DIARIO)
+        elif self.path == '/reportes':
+            self._responder_json({"feedback": cargar_feedback(), "errores": leer_log_errores()})
         elif self.path == '/':
             ruta_html = os.path.join(os.path.dirname(__file__), 'panel.html')
             if os.path.exists(ruta_html):
@@ -938,6 +979,26 @@ class MiServidor(BaseHTTPRequestHandler):
 
     def do_POST(self):
         global ACCIONES_JUEGO, cliente_ia
+        # Reportes (sugerencias/bugs): permitido también desde el móvil de tu red.
+        # Solo añade a un archivo local, con tope, así que el riesgo es mínimo.
+        if self.path == '/feedback':
+            try:
+                content_length = min(int(self.headers.get('Content-Length', 0)), 20000)
+                datos = json.loads(self.rfile.read(content_length).decode('utf-8'))
+                texto = (datos.get("texto") or "").strip()[:2000]
+                if not texto:
+                    self.send_error(400, "Reporte vacio")
+                    return
+                lista = cargar_feedback()
+                lista.insert(0, {"tipo": datos.get("tipo", "sugerencia"), "texto": texto,
+                                 "fecha": datetime.now().strftime("%d/%m/%Y %H:%M")})
+                del lista[200:]  # tope de reportes guardados
+                guardar_feedback(lista)
+                self._responder_json({"status": "ok"})
+            except Exception as e:
+                log_error("Error guardando reporte", e)
+                self.send_error(400, "JSON inválido")
+            return
         # Los cambios de configuración (incluidas claves API) solo se aceptan desde este PC:
         # el panel es visible desde el móvil, pero nadie de la red puede reescribir ajustes.
         if self.client_address[0] not in ('127.0.0.1', '::1'):
@@ -1505,7 +1566,7 @@ def registrar_descubrimiento(entrada):
 # memoria.json están fuera de git a propósito. Al apagar se copian aquí, con fecha,
 # conservando las 5 más recientes. Si el disco falla, al menos hay copias locales.
 RUTA_BACKUPS = os.path.join(os.path.dirname(__file__), 'backups')
-ARCHIVOS_PERSONALES = ['ajustes.json', 'diario.json', 'materiales_aprendidos.json', 'memoria.json']
+ARCHIVOS_PERSONALES = ['ajustes.json', 'diario.json', 'materiales_aprendidos.json', 'memoria.json', 'feedback.json']
 
 def respaldar_datos_personales():
     """Copia los archivos personales a backups/<fecha>/. Devuelve nº de archivos copiados."""
