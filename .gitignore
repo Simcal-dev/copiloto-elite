@@ -22,6 +22,10 @@ __pycache__/
 # --- Modelo de voz offline (pesado, se descarga aparte) ---
 modelo_vosk/
 
+# --- Artefactos de compilación (PyInstaller) ---
+build/
+dist/
+
 # --- Sistema ---
 Thumbs.db
 desktop.ini
