@@ -36,10 +36,13 @@
         .estado-box { grid-column: 1 / -1; font-size: 20px; color: #ffffff; border-top: 1px dashed #555; padding-top: 15px; min-height: 100px; }
 
         .vuelo-box-header { flex: 0 0 auto; display: flex; gap: 6px; flex-wrap: nowrap; }
-        .chip { border: 1px solid #333; color: #555; padding: 4px 9px; border-radius: 12px; font-size: 15px; transition: all 0.3s; cursor: default; }
+        .chip { border: 1px solid #333; color: #555; padding: 4px 9px; border-radius: 12px; font-size: 15px; transition: all 0.3s; cursor: default; display: inline-flex; flex-direction: column; align-items: center; gap: 1px; }
         .chip.on { border-color: #00ffcc; color: #00ffcc; box-shadow: 0 0 8px rgba(0,255,204,0.4); }
         .chip.alerta.on { border-color: #ff0040; color: #ff0040; box-shadow: 0 0 8px rgba(255,0,64,0.6); animation: parpadeo 0.8s infinite; }
         .chip-fuel { border-color: #ffcc00; color: #ffcc00; font-size: 13px; }
+        .chip-label { font-size: 7px; letter-spacing: 1px; display: none; line-height: 1; }
+        .chip.on .chip-label { display: block; }
+        .chip.alerta.on .chip-label { display: block; }
         @keyframes parpadeo { 50% { opacity: 0.4; } }
 
         .btn-grupo { position: absolute; top: 0; right: 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
@@ -106,15 +109,15 @@
 <body>
     <div class="header-row">
         <div class="vuelo-box-header" id="vuelo_box">
-            <span class="chip" id="chip_tren" title="Tren de aterrizaje">⬇</span>
-            <span class="chip" id="chip_luces" title="Luces">💡</span>
-            <span class="chip" id="chip_armas" title="Armas">🎯</span>
-            <span class="chip" id="chip_bodega" title="Bodega de carga">📦</span>
-            <span class="chip" id="chip_silencio" title="Modo silencioso">🤫</span>
-            <span class="chip" id="chip_masa" title="Masa bloqueada">🧲</span>
-            <span class="chip alerta" id="chip_fuel_bajo" title="Combustible bajo">⛽</span>
-            <span class="chip alerta" id="chip_calor" title="Sobrecalentamiento">🔥</span>
-            <span class="chip alerta" id="chip_interdiccion" title="Interdicción">⚠</span>
+            <span class="chip" id="chip_tren" title="Tren de aterrizaje">⬇<small class="chip-label">TREN</small></span>
+            <span class="chip" id="chip_luces" title="Luces">💡<small class="chip-label">LUCES</small></span>
+            <span class="chip" id="chip_armas" title="Armas">🎯<small class="chip-label">ARMAS</small></span>
+            <span class="chip" id="chip_bodega" title="Bodega de carga">📦<small class="chip-label">BODEGA</small></span>
+            <span class="chip" id="chip_silencio" title="Modo silencioso">🤫<small class="chip-label">SILENCIO</small></span>
+            <span class="chip" id="chip_masa" title="Masa bloqueada">🧲<small class="chip-label">MASA</small></span>
+            <span class="chip alerta" id="chip_fuel_bajo" title="Combustible bajo">⛽<small class="chip-label">FUEL</small></span>
+            <span class="chip alerta" id="chip_calor" title="Sobrecalentamiento">🔥<small class="chip-label">CALOR</small></span>
+            <span class="chip alerta" id="chip_interdiccion" title="Interdicción">⚠<small class="chip-label">PELIGRO</small></span>
             <span class="chip chip-fuel" id="chip_fuel" title="Combustible principal">-- t</span>
         </div>
         <h1>Terminal de Nave</h1>
