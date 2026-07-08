@@ -23,3 +23,9 @@ playsound==1.2.2
 # 2. Descarga el modelo español "vosk-model-small-es-0.42" de https://alphacephei.com/vosk/models
 # 3. Descomprímelo en una carpeta llamada "modelo_vosk" junto a leer_ubicacion.py
 # vosk
+
+# --- OPCIONAL: reconocimiento de voz LOCAL con Whisper (mas preciso que Vosk y que Google) ---
+# 1. pip install faster-whisper
+# 2. En el panel CONFIG elige "Whisper local" como motor de reconocimiento.
+# La primera vez descarga el modelo elegido (~500 MB con "small"); despues todo es local.
+# faster-whisper

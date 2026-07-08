@@ -5,6 +5,7 @@ import re
 import shutil
 import ctypes
 import winsound
+import uuid
 import pyttsx3
 import speech_recognition as sr
 import keyboard
@@ -18,6 +19,10 @@ import socket
 import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import datetime, timedelta, timezone
+
+VERSION = "1.0"
+SUPABASE_URL = "https://yugyupasnuwggxvvmmxs.supabase.co"
+SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1Z3l1cGFzbnV3Z2d4dnZtbXhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MDgwODUsImV4cCI6MjA5OTA4NDA4NX0.JTjsPBikEoj65xRMcaeRzBwM_LSN139-BxPhyV_Syco"
 
 def ahora_utc():
     """UTC actual sin zona horaria (naive), comparable con las fechas del journal."""
@@ -42,6 +47,7 @@ URL_EDSM_SISTEMA = "https://www.edsm.net/api-v1/system"
 URL_SPANSH_ESTACIONES = "https://spansh.co.uk/api/stations/search"
 URL_SPANSH_RUTA_NEUTRON = "https://spansh.co.uk/api/route"        # plotter de la autopista de neutrones
 URL_SPANSH_RESULTADO = "https://spansh.co.uk/api/results/"        # + job_id (el plotter es asíncrono)
+URL_SPANSH_RUTA_COMERCIO = "https://spansh.co.uk/api/trade/route" # planificador de rutas comerciales (asíncrono)
 
 RUTA_LOG = os.path.join(os.path.dirname(__file__), 'errores.log')
 RUTA_FEEDBACK = os.path.join(os.path.dirname(__file__), 'feedback.json')
@@ -97,7 +103,10 @@ AJUSTES_POR_DEFECTO = {
     "auto_escaneo": True,     # "honk" automático del Escáner de Descubrimiento al llegar a un sistema
     "boton_escaneo": "secundario",  # disparador donde tienes el escáner: "primario" o "secundario"
     "palabra_activacion": "",  # p.ej. "ordenador" para hablar sin pulsar tecla (requiere modelo_vosk)
-    "mineria_pitidos": False  # en minería, usar pitidos cortos en vez de voz para cada prospección
+    "mineria_pitidos": False, # en minería, usar pitidos cortos en vez de voz para cada prospección
+    "stt_motor": "google",    # reconocimiento de voz: "google" (online) o "whisper" (local, pip install faster-whisper)
+    "whisper_modelo": "small", # tamaño del modelo Whisper: tiny/base/small/medium (small = buen equilibrio)
+    "compartir_estadisticas": True  # ping anónimo de sesión (UUID + versión) para saber cuántos usuarios activos hay
 }
 
 def cargar_ajustes():
@@ -118,6 +127,33 @@ def guardar_ajustes(ajustes):
         log_error("No se pudieron guardar los ajustes", e)
 
 AJUSTES = cargar_ajustes()
+
+def obtener_uuid_usuario():
+    """UUID anónimo persistente — se genera la primera vez y se guarda en ajustes.json."""
+    if not AJUSTES.get("uuid"):
+        AJUSTES["uuid"] = str(uuid.uuid4())
+        guardar_ajustes(AJUSTES)
+    return AJUSTES["uuid"]
+
+def ping_estadisticas():
+    """Envía un ping anónimo de 'sesión iniciada' a Supabase. No bloquea el arranque."""
+    if not AJUSTES.get("compartir_estadisticas", True):
+        return
+    def _ping():
+        try:
+            payload = {"uuid": obtener_uuid_usuario(), "version": VERSION}
+            headers = {
+                **HEADERS_HTTP,
+                "apikey": SUPABASE_KEY,
+                "Authorization": f"Bearer {SUPABASE_KEY}",
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal",
+            }
+            requests.post(f"{SUPABASE_URL}/rest/v1/sesiones", json=payload, headers=headers, timeout=10)
+        except Exception as e:
+            log_error("ping_estadisticas", e)
+    t = threading.Thread(target=_ping, daemon=True)
+    t.start()
 
 def copiar_al_portapapeles(texto):
     if not PORTAPAPELES_DISPONIBLE:
@@ -827,6 +863,10 @@ def _mci(comando):
     err = ctypes.windll.winmm.mciSendStringW(comando, buf, 254, 0)
     return err, buf.value
 
+# Tras cortar la voz con PTT se descartan las frases que esperaban en cola durante
+# un instante: cortar significa "silencio", no "dime lo siguiente que tenías pendiente".
+VOZ_DESCARTAR_HASTA = [0.0]
+
 def reproducir_interrumpible(ruta):
     """Reproduce un mp3 y lo corta si el comandante pulsa la tecla PTT. True si terminó entero."""
     _contador_mci[0] += 1
@@ -845,6 +885,7 @@ def reproducir_interrumpible(ruta):
             try:
                 if keyboard.is_pressed(tecla):
                     _mci(f'stop {alias}')
+                    VOZ_DESCARTAR_HASTA[0] = time.time() + 1.5
                     print("[Voz interrumpida por el comandante]")
                     return False
             except Exception:
@@ -884,10 +925,22 @@ def pregenerar_frases():
                 return  # sin internet; se generarán cuando haga falta
 
 def hablar_local(texto):
+    """Voz local (pyttsx3). Se habla frase a frase para poder cortarla con la tecla PTT."""
     global motor_voz
+    tecla = AJUSTES.get("tecla_ptt", "f4")
+    frases = [f for f in re.split(r'(?<=[.!?;])\s+', texto) if f.strip()] or [texto]
     try:
-        motor_voz.say(texto)
-        motor_voz.runAndWait()
+        for i, frase in enumerate(frases):
+            if i > 0:
+                try:
+                    if keyboard.is_pressed(tecla):
+                        VOZ_DESCARTAR_HASTA[0] = time.time() + 1.5
+                        print("[Voz interrumpida por el comandante]")
+                        return
+                except Exception:
+                    pass
+            motor_voz.say(frase)
+            motor_voz.runAndWait()
     except Exception as e:
         log_error("Fallo del motor de voz local, reiniciándolo", e)
         try:
@@ -899,6 +952,9 @@ def hablar_local(texto):
 
 def hablar(texto):
     with voz_lock:
+        if time.time() < VOZ_DESCARTAR_HASTA[0]:
+            print(f"[Voz descartada tras el corte]: {texto}")
+            return
         estado_nave["hablando"] = True
         print(f"Ordenador: {texto}")
         if EDGE_TTS_DISPONIBLE:
@@ -935,6 +991,50 @@ def reconocer_offline(audio):
         return resultado.get("text", "").lower()
     except Exception as e:
         log_error("Fallo en reconocimiento offline", e)
+        return ""
+
+# --- RECONOCIMIENTO LOCAL OPCIONAL (Whisper) ---
+# Mucho más preciso que Vosk en español y funciona sin internet. Para activarlo:
+# pip install faster-whisper, y en el panel CONFIG elige "whisper" como motor de voz.
+# La primera vez descarga el modelo (~500 MB con "small"); después todo es local.
+WHISPER_MODEL = None       # se carga perezosamente la primera vez que se usa
+WHISPER_DISPONIBLE = False
+try:
+    from faster_whisper import WhisperModel as _WhisperModel
+    WHISPER_DISPONIBLE = True
+except ImportError:
+    pass
+
+def _cargar_whisper():
+    """Carga el modelo Whisper una sola vez (tarda unos segundos la primera vez)."""
+    global WHISPER_MODEL
+    if WHISPER_MODEL is None and WHISPER_DISPONIBLE:
+        tamano = AJUSTES.get("whisper_modelo", "small")
+        print(f"[Cargando modelo Whisper '{tamano}'... (solo la primera vez)]")
+        WHISPER_MODEL = _WhisperModel(tamano, device="cpu", compute_type="int8")
+        print("[Whisper listo]")
+    return WHISPER_MODEL
+
+def reconocer_whisper(audio):
+    """Transcribe el audio con Whisper local. Devuelve texto en minúsculas o ''."""
+    try:
+        modelo = _cargar_whisper()
+        if modelo is None:
+            return ""
+        fd, ruta_wav = tempfile.mkstemp(suffix='.wav')
+        os.close(fd)
+        try:
+            with open(ruta_wav, 'wb') as f:
+                f.write(audio.get_wav_data(convert_rate=16000, convert_width=2))
+            segmentos, _ = modelo.transcribe(ruta_wav, language="es", beam_size=5, vad_filter=True)
+            return " ".join(s.text.strip() for s in segmentos).strip().lower()
+        finally:
+            try:
+                os.remove(ruta_wav)
+            except OSError:
+                pass
+    except Exception as e:
+        log_error("Fallo en reconocimiento Whisper", e)
         return ""
 
 # --- SERVIDOR WEB LOCAL ---
@@ -1128,6 +1228,247 @@ def buscar_venta_cercana(nombre_ingles, sistema_referencia):
         return None
     except Exception as e:
         log_error(f"Spansh no disponible (venta de {nombre_ingles})", e)
+        return None
+
+# --- VENTA DEL CARGAMENTO COMPLETO ---
+# Nombres internos del journal -> (nombre en Spansh, nombre hablable en español).
+# Cubre minería y comercio común; lo que no esté aquí se avisa pero no se incluye.
+INTERNO_A_SPANSH = {
+    "platinum": ("Platinum", "platino"), "painite": ("Painite", "painita"),
+    "osmium": ("Osmium", "osmio"), "gold": ("Gold", "oro"), "silver": ("Silver", "plata"),
+    "palladium": ("Palladium", "paladio"), "alexandrite": ("Alexandrite", "alexandrita"),
+    "opal": ("Void Opals", "ópalos del vacío"), "tritium": ("Tritium", "tritio"),
+    "lowtemperaturediamond": ("Low Temperature Diamonds", "diamantes de baja temperatura"),
+    "bromellite": ("Bromellite", "bromelita"), "monazite": ("Monazite", "monacita"),
+    "musgravite": ("Musgravite", "musgravita"), "benitoite": ("Benitoite", "benitoíta"),
+    "grandidierite": ("Grandidierite", "grandidierita"), "serendibite": ("Serendibite", "serendibita"),
+    "rhodplumsite": ("Rhodplumsite", "rodplumsita"), "bauxite": ("Bauxite", "bauxita"),
+    "indite": ("Indite", "indita"), "bertrandite": ("Bertrandite", "bertrandita"),
+    "beryllium": ("Beryllium", "berilio"), "samarium": ("Samarium", "samario"),
+    "praseodymium": ("Praseodymium", "praseodimio"), "uranium": ("Uranium", "uranio"),
+    "copper": ("Copper", "cobre"), "aluminium": ("Aluminium", "aluminio"),
+    "titanium": ("Titanium", "titanio"), "lithium": ("Lithium", "litio"),
+    "lead": ("Lead", "plomo"), "gallite": ("Gallite", "galita"), "coltan": ("Coltan", "coltán"),
+    "gallium": ("Gallium", "galio"), "indium": ("Indium", "indio"), "cobalt": ("Cobalt", "cobalto"),
+    "rutile": ("Rutile", "rutilo"), "water": ("Water", "agua"), "fish": ("Fish", "pescado"),
+    "tea": ("Tea", "té"), "coffee": ("Coffee", "café"), "beer": ("Beer", "cerveza"),
+    "wine": ("Wine", "vino"), "tobacco": ("Tobacco", "tabaco"),
+    "explosives": ("Explosives", "explosivos"), "hydrogenfuel": ("Hydrogen Fuel", "combustible de hidrógeno"),
+    "biowaste": ("Biowaste", "biorresiduos"),
+}
+CARGA_NO_VENDIBLE = {"drones"}  # los drones (limpets) se venden en cualquier lanzadera, no cuentan
+
+def leer_cargo_completo():
+    """Inventario de bodega con nombres. Lee Cargo.json (en vivo); si no existe, el último
+    evento Cargo del journal. Devuelve lista de dicts {interno, nombre, cantidad}."""
+    datos = None
+    try:
+        with open(os.path.join(RUTA_JOURNAL_DIR, 'Cargo.json'), 'r', encoding='utf-8') as f:
+            contenido = f.read().strip()
+        if contenido:
+            datos = json.loads(contenido)
+    except Exception:
+        datos = None
+    if not datos or not datos.get("Inventory"):
+        datos = buscar_ultimo_evento(["Cargo"]) or {}
+    inventario = []
+    for item in datos.get("Inventory", []):
+        interno = (item.get("Name") or "").lower()
+        cantidad = item.get("Count", 0)
+        if interno and cantidad > 0:
+            inventario.append({"interno": interno,
+                               "nombre": item.get("Name_Localised") or interno.capitalize(),
+                               "cantidad": cantidad})
+    return inventario
+
+def vender_carga_completa(sistema_referencia):
+    """Busca la estación más cercana que compre TODO el cargamento de golpe (con demanda
+    suficiente de cada mercancía). Si no existe, recurre a la mercancía más voluminosa.
+    Devuelve (texto_hablable, destino_para_el_panel_o_None)."""
+    carga = [c for c in leer_cargo_completo() if c["interno"] not in CARGA_NO_VENDIBLE]
+    if not carga:
+        return "La bodega está vacía, comandante. No hay nada que vender.", None
+    conocidas = [c for c in carga if c["interno"] in INTERNO_A_SPANSH]
+    desconocidas = [c for c in carga if c["interno"] not in INTERNO_A_SPANSH]
+    if not conocidas:
+        nombres = ", ".join(d["nombre"] for d in desconocidas[:5])
+        return f"No reconozco las mercancías de la bodega ({nombres}). Pruebe a venderlas una a una.", None
+    aviso_desconocidas = ""
+    if desconocidas:
+        aviso_desconocidas = " Ojo: llevo mercancías que no he incluido en la búsqueda: " + ", ".join(d["nombre"] for d in desconocidas[:5]) + "."
+    filtros_market = [{"name": INTERNO_A_SPANSH[c["interno"]][0],
+                       "demand": {"value": [c["cantidad"], 1000000000], "comparison": "<=>"}}
+                      for c in conocidas]
+    try:
+        resultados = _buscar_estaciones_spansh({"market": filtros_market}, sistema_referencia, 10)
+        for r in resultados:
+            if r.get("type") != "Drake-Class Carrier":
+                lista = ", ".join(f"{c['cantidad']} de {INTERNO_A_SPANSH[c['interno']][1]}" for c in conocidas[:6])
+                texto = (f"Lleva {lista}. La estación más cercana que compra todo el cargamento es "
+                         f"{r.get('name')}, sistema {r.get('system_name')}, a {r.get('distance', 0):.1f} años luz."
+                         + aviso_desconocidas)
+                destino = {"item": "Vender cargamento completo", "sistema": r.get("system_name"),
+                           "estacion": r.get("name"), "saltos": f"{r.get('distance', 0):.1f} años luz"}
+                return texto, destino
+    except Exception as e:
+        log_error("Spansh no disponible (venta de carga completa)", e)
+        return "No he podido consultar la red de mercados. Inténtelo de nuevo en un momento.", None
+    # Sin estación única: al menos resolver la mercancía de más volumen
+    principal = max(conocidas, key=lambda c: c["cantidad"])
+    nombre_es = INTERNO_A_SPANSH[principal["interno"]][1]
+    destino_venta = buscar_venta_cercana(INTERNO_A_SPANSH[principal["interno"]][0], sistema_referencia)
+    if destino_venta:
+        texto = (f"Ninguna estación cercana compra el cargamento entero de una vez. Para lo más voluminoso, "
+                 f"{principal['cantidad']} toneladas de {nombre_es}, la más cercana es {destino_venta['estacion']}, "
+                 f"sistema {destino_venta['sistema']}, a {destino_venta['saltos']}. Venda el resto por separado."
+                 + aviso_desconocidas)
+        destino = dict(destino_venta, item=f"Vender: {nombre_es}")
+        return texto, destino
+    return "No he encontrado demanda cercana para el cargamento. Pruebe desde un sistema más poblado.", None
+
+# --- PLANIFICADOR DE RUTAS COMERCIALES (Spansh, asíncrono como el plotter) ---
+def planificar_ruta_comercial(sistema, estacion, capital, bodega, rango_salto):
+    """Pide a Spansh un bucle de comercio rentable desde la estación actual.
+    Devuelve la lista de tramos del resultado, o None si falla."""
+    try:
+        params = {"system": sistema, "station": estacion,
+                  "starting_capital": max(int(capital), 100000),
+                  "max_cargo": max(int(bodega), 4),
+                  "max_hop_distance": round(max(rango_salto, 10), 2),
+                  "max_hops": 4, "max_system_distance": 800,
+                  "max_price_age": 7 * 24 * 3600,  # mercados actualizados esta semana
+                  "unique": False, "permit": False, "requires_large_pad": False,
+                  "allow_prohibited": False, "allow_planetary": True}
+        r = requests.post(URL_SPANSH_RUTA_COMERCIO, params=params, headers=HEADERS_HTTP, timeout=15)
+        if r.status_code != 200:
+            log_error(f"Planner comercial Spansh respondió {r.status_code}", Exception(r.text[:300]))
+            return None
+        job = r.json().get("job")
+        if not job:
+            return None
+        for _ in range(20):
+            time.sleep(1.5)
+            rr = requests.get(URL_SPANSH_RESULTADO + job, headers=HEADERS_HTTP, timeout=15)
+            if rr.status_code != 200:
+                continue
+            datos = rr.json()
+            if datos.get("status") == "queued":
+                continue
+            resultado = datos.get("result")
+            if resultado:
+                return resultado
+        return None
+    except Exception as e:
+        log_error("Spansh no disponible (ruta comercial)", e)
+        return None
+
+def describir_ruta_comercial(tramos):
+    """Convierte el resultado del planner comercial en texto hablable y texto para el panel.
+    Devuelve (texto_voz, texto_panel, primer_destino_o_None). Tolerante con el formato."""
+    if not isinstance(tramos, list) or not tramos:
+        return None, None, None
+    lineas_panel, beneficio_total = [], 0
+    primer_destino = None
+    for i, t in enumerate(tramos, 1):
+        if not isinstance(t, dict):
+            continue
+        origen = t.get("source") or {}
+        destino = t.get("destination") or {}
+        if not origen.get("system") and not destino.get("system"):
+            continue  # tramo sin datos útiles (formato inesperado de la API)
+        mercancias = t.get("commodities") or []
+        nombres = ", ".join(m.get("name", "?") for m in mercancias[:3] if isinstance(m, dict))
+        beneficio = t.get("total_profit") or sum(m.get("total_profit", 0) for m in mercancias if isinstance(m, dict))
+        beneficio_total += beneficio or 0
+        lineas_panel.append(f"{i}. {origen.get('station', '?')} ({origen.get('system', '?')}) → "
+                            f"{destino.get('station', '?')} ({destino.get('system', '?')}): "
+                            f"{nombres} · +{(beneficio or 0):,.0f} cr".replace(",", "."))
+        if primer_destino is None and destino.get("system"):
+            compra = nombres if nombres else "mercancías"
+            primer_destino = {"item": f"Ruta comercial: comprar {compra}",
+                              "sistema": destino.get("system"), "estacion": destino.get("station", ""),
+                              "saltos": "ver panel"}
+    if not lineas_panel:
+        return None, None, None
+    primero = tramos[0] if isinstance(tramos[0], dict) else {}
+    mercancias1 = primero.get("commodities") or []
+    compra1 = ", ".join(m.get("name", "?") for m in mercancias1[:2] if isinstance(m, dict))
+    dest1 = (primero.get("destination") or {})
+    texto_voz = (f"Ruta comercial calculada, {len(lineas_panel)} tramos, beneficio estimado "
+                 f"{beneficio_total / 1000000:.1f} millones. Primer tramo: compre {compra1 or 'la carga indicada'} "
+                 f"aquí y venda en {dest1.get('station', 'la estación indicada')}, sistema {dest1.get('system', '?')}. "
+                 f"Detalles en el panel.")
+    return texto_voz, "\n".join(lineas_panel), primer_destino
+
+# --- BÚSQUEDA DE MÓDULOS (outfitting) ---
+# Nombre hablado en español -> nombre del módulo en Spansh (inglés).
+DB_MODULOS = {
+    "fsd": "Frame Shift Drive", "motor de salto": "Frame Shift Drive", "frame shift": "Frame Shift Drive",
+    "motor de distorsión": "Frame Shift Drive", "hiperimpulsor": "Frame Shift Drive",
+    "planta de energía": "Power Plant", "planta energética": "Power Plant", "reactor": "Power Plant",
+    "propulsores": "Thrusters", "impulsores": "Thrusters",
+    "generador de escudo": "Shield Generator", "escudo": "Shield Generator",
+    "distribuidor": "Power Distributor", "distribuidor de energía": "Power Distributor",
+    "sensores": "Sensors", "depósito de combustible": "Fuel Tank",
+    "recogedor de combustible": "Fuel Scoop", "recolector de combustible": "Fuel Scoop", "fuel scoop": "Fuel Scoop",
+    "refinería": "Refinery", "refineria": "Refinery",
+    "bodega de carga": "Cargo Rack", "rack de carga": "Cargo Rack",
+    "controlador de prospección": "Prospector Limpet Controller", "dron de prospección": "Prospector Limpet Controller",
+    "controlador de recolección": "Collector Limpet Controller", "dron de recolección": "Collector Limpet Controller",
+    "escáner de superficie": "Detailed Surface Scanner", "escáner detallado": "Detailed Surface Scanner",
+    "intérprete de vehículos": "Planetary Vehicle Hangar", "hangar de vehículos": "Planetary Vehicle Hangar",
+    "célula de escudo": "Shield Cell Bank", "banco de células": "Shield Cell Bank",
+    "refuerzo de casco": "Hull Reinforcement Package", "refuerzo de escudo": "Shield Booster",
+    "potenciador de escudo": "Shield Booster",
+    "unidad de transferencia": "Fuel Transfer Limpet Controller",
+    "interdictor": "Frame Shift Drive Interdictor", "escáner de estela": "Frame Shift Wake Scanner",
+    "escáner de cazarrecompensas": "Kill Warrant Scanner", "escáner de manifiesto": "Manifest Scanner",
+    "cabina de pasajeros": "Economy Class Passenger Cabin",
+    "potenciador guardián": "Guardian FSD Booster", "potenciador de fsd": "Guardian FSD Booster",
+}
+LETRAS_MODULO = {"a": "A", "be": "B", "b": "B", "ce": "C", "c": "C", "de": "D", "d": "D", "e": "E"}
+
+def detectar_modulo(comando):
+    """Si el comando menciona un módulo conocido devuelve (nombre_dicho, nombre_en, clase, letra).
+    Clase y letra pueden ser None si no se dijeron."""
+    encontrado = None
+    for clave in sorted(DB_MODULOS, key=len, reverse=True):  # primero los nombres largos
+        if clave in comando:
+            encontrado = (clave, DB_MODULOS[clave])
+            break
+    if not encontrado:
+        return None
+    clase = None
+    m = re.search(r"(?:clase|tamaño|tamano)\s+(\d)", comando)
+    if m:
+        clase = m.group(1)
+    else:
+        m = re.search(r"\b([1-8])\s*([a-e])\b", comando)  # "5a", "5 a"
+        if m:
+            clase, letra = m.group(1), m.group(2).upper()
+            return encontrado[0], encontrado[1], clase, letra
+    letra = None
+    m = re.search(r"(?:grado|calidad|letra)\s+(\w+)", comando)
+    if m and m.group(1) in LETRAS_MODULO:
+        letra = LETRAS_MODULO[m.group(1)]
+    return encontrado[0], encontrado[1], clase, letra
+
+def buscar_modulo_cercano(nombre_en, clase, letra, sistema_referencia):
+    """Estación más cercana que vende el módulo (opcionalmente clase/calidad concretas)."""
+    try:
+        filtro_modulo = {"name": [nombre_en]}
+        if clase:
+            filtro_modulo["class"] = [str(clase)]
+        if letra:
+            filtro_modulo["rating"] = [letra]
+        resultados = _buscar_estaciones_spansh({"modules": [filtro_modulo]}, sistema_referencia, 10)
+        for r in resultados:
+            if r.get("type") != "Drake-Class Carrier":
+                return {"sistema": r.get("system_name"), "estacion": r.get("name"),
+                        "saltos": f"{r.get('distance', 0):.1f} años luz"}
+        return None
+    except Exception as e:
+        log_error(f"Spansh no disponible (módulo {nombre_en})", e)
         return None
 
 def buscar_factores_cercanos(sistema_referencia):
@@ -1656,6 +1997,144 @@ def estadisticas_carrera():
         return None
     return "Hoja de servicios del comandante. " + ". ".join(partes) + "."
 
+# --- MINERÍA AVANZADA (rendimiento de la sesión y valor estimado) ---
+mineria_stats = {"inicio": None, "refinado": {}, "nombres": {}}  # interno -> toneladas / nombre visible
+
+# Precios ORIENTATIVOS de venta (créditos/tonelada) para estimar valor sin estar acoplado.
+# Si estamos acoplados se usa el precio real del mercado local (Market.json).
+PRECIOS_MINERIA = {
+    "platinum": 270000, "painite": 350000, "lowtemperaturediamond": 600000, "opal": 900000,
+    "alexandrite": 250000, "grandidierite": 220000, "musgravite": 200000, "monazite": 200000,
+    "serendibite": 170000, "benitoite": 150000, "rhodplumsite": 170000, "bromellite": 60000,
+    "tritium": 50000, "osmium": 45000, "gold": 48000, "silver": 37000, "palladium": 50000,
+    "bertrandite": 18000, "indite": 11000, "gallite": 10000, "coltan": 6000, "uranium": 3000,
+    "bauxite": 8000, "rutile": 3000, "cobalt": 4000, "copper": 700, "aluminium": 400,
+}
+
+def _normalizar_nombre_journal(nombre):
+    """'$platinum_name;' -> 'platinum' (formato de MiningRefined y Market.json)."""
+    return (nombre or "").strip("$").replace("_name;", "").lower()
+
+def registrar_refinado(evento):
+    """Anota una tonelada refinada (evento MiningRefined)."""
+    interno = _normalizar_nombre_journal(evento.get("Type"))
+    if not interno:
+        return
+    if mineria_stats["inicio"] is None:
+        mineria_stats["inicio"] = time.time()
+    mineria_stats["refinado"][interno] = mineria_stats["refinado"].get(interno, 0) + 1
+    mineria_stats["nombres"][interno] = evento.get("Type_Localised") or interno.capitalize()
+
+def informe_mineria():
+    """Resumen hablable de la minería de la sesión: toneladas, ritmo y valor estimado."""
+    refinado = mineria_stats["refinado"]
+    if not refinado:
+        return "No ha refinado nada en esta sesión, comandante."
+    total = sum(refinado.values())
+    # Valor: precio real del mercado local si estamos acoplados; si no, tabla orientativa
+    precios_locales = {}
+    for item in leer_mercado_local():
+        clave = _normalizar_nombre_journal(item.get("Name"))
+        if item.get("SellPrice"):
+            precios_locales[clave] = item["SellPrice"]
+    valor, valorado = 0, True
+    for interno, toneladas in refinado.items():
+        precio = precios_locales.get(interno) or PRECIOS_MINERIA.get(interno)
+        if precio:
+            valor += precio * toneladas
+        else:
+            valorado = False
+    detalle = ", ".join(f"{t} de {mineria_stats['nombres'].get(i, i)}"
+                        for i, t in sorted(refinado.items(), key=lambda x: -x[1])[:4])
+    partes = [f"Lleva {total} tonelada{'s' if total != 1 else ''} refinadas: {detalle}"]
+    horas = (time.time() - mineria_stats["inicio"]) / 3600 if mineria_stats["inicio"] else 0
+    if horas >= 0.15:
+        partes.append(f"ritmo de {total / horas:.0f} toneladas por hora")
+    if valor:
+        origen = "a precio del mercado local" if precios_locales else "estimado"
+        aviso = "" if valorado else " (sin contar lo que no sé valorar)"
+        partes.append(f"valor {origen}: {valor / 1000000:.1f} millones de créditos{aviso}")
+    return ". ".join(partes) + "."
+
+# --- MISIONES DE MASACRE APILADAS (contador de bajas por facción) ---
+# Las bajas del objetivo cuentan A LA VEZ para una misión de cada facción que da la misión.
+masacre_misiones = {}  # MissionID -> {faccion, objetivo, requeridos, hechos, completa, nombre}
+
+def _masacre_procesar(evento):
+    """Procesa un evento del journal para el contador de masacre. Devuelve la lista de
+    misiones que se acaban de completar (para avisar por voz solo en vivo)."""
+    tipo = evento.get("event")
+    recien_completas = []
+    if tipo == "MissionAccepted" and "Massacre" in (evento.get("Name") or ""):
+        mid = evento.get("MissionID")
+        if mid is not None and evento.get("KillCount"):
+            masacre_misiones[mid] = {
+                "faccion": evento.get("Faction", "?"),
+                "objetivo": evento.get("TargetFaction", "?"),
+                "requeridos": evento.get("KillCount", 0),
+                "hechos": 0, "completa": False,
+                "nombre": evento.get("LocalisedName", "Misión de masacre"),
+            }
+    elif tipo in ("MissionCompleted", "MissionAbandoned", "MissionFailed"):
+        masacre_misiones.pop(evento.get("MissionID"), None)
+    elif tipo == "MissionRedirected":
+        m = masacre_misiones.get(evento.get("MissionID"))
+        if m and not m["completa"]:  # el juego confirma: lista para cobrar
+            m["completa"] = True
+            m["hechos"] = m["requeridos"]
+            recien_completas.append(m)
+    elif tipo == "Bounty":
+        victima = evento.get("VictimFaction", "")
+        if victima:
+            por_faccion = {}
+            for m in masacre_misiones.values():  # orden de aceptación
+                if m["completa"] or m["objetivo"] != victima or m["faccion"] in por_faccion:
+                    continue
+                por_faccion[m["faccion"]] = m
+            for m in por_faccion.values():
+                m["hechos"] += 1
+                if m["hechos"] >= m["requeridos"]:
+                    m["completa"] = True
+                    recien_completas.append(m)
+    return recien_completas
+
+def inicializar_masacre():
+    """Reconstruye el estado de las misiones de masacre releyendo el journal de la sesión."""
+    archivo = journal_mas_reciente()
+    if not archivo:
+        return
+    with open(archivo, 'r', encoding='utf-8', errors='ignore') as f:
+        for linea in f:
+            try:
+                _masacre_procesar(json.loads(linea))
+            except json.JSONDecodeError:
+                continue
+
+def informe_masacre():
+    """Resumen hablable del progreso de masacre + detalle para el panel. Devuelve (voz, panel)."""
+    if not masacre_misiones:
+        return ("No tiene misiones de masacre activas. Acepte varias de facciones distintas "
+                "contra el mismo objetivo: las bajas cuentan para todas a la vez."), ""
+    lineas = []
+    faltan_por_faccion = {}
+    total_req = total_hechos = 0
+    for m in masacre_misiones.values():
+        total_req += m["requeridos"]
+        total_hechos += m["hechos"]
+        marca = "✔" if m["completa"] else f"{m['hechos']}/{m['requeridos']}"
+        lineas.append(f"[{marca}] {m['faccion']} contra {m['objetivo']} ({m['requeridos']} bajas)")
+        if not m["completa"]:
+            faltan_por_faccion[m["faccion"]] = faltan_por_faccion.get(m["faccion"], 0) + (m["requeridos"] - m["hechos"])
+    pendientes = [m for m in masacre_misiones.values() if not m["completa"]]
+    if not pendientes:
+        voz = f"Las {len(masacre_misiones)} misiones de masacre están completas. Vuelva a cobrarlas, comandante."
+    else:
+        faltan_reales = max(faltan_por_faccion.values())  # las bajas cuentan en paralelo entre facciones
+        voz = (f"Progreso de masacre: {total_hechos} de {total_req} bajas contando todas las misiones. "
+               f"Con el apilado, faltan unas {faltan_reales} bajas reales para completarlo todo. "
+               f"{len(pendientes)} de {len(masacre_misiones)} misiones pendientes. Detalle en el panel.")
+    return voz, "\n".join(lineas)
+
 # --- FUNCIÓN PARA LIMPIAR NOMBRES RAROS DEL JUEGO ---
 def limpiar_nombre(texto):
     if not texto:
@@ -1938,6 +2417,14 @@ def escuchar_comandante():
         return ""
     finally:
         MIC_OCUPADO.clear()
+    # Motor elegido en CONFIG: Whisper (local, más preciso) o Google (online, por defecto)
+    if AJUSTES.get("stt_motor") == "whisper":
+        if WHISPER_DISPONIBLE:
+            texto = reconocer_whisper(audio)
+            if texto:
+                print(f"Tú has dicho (Whisper): {texto}")
+            return texto
+        print("[Whisper elegido pero no instalado (pip install faster-whisper). Usando Google.]")
     try:
         texto = recognizer.recognize_google(audio, language="es-ES").lower()
         print(f"Tú has dicho: {texto}")
@@ -1945,6 +2432,12 @@ def escuchar_comandante():
     except sr.UnknownValueError:
         return ""
     except sr.RequestError as e:
+        if WHISPER_DISPONIBLE:
+            print("[Sin conexión con Google, usando Whisper local...]")
+            texto = reconocer_whisper(audio)
+            if texto:
+                print(f"Tú has dicho (Whisper): {texto}")
+            return texto
         if VOSK_MODEL:
             print("[Sin conexión con Google, usando reconocimiento offline...]")
             texto = reconocer_offline(audio)
@@ -2178,6 +2671,13 @@ def avanzar_ruta_neutron(sistema_actual):
 
 def procesar_evento_monitor(evento):
     tipo_evento = evento.get("event")
+    # Contador de masacre: se alimenta de misiones y bajas en vivo, y avisa al completar cada una
+    if tipo_evento in ("MissionAccepted", "MissionCompleted", "MissionAbandoned",
+                       "MissionFailed", "MissionRedirected", "Bounty"):
+        for m in _masacre_procesar(evento):
+            hablar(f"Masacre para {m['faccion']} completada: {m['requeridos']} bajas. Puede cobrarla.")
+    if tipo_evento == "MiningRefined":
+        registrar_refinado(evento)
     if tipo_evento == "FSDJump":
         nuevo_sistema = evento.get("StarSystem")
         if nuevo_sistema and nuevo_sistema != estado_nave.get("sistema"):
@@ -2458,6 +2958,7 @@ def procesar_evento_monitor(evento):
             estado_nave["nave"] = NAVES_DICT.get(ship_id, evento.get("Ship_Localised", evento.get("Ship", estado_nave["nave"])))
         if "Credits" in evento:  # solo LoadGame trae el saldo total
             estado_nave["creditos"] = f"{evento['Credits'] / 1000000:.1f}M Créditos"
+            estado_nave["creditos_num"] = evento["Credits"]
 
 def monitorizar_journal():
     archivo_actual, f = None, None
@@ -2578,10 +3079,12 @@ if __name__ == "__main__":
         if isinstance(_fc, dict) and _fc.get("Main"):
             capacidad_fuel[0] = _fc["Main"]
     inicializar_conteo_materiales()  # base para el aviso de "material al máximo"
+    inicializar_masacre()            # reconstruye el progreso de masacre de la sesión
     estado_nave["descubrimientos"] = [  # los hallazgos sobreviven a reinicios (desde el diario)
         {k: v for k, v in d.items() if k != "fecha"} for d in DIARIO["descubrimientos"][:30]
     ]
 
+    ping_estadisticas()
     print("Iniciando protocolos del Copiloto...")
     print("Abre tu navegador en http://localhost:5000 para ver el panel.")
 
@@ -2598,7 +3101,7 @@ if __name__ == "__main__":
 
     estado_nave.update({
         "cmdr": cmd, "sistema": sis, "estacion": est, "estado": "Sistemas en línea. En espera de órdenes.",
-        "nave": nave, "creditos": f"{creds / 1000000:.1f}M Créditos",
+        "nave": nave, "creditos": f"{creds / 1000000:.1f}M Créditos", "creditos_num": creds,
         "rango_combate": r_combate, "rango_combate_num": rangos["Combate"],
         "rango_comercio": r_comercio, "rango_comercio_num": rangos["Comercio"],
         "rango_exploracion": r_exploracion, "rango_exploracion_num": rangos["Exploración"],
@@ -2669,6 +3172,27 @@ if __name__ == "__main__":
                         hablar(texto)
                     else:
                         hablar("No hay telemetría de combustible disponible.")
+                elif ("comercial" in comando or "comercio" in comando) and ("ruta" in comando or "busca" in comando):
+                    # "busca ruta comercial" -> bucle de compra/venta rentable (planner de Spansh)
+                    sistema, estacion = estado_nave.get("sistema"), estado_nave.get("estacion")
+                    if not sistema_referencia_actual() or not estacion or estacion in ("En el espacio profundo", "Desconocida", "Esperando..."):
+                        hablar("Para calcular una ruta comercial necesito que esté acoplado en una estación.")
+                    elif not capacidad_carga[0]:
+                        hablar("Su nave no tiene bodega de carga. Difícil comerciar así, comandante.")
+                    else:
+                        hablar("Calculando ruta comercial rentable desde esta estación. Deme unos segundos.")
+                        capital = estado_nave.get("creditos_num", 0) or 1000000
+                        tramos = planificar_ruta_comercial(sistema, estacion, capital,
+                                                           capacidad_carga[0], rango_salto_nave[0] or 20)
+                        voz, panel, primer_destino = describir_ruta_comercial(tramos)
+                        if voz:
+                            estado_nave["estado"] = "RUTA COMERCIAL:\n" + panel
+                            if primer_destino:
+                                fijar_ruta(primer_destino, voz)
+                            else:
+                                hablar(voz)
+                        else:
+                            hablar("No he podido calcular una ruta comercial ahora mismo. Inténtelo de nuevo o desde otra estación.")
                 elif "traza" in comando and "ruta" in comando:
                     # "traza ruta a [sistema]" -> plotter de la autopista de neutrones (Spansh)
                     destino = comando.split(" a ", 1)[1].strip(" ?.") if " a " in comando else ""
@@ -2741,6 +3265,15 @@ if __name__ == "__main__":
                         hablar("No hay ninguna ruta trazada en el ordenador de navegación.")
                 elif ("solicita" in comando or "permiso" in comando or "pide" in comando) and ("aterriza" in comando or "atraque" in comando or "acoplar" in comando or "atracar" in comando):
                     solicitar_atraque()
+                elif "masacre" in comando or "matanza" in comando:
+                    voz, panel = informe_masacre()
+                    if panel:
+                        estado_nave["estado"] = "MISIONES DE MASACRE:\n" + panel
+                    hablar(voz)
+                elif ("minería" in comando or "mineria" in comando or "minado" in comando) and "pitido" not in comando:
+                    texto = informe_mineria()
+                    estado_nave["estado"] = texto
+                    hablar(texto)
                 elif "misiones" in comando or "misión" in comando:
                     misiones = obtener_misiones()
                     if not misiones:
@@ -3010,10 +3543,23 @@ if __name__ == "__main__":
                                     hablar(f"Faltan {faltan} de {desb['nombre_es']}. No he podido consultar la red para localizar dónde comprarlo. Después vuele a {datos_ing['base']}, sistema {datos_ing['sistema']}.{aviso_confianza}")
 
                 # --- VENTAS: estación más cercana que COMPRA la mercancía (minería/comercio) ---
+                elif ("vendo" in comando or "vender" in comando) and ("carga" in comando or "cargamento" in comando or "bodega" in comando or "todo" in comando):
+                    # "¿dónde vendo la carga?" -> analiza la bodega y busca UNA estación que lo compre todo
+                    referencia = sistema_referencia_actual()
+                    if not referencia:
+                        hablar("No conozco nuestra posición actual, no puedo calcular distancias.")
+                    else:
+                        hablar("Analizando la bodega y consultando mercados. Un momento.")
+                        texto, destino = vender_carga_completa(referencia)
+                        if destino:
+                            fijar_ruta(destino, texto)
+                        else:
+                            estado_nave["estado"] = texto
+                            hablar(texto)
                 elif "vendo" in comando or "vender" in comando:
                     encontrado = buscar_mercancia(comando)
                     if not encontrado:
-                        hablar("No reconozco esa mercancía. Pruebe con minerales de minería como platino, painita u ópalos, o mercancías comunes.")
+                        hablar("No reconozco esa mercancía. Pruebe con minerales de minería como platino, painita u ópalos, o mercancías comunes. O diga: dónde vendo la carga, para venderlo todo.")
                     else:
                         nombre_dicho, nombre_en = encontrado
                         referencia = sistema_referencia_actual()
@@ -3031,6 +3577,24 @@ if __name__ == "__main__":
 
                 # --- COMPRAS: primero online (Spansh), con base local como respaldo ---
                 elif "compro" in comando or "comprar" in comando or "dónde hay" in comando:
+                    # 1º: ¿es un MÓDULO de la nave? (FSD, planta de energía, recogedor...)
+                    modulo = detectar_modulo(comando)
+                    if modulo:
+                        nombre_dicho, nombre_en, clase, letra = modulo
+                        referencia = sistema_referencia_actual()
+                        if not referencia:
+                            hablar("No conozco nuestra posición actual, no puedo calcular distancias.")
+                        else:
+                            detalle = (f" clase {clase}" if clase else "") + (f" {letra}" if letra else "")
+                            hablar(f"Buscando {nombre_dicho}{detalle} en los astilleros cercanos. Un momento.")
+                            destino_mod = buscar_modulo_cercano(nombre_en, clase, letra, referencia)
+                            if destino_mod:
+                                destino = {"item": f"Módulo: {nombre_dicho}{detalle}", "sistema": destino_mod["sistema"],
+                                           "estacion": destino_mod["estacion"], "saltos": destino_mod["saltos"]}
+                                fijar_ruta(destino, f"El {nombre_dicho}{detalle} más cercano se vende en {destino_mod['estacion']}, sistema {destino_mod['sistema']}, a {destino_mod['saltos']}. Ruta en el panel.")
+                            else:
+                                hablar(f"No he encontrado {nombre_dicho}{detalle} cerca, o no he podido consultar la red. Pruebe sin especificar clase o calidad.")
+                        continue
                     item_encontrado = None
                     comando_palabras = set(comando.split())
                     for nombre_db in DB_ESTACIONES.keys():
@@ -3094,7 +3658,8 @@ if __name__ == "__main__":
                     cmds = ("Puede decirme: dónde estamos, información del sistema, es peligroso el sistema, estado de vuelo, combustible, "
                             "cuántos saltos quedan, qué misiones tengo, analizar progresión, listar materiales, buscar [material], "
                             "ruta para [ingeniero] (de nave o de Odyssey), informe de ingenieros de Odyssey, "
-                            "dónde compro [item], dónde vendo [mercancía], busca comerciante de [crudos/fabricados/codificados], "
+                            "dónde compro [item o módulo], dónde vendo [mercancía], dónde vendo la carga, busca ruta comercial, "
+                            "informe de minería, progreso de masacre, busca comerciante de [crudos/fabricados/codificados], "
                             "cómo farmeo [datos/compuestos/materias primas/armas o módulos Guardián], traza ruta a [sistema], "
                             "a qué distancia está [sistema], precio de [mercancía] aquí, recuérdame en [N] minutos [texto], "
                             "cuánto llevo sin cobrar, cuántas multas tengo, dónde pago las multas, cómo fue la semana, "

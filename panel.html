@@ -232,6 +232,29 @@
             <input type="text" class="ancho" id="aj_palabra_activacion" placeholder="p. ej. ordenador">
         </div>
         <div class="config-item">
+            <label>Motor de reconocimiento de voz:</label>
+            <select id="aj_stt_motor">
+                <option value="google">Google (online, por defecto)</option>
+                <option value="whisper">Whisper local (más preciso; requiere: pip install faster-whisper)</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Modelo Whisper (solo si eliges Whisper; más grande = más preciso y lento):</label>
+            <select id="aj_whisper_modelo">
+                <option value="tiny">tiny (~75 MB)</option>
+                <option value="base">base (~150 MB)</option>
+                <option value="small">small (~500 MB, recomendado)</option>
+                <option value="medium">medium (~1.5 GB)</option>
+            </select>
+        </div>
+        <div class="config-item">
+            <label>Compartir estadísticas anónimas (solo UUID + versión, sin datos del juego):</label>
+            <select id="aj_compartir_estadisticas">
+                <option value="si">Sí — ayuda a saber si el proyecto merece seguir</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+        <div class="config-item">
             <label>Clave API de Claude (mejor calidad):</label>
             <input type="password" class="ancho" id="aj_api_key" placeholder="(sin cambios)">
         </div>
@@ -278,8 +301,12 @@
         <h3 class="cmd-cat">💱 Comercio y mercado</h3>
         <table class="cmd-table">
             <tr><td>"¿Dónde compro [mercancía]?"</td><td>Estación más cercana que la vende (Spansh)</td></tr>
+            <tr><td>"¿Dónde compro [módulo] clase 5 A?"</td><td>Astillero más cercano con ese módulo (FSD, planta, escudo…)</td></tr>
             <tr><td>"¿Dónde vendo [mercancía]?"</td><td>Estación más cercana que la compra</td></tr>
+            <tr><td>"¿Dónde vendo la carga?"</td><td>Analiza la bodega y busca UNA estación que compre todo</td></tr>
+            <tr><td>"Busca ruta comercial"</td><td>Bucle de compra/venta rentable desde tu estación (acoplado)</td></tr>
             <tr><td>"Precio de [mercancía] aquí"</td><td>Precio real del mercado local (acoplado)</td></tr>
+            <tr><td>"Informe de minería"</td><td>Toneladas refinadas, ritmo por hora y valor estimado</td></tr>
             <tr><td>"Busca comerciante de [crudos/fabricados/codificados]"</td><td>Comerciante de materiales cercano</td></tr>
         </table>
 
@@ -301,6 +328,7 @@
         <h3 class="cmd-cat">💰 Misiones, dinero y carrera</h3>
         <table class="cmd-table">
             <tr><td>"¿Qué misiones tengo?"</td><td>Misiones activas y recompensa total</td></tr>
+            <tr><td>"Progreso de masacre"</td><td>Bajas por facción en misiones apiladas; avisa al completar cada una</td></tr>
             <tr><td>"¿Cuánto llevo sin cobrar?"</td><td>Vales de caza/combate pendientes</td></tr>
             <tr><td>"¿Cuántas multas tengo?" / "¿Dónde pago las multas?"</td><td>Deuda y Factores Interestelares cercanos</td></tr>
             <tr><td>"Analizar progresión"</td><td>Fase de tu carrera y consejo</td></tr>
@@ -386,6 +414,8 @@
         <button class="close-btn" onclick="cerrarModal('modalDiario')">X</button>
         <h2 style="color:#c084fc;">Diario del Comandante</h2>
         <p style="font-size:14px; color:#aaa;">Historial de sesiones guardadas (créditos en millones).</p>
+        <canvas id="diarioGrafica" width="600" height="160" style="width:100%; display:none; background:#0a0a14; border:1px solid #333; border-radius:4px; margin-bottom:12px;"></canvas>
+        <p id="diarioGraficaPie" style="display:none; font-size:11px; color:#666; margin-top:-8px;">Créditos ganados por sesión (millones), de la más antigua a la más reciente.</p>
         <div id="diarioForm"></div>
     </div>
 
@@ -517,7 +547,49 @@
                     return `<div class="config-item"><label>${s.fecha}</label><span style="color:#c084fc;">${bits.join(' · ') || 'sin actividad'}</span></div>`;
                 }).join('');
                 form.innerHTML = filas;
+                dibujarGraficaDiario(ses);
             }).catch(() => { form.innerHTML = '<p style="color:#f66;">No se pudo cargar el diario.</p>'; });
+        }
+
+        function dibujarGraficaDiario(sesiones) {
+            // Créditos ganados por sesión (suma de todas las fuentes), de antigua a reciente
+            const canvas = document.getElementById('diarioGrafica');
+            const pie = document.getElementById('diarioGraficaPie');
+            const datos = sesiones.slice(0, 20).reverse().map(s => ({
+                fecha: (s.fecha || '').slice(5, 10),  // "MM-DD"
+                total: (s.creditos_misiones || 0) + (s.recompensas_caza || 0) +
+                       (s.exploracion || 0) + (s.bonos_cobrados || 0) + (s.exobiologia || 0)
+            }));
+            if (datos.length < 2) { canvas.style.display = 'none'; pie.style.display = 'none'; return; }
+            canvas.style.display = 'block';
+            pie.style.display = 'block';
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width, H = canvas.height, margen = 26;
+            ctx.clearRect(0, 0, W, H);
+            const max = Math.max(...datos.map(d => d.total), 1);
+            const anchoBarra = (W - margen * 2) / datos.length;
+            // Línea de referencia del máximo
+            ctx.strokeStyle = '#222'; ctx.beginPath();
+            ctx.moveTo(margen, 12); ctx.lineTo(W - margen, 12); ctx.stroke();
+            ctx.fillStyle = '#666'; ctx.font = '10px monospace';
+            ctx.fillText((max / 1000000).toFixed(1) + 'M', 2, 16);
+            datos.forEach((d, i) => {
+                const h = Math.max((d.total / max) * (H - margen - 14), 1);
+                const x = margen + i * anchoBarra;
+                const grad = ctx.createLinearGradient(0, H - margen - h, 0, H - margen);
+                grad.addColorStop(0, '#c084fc'); grad.addColorStop(1, '#4c1d95');
+                ctx.fillStyle = d.total ? grad : '#222';
+                ctx.fillRect(x + 2, H - margen - h, Math.max(anchoBarra - 4, 2), h);
+                if (datos.length <= 12 || i % 2 === 0) {
+                    ctx.fillStyle = '#888'; ctx.font = '9px monospace';
+                    ctx.save(); ctx.translate(x + anchoBarra / 2, H - 2); ctx.rotate(-0.5);
+                    ctx.fillText(d.fecha, -14, 0); ctx.restore();
+                }
+                if (d.total && anchoBarra > 24) {
+                    ctx.fillStyle = '#c084fc'; ctx.font = '9px monospace';
+                    ctx.fillText((d.total / 1000000).toFixed(1), x + 3, H - margen - h - 3);
+                }
+            });
         }
 
         function cargarDescubrimientos() {
@@ -547,6 +619,9 @@
                 document.getElementById('aj_boton_escaneo').value = aj.boton_escaneo || 'secundario';
                 document.getElementById('aj_mineria_pitidos').value = (aj.mineria_pitidos === true) ? 'si' : 'no';
                 document.getElementById('aj_palabra_activacion').value = aj.palabra_activacion || '';
+                document.getElementById('aj_stt_motor').value = aj.stt_motor || 'google';
+                document.getElementById('aj_whisper_modelo').value = aj.whisper_modelo || 'small';
+                document.getElementById('aj_compartir_estadisticas').value = (aj.compartir_estadisticas === false) ? 'no' : 'si';
                 document.getElementById('aj_api_key').placeholder = aj.api_key_claude_configurada ? '(configurada - escribir para cambiar)' : '(no configurada)';
                 document.getElementById('aj_api_key_groq').placeholder = aj.api_key_groq_configurada ? '(configurada - escribir para cambiar)' : '(no configurada)';
             });
@@ -563,7 +638,10 @@
                 auto_escaneo: document.getElementById('aj_auto_escaneo').value === 'si',
                 boton_escaneo: document.getElementById('aj_boton_escaneo').value,
                 mineria_pitidos: document.getElementById('aj_mineria_pitidos').value === 'si',
-                palabra_activacion: document.getElementById('aj_palabra_activacion').value.trim().toLowerCase()
+                palabra_activacion: document.getElementById('aj_palabra_activacion').value.trim().toLowerCase(),
+                stt_motor: document.getElementById('aj_stt_motor').value,
+                whisper_modelo: document.getElementById('aj_whisper_modelo').value,
+                compartir_estadisticas: document.getElementById('aj_compartir_estadisticas').value === 'si'
             };
             let apiKey = document.getElementById('aj_api_key').value.trim();
             if (apiKey) nuevosAjustes.api_key_claude = apiKey;

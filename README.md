@@ -29,6 +29,10 @@ teclas y las librerías de red. Con eso ya funciona todo lo básico.
 **Opcional — IA de a bordo:** añade una clave API de Claude (o, gratis, de Groq)
 en el panel de configuración para habilitar el comando `consulta [pregunta]`.
 
+**Opcional — reconocimiento Whisper (local y más preciso que Google):**
+`pip install faster-whisper` y elige "Whisper local" en el panel CONFIG. La primera
+vez descarga el modelo (~500 MB con "small"); después funciona sin internet.
+
 ---
 
 ## ▶️ Arranque
@@ -73,8 +77,12 @@ activación puesta, basta con decirla (p. ej. *"ordenador"*).
 | Dices… | Hace |
 |--------|------|
 | *"¿Dónde compro [mercancía]?"* | Estación más cercana que la vende (Spansh) |
+| *"¿Dónde compro [módulo] clase 5 A?"* | Astillero más cercano con ese módulo (FSD, planta de energía, escudo…) |
 | *"¿Dónde vendo [mercancía]?"* | Estación más cercana que la compra (Spansh) |
+| *"¿Dónde vendo la carga?"* | Analiza la bodega y busca UNA estación que compre todo el cargamento |
+| *"Busca ruta comercial"* | Bucle de compra/venta rentable desde tu estación (hay que estar acoplado) |
 | *"Precio de [mercancía] aquí"* | Precio real del mercado local (acoplado) |
+| *"Informe de minería"* | Toneladas refinadas, ritmo por hora y valor estimado de la sesión |
 | *"Busca comerciante de [crudos/fabricados/codificados]"* | Comerciante de materiales cercano |
 
 ### Ingeniería y materiales
@@ -96,6 +104,7 @@ activación puesta, basta con decirla (p. ej. *"ordenador"*).
 | Dices… | Hace |
 |--------|------|
 | *"¿Qué misiones tengo?"* | Misiones activas y recompensa total |
+| *"Progreso de masacre"* | Bajas por facción en misiones de masacre apiladas |
 | *"¿Cuánto llevo sin cobrar?"* | Vales de caza/combate pendientes |
 | *"¿Cuántas multas tengo?"* / *"¿Dónde pago las multas?"* | Deuda y Factores Interestelares cercanos |
 | *"Analizar progresión"* | Fase de tu carrera y consejo |
@@ -118,6 +127,7 @@ Se leen automáticamente de tus controles (`.binds`). Por defecto:
 *"Cámara externa"*, *"Disipador"*, *"Chaff"*.
 
 > Consejo: si el copiloto habla de más, pulsa la tecla de hablar para cortarle.
+> Al cortarle también descarta lo que tuviera pendiente de decir en ese instante.
 
 ---
 
@@ -146,7 +156,8 @@ muestras** (avisa cuando te has alejado lo suficiente), primer registro en el c�
 
 **Farmeo:** material al máximo del inventario, Emisiones de Alta Calidad detectadas.
 
-**Misiones:** aviso cuando una está a punto de caducar (menos de 1 hora).
+**Misiones:** aviso cuando una está a punto de caducar (menos de 1 hora), y aviso al
+completar cada **misión de masacre** apilada (las bajas cuentan para todas las facciones a la vez).
 
 ---
 
@@ -157,6 +168,8 @@ muestras** (avisa cuando te has alejado lo suficiente), primer registro en el c�
 - **Escaneo automático** — el *honk* al llegar a un sistema (sí/no) y en qué
   disparador tienes el escáner (primario/secundario, teclado o ratón).
 - **Palabra de activación** — hablar sin pulsar tecla (requiere `modelo_vosk`).
+- **Motor de reconocimiento** — Google (online, por defecto) o **Whisper local**
+  (más preciso; requiere `pip install faster-whisper`).
 - **Minería con pitidos** — pitidos en vez de voz por cada asteroide.
 - **Claves API** — de Claude (mejor) o de Groq (gratis) para el comando *consulta*.
 
